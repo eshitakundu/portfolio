@@ -28,7 +28,7 @@ export function buildKB(ctx) {
   const background = { location: "Kolkata, India", wants: "Full-time AI engineering roles (agents, tool use, MCP). Remote, or relocating anywhere in India.",
     education: EDUCATION.map((e) => `${e.degree}, ${e.school}, ${e.dates}, ${e.meta}`),
     experience: EXPERIENCE.map((e) => `${e.role} at ${e.org}, ${e.dates}. ${e.bullets.join(" ")}`),
-    awards: [...ACHIEVEMENTS.map((a) => `${a.title} (${a.org})`), ...HOME.background.filter((b) => b.k === "Award" && !ACHIEVEMENTS.some((x) => x.title.includes(b.title.split(",")[0]))).map((b) => `${b.title}: ${b.text}`)],
+    awards: [...ACHIEVEMENTS.map((a) => `${a.title} (${a.org})`), ...HOME.background.filter((b) => ["Award", "Result", "Credential"].includes(b.k) && !ACHIEVEMENTS.some((x) => x.title.includes(b.title.split(",")[0]))).map((b) => `${b.title}: ${b.text}`)],
     contact: { email: CONTACT.email, linkedin: CONTACT.linkedin, github: CONTACT.github, resume: "https://eshita.dev/assets/Eshita_Kundu_Resume.pdf" } };
   return { projects, oss, background,
     ossLinks: [{ label: "GAIA pull requests", href: SOURCES.find((s) => s.n === 4).href }],

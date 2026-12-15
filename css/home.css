@@ -340,14 +340,15 @@ details[open]>.intro-detail,.case-how[open]>*:not(summary){animation:reveal .24s
 .bg-cell+.bg-cell,.bg-ranks{border-left:1px solid var(--line)}
 .bg-cell h3{font-size:18px;line-height:1.25;letter-spacing:-.03em}
 .bg-cell p{font-size:14px}
-.bg-brics{background:#e8ebf4}.bg-brics .numeral{font-size:72px;color:#c34521}
+.bg-brics{background:#e8ebf4}.bg-ranks .bg-brics .numeral{font-size:72px;color:#c34521;box-shadow:none}
 .bg-ranks{display:grid;grid-template-rows:1fr 1fr;padding:0}
 .bg-ranks a{display:flex;flex-direction:column;gap:8px;padding:20px 22px}
 .bg-ranks a+a{border-top:1px solid var(--line)}
+.bg-ranks.bg-results{border-left:0;gap:0;grid-template-rows:1fr auto}
 .bg-ranks .numeral{font-size:44px;width:fit-content;box-shadow:inset 0 -10px 0 #c9dc6b}
 .bg-exp{background:#e5e9d8;border-bottom:0}.bg-exp .numeral.sm{display:inline;font-size:22px;letter-spacing:-.03em}
 .bg-edu{border-bottom:0}.bg-edu .numeral{font-size:56px}
-.bg-cell:hover h3,.bg-ranks a:hover p{text-decoration:underline;text-decoration-color:#c34521;text-underline-offset:3px}
+.bg-cell:not(.bg-ranks):hover h3,.bg-brics:hover h3,.bg-ranks a:hover p{text-decoration:underline;text-decoration-color:#c34521;text-underline-offset:3px}
 
 /* --- GitHub --- */
 #github-block{padding:22px}

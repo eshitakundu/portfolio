@@ -27,7 +27,7 @@ const TERMINAL_LINES = [
   { cmd: true, text: "whoami" },
   { text: "eshita kundu - agentic ai engineer, cs graduate" },
   { cmd: true, text: "cat status.txt" },
-  { text: "2 agents live, 7 merged OSS PRs, open to full-time roles" },
+  { text: "2 agents live, 8 merged OSS PRs, open to full-time roles" },
   { cmd: true, text: "cat awards.txt" },
   { text: "2nd place, BRICS-FS-36 international final (data analysis & viz, china)" },
   { cmd: true, text: "ls skills/" },
@@ -199,7 +199,7 @@ const KEE_TOPICS = [
     kicker: "Open source", big: "11 merged PRs",
     note: "across 3 projects, mostly AMD's agent framework.", noteCites: [4, 14, 15],
     facts: [
-      { title: "AMD GAIA", text: "7 merged: the MCP client, bridge and tool results.", cites: [4], go: "#open-source" },
+      { title: "AMD GAIA", text: "8 merged: the MCP client, bridge and tool results.", cites: [4], go: "#open-source" },
       { title: "Honorable mentions", text: "CrossGL's shader compiler (2) and ai-engineering-from-scratch (2).", cites: [14, 15] }
     ] },
   { id: "awards", label: "awards()", sub: "2nd, BRICS final", pose: "trophy", side: "left", wash: "#ecdcbd", inkTone: "#22201c",
@@ -552,7 +552,7 @@ const HOME = {
   meta: "AI engineer in Kolkata. Open to full-time roles, remote or anywhere in India.",
   trace: [
     { label: "Built 2 AI tools anyone can try today", value: "2 live", href: "#work" },
-    { label: "Code merged into AMD's open-source AI agent framework", value: "7 merged", href: "#open-source" },
+    { label: "Code merged into AMD's open-source AI agent framework", value: "8 merged", href: "#open-source" },
     { label: "Tested to catch made-up answers", value: "0 made-up claims", href: "https://github.com/eshitakundu/TraceIntel/tree/main/evals" },
     { label: "2nd place, international data analysis final in China", value: "2024", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
     { label: "B.Tech in Computer Science, Sister Nivedita University", value: "CGPA 8.80", href: "resume.html" }
@@ -578,23 +578,26 @@ const HOME = {
     }
   },
   oss: {
-    plain: "GAIA is AMD's framework for running AI agents on your own machine. I mostly work on its MCP layer, the part that lets those agents talk to other tools. 7 of my pull requests are merged.",
+    plain: "I added on-demand MCP tool loading to AMD GAIA. In a 15-tool web-profile benchmark, it cut first-turn tool token overhead by 86%.",
     changes: [
+      "Shipped on-demand MCP tool loading in v0.27.1.",
       "Fixed GAIA's MCP client to follow the spec, so servers built with the official MCP SDK accept it.",
       "Made AI calls stop as soon as the requesting app disconnects.",
       "Keeps saved connectors in sync when the connector catalog changes.",
       "Passes large tool results by reference to keep them out of the prompt.",
       "A test that measures how many prompt tokens each MCP server costs."
     ],
-    merged: [6525, 6629, 6724, 6238, 6239, 8121, 8294],
+    merged: [8535, 6525, 6629, 6724, 6238, 6239, 8121, 8294],
     open: [],
     others: [
       { name: "CrossGL crosstl", count: "2 merged", text: "Fixes in a shader compiler", href: "https://github.com/CrossGL/crosstl/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },
-      { name: "ai-engineering-from-scratch", count: "2 merged", text: "A widely used open AI engineering course", href: "https://github.com/rohitg00/ai-engineering-from-scratch/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },
+      { name: "ai-engineering-from-scratch", count: "2 merged", text: "Corrected tutor lesson counts and revised quiz answers", href: "https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v2026.11.2" },
+      { name: "OpenWA", count: "accepted answer", text: "Explained how to connect its MCP server to ChatGPT", href: "https://github.com/rmyndharis/OpenWA/discussions/2035" },
       { name: "Heym", count: "idea adopted", text: "I proposed its Python code node; the maintainers built it", href: "https://github.com/heymrun/heym/discussions/136" }
     ]
   },
   more: [
+    { name: "BLOWUP", tag: "Solana Blitz v10", href: "https://blowup-magicblock.onrender.com", plain: "A six-player party game on Solana where players pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial. Placed 2nd out of 102 projects." },
     { name: "Readmit", tag: "ETHGlobal Mumbai 2026", href: "https://readmit-kohl.vercel.app", plain: "Tells you which step of a new-style Ethereum transaction broke, why, and how to fix it. It then resends the corrected transaction." },
     { name: "Origami Verse", tag: "NEAR hackathon 2026", href: "https://multiverse-lending.vercel.app", plain: "Conditional markets on NEAR: hold assets across possible outcomes and borrow against the least favourable one." },
     { name: "Ebbflow", tag: "NEAR hackathon 2026", href: "https://github.com/prithwish122/near-pm", plain: "An order book on NEAR where each order is a price curve, so a single trade can fill across many sellers at once." },
@@ -612,8 +615,11 @@ const HOME = {
     { id: "lost-media-detective", plain: "Work in progress: turns a vague memory of a lost video into ranked leads with evidence links" }
   ],
   background: [
+    { k: "Award", title: "Solana Blitz v10, 2nd place", text: "BLOWUP placed second among 102 projects.", href: "https://x.com/magicblock/status/2128127152495460604" },
     { k: "Experience", title: "Automation Developer and Business Analyst", text: "Federation University Australia industry program, Sep to Nov 2024. Built bots that saved a team 10+ hours a week.", href: "https://drive.google.com/file/d/1UYP0-IhTqH1KCa6GsnZkKMWBa8agiodJ/view?usp=sharing" },
     { k: "Award", title: "2nd place, BRICS-FS-36 Data Analysis and Visualization", text: "International final, China, Dec 2024 (competed remotely).", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
+    { k: "Result", title: "Kaggle Gemma 4 Developer Agent, top 14%", text: "Ranked 972nd of 7,142 entries. I built an offline coding agent that reproduces a reported bug, edits the code and reruns the example to check the fix.", href: "https://www.kaggle.com/eshitakun/competitions" },
+    { k: "Credential", title: "Deploy ADK agents to Agent Runtime", text: "Google Cloud Labs: OnAir badge, November 2026.", href: "https://www.credly.com/badges/7c10895f-5539-4410-845c-24fc9232c6df/public_url" },
     { k: "Award", title: "Top 100, UnvibeCode Engineering Challenge", text: "Alphashots.ai, Cohort 3, 2026. Rank 88, recognised for open-source contribution.", href: "assets/certs/unvibecode-cohort3-certificate.pdf" },
     { k: "Award", title: "Top 50 Learner", text: "Federation University Australia, Feb 2026.", href: "https://drive.google.com/file/d/1GGTMfMh05PWTjIRcA4W3HnQFWSENJk-e/view" },
     { k: "Education", title: "B.Tech, Computer Science and Engineering", text: "Sister Nivedita University, 2022 to 2026. CGPA 8.80 out of 10.", href: "resume.html" }
