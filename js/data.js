@@ -266,7 +266,7 @@ const ACHIEVEMENTS = [
 
 const CERTIFICATIONS = [
   { name: "Applied ML in Python", cert: "https://drive.google.com/file/d/1VJWcxqMfhzTZrcLeHnlotZAyNLGY2VhV/view?usp=sharing", org: "University of Michigan", date: "Apr 2025" },
-  { name: "OCI AI Foundations", cert: "https://drive.google.com/file/d/11d-zq13ilOsTe8kAMNJ35lhlTo-YA5TA/view?usp=sharing", org: "Oracle", date: "2026" },
+  { name: "OCI AI Foundations", cert: "https://drive.google.com/file/d/11d-zq13ilOsTe8kAMNJ35lhlTo-YA5TA/view?usp=sharing", org: "Oracle", date: "Jul 2025" },
   { name: "MCP Mastery", cert: "https://drive.google.com/file/d/18AgmTAJGU2zwegKp96C6OH06Ux1U24bx/view?usp=sharing", org: "Coursera", date: "2026" },
   { name: "SQL", cert: "https://drive.google.com/file/d/10pEUAIvh9mh0-mswEgHcz70reCDYTkTn/view?usp=sharing", org: "University of Colorado Boulder", date: "Apr 2025" }
 ];
@@ -620,6 +620,8 @@ const HOME = {
     { k: "Award", title: "2nd place, BRICS-FS-36 Data Analysis and Visualization", text: "International final, China, Dec 2024 (competed remotely).", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
     { k: "Result", title: "Kaggle Gemma 4 Developer Agent, top 14%", text: "Ranked 972nd of 7,142 entries. I built an offline coding agent that reproduces a reported bug, edits the code and reruns the example to check the fix.", href: "https://www.kaggle.com/eshitakun/competitions" },
     { k: "Credential", title: "Deploy ADK agents to Agent Runtime", text: "Google Cloud Labs: OnAir badge, November 2026.", href: "https://www.credly.com/badges/7c10895f-5539-4410-845c-24fc9232c6df/public_url" },
+    { k: "Credential", title: "OCI 2025 AI Foundations Associate", text: "Oracle certification, July 2025.", href: "https://drive.google.com/file/d/11d-zq13ilOsTe8kAMNJ35lhlTo-YA5TA/view?usp=sharing" },
+    { k: "Credential", title: "ETHGlobal Mumbai 2026 participation", text: "Submitted the project Readmit, November 2026.", href: "https://drive.google.com/file/d/15Z3XL7zFCN_IjayL8hhRQXTZshDB5Z0m/view?usp=sharing" },
     { k: "Award", title: "Top 100, UnvibeCode Engineering Challenge", text: "Alphashots.ai, Cohort 3, 2026. Rank 88, recognised for open-source contribution.", href: "assets/certs/unvibecode-cohort3-certificate.pdf" },
     { k: "Award", title: "Top 50 Learner", text: "Federation University Australia, Feb 2026.", href: "https://drive.google.com/file/d/1GGTMfMh05PWTjIRcA4W3HnQFWSENJk-e/view" },
     { k: "Education", title: "B.Tech, Computer Science and Engineering", text: "Sister Nivedita University, 2022 to 2026. CGPA 8.80 out of 10.", href: "resume.html" }
