@@ -27,7 +27,7 @@ const TERMINAL_LINES = [
   { cmd: true, text: "whoami" },
   { text: "eshita kundu - agentic ai engineer, cs graduate" },
   { cmd: true, text: "cat status.txt" },
-  { text: "2 agents live, 8 merged OSS PRs, open to full-time roles" },
+  { text: "2 agents live, 9 merged OSS PRs, open to full-time roles" },
   { cmd: true, text: "cat awards.txt" },
   { text: "2nd place, BRICS-FS-36 international final (data analysis & viz, china)" },
   { cmd: true, text: "ls skills/" },
@@ -195,11 +195,11 @@ const KEE_TOPICS = [
       { title: "149 quotes", text: "checked word for word by DevPulse's validator.", cites: [12] },
       { title: "38 scoring tests", text: "ARIS's maths is Python, not the model.", cites: [10] }
     ] },
-  { id: "oss", label: "open_source()", sub: "11 merged PRs", pose: "flag", side: "right", wash: "#dfd9ea", inkTone: "#22201c",
-    kicker: "Open source", big: "11 merged PRs",
+  { id: "oss", label: "open_source()", sub: "13 merged PRs", pose: "flag", side: "right", wash: "#dfd9ea", inkTone: "#22201c",
+    kicker: "Open source", big: "13 merged PRs",
     note: "across 3 projects, mostly AMD's agent framework.", noteCites: [4, 14, 15],
     facts: [
-      { title: "AMD GAIA", text: "8 merged: the MCP client, bridge and tool results.", cites: [4], go: "#open-source" },
+      { title: "AMD GAIA", text: "9 merged: the MCP client, bridge, tool results and keyring safety.", cites: [4], go: "#open-source" },
       { title: "Honorable mentions", text: "CrossGL's shader compiler (2) and ai-engineering-from-scratch (2).", cites: [14, 15] }
     ] },
   { id: "awards", label: "awards()", sub: "2nd, BRICS final", pose: "trophy", side: "left", wash: "#ecdcbd", inkTone: "#22201c",
@@ -552,7 +552,7 @@ const HOME = {
   meta: "AI engineer in Kolkata. Open to full-time roles, remote or anywhere in India.",
   trace: [
     { label: "Built 2 AI tools anyone can try today", value: "2 live", href: "#work" },
-    { label: "Code merged into AMD's open-source AI agent framework", value: "8 merged", href: "#open-source" },
+    { label: "Code merged into AMD's open-source AI agent framework", value: "9 merged", href: "#open-source" },
     { label: "Tested to catch made-up answers", value: "0 made-up claims", href: "https://github.com/eshitakundu/TraceIntel/tree/main/evals" },
     { label: "2nd place, international data analysis final in China", value: "2024", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
     { label: "B.Tech in Computer Science, Sister Nivedita University", value: "CGPA 8.80", href: "resume.html" }
@@ -585,9 +585,10 @@ const HOME = {
       "Made AI calls stop as soon as the requesting app disconnects.",
       "Keeps saved connectors in sync when the connector catalog changes.",
       "Passes large tool results by reference to keep them out of the prompt.",
-      "A test that measures how many prompt tokens each MCP server costs."
+      "A test that measures how many prompt tokens each MCP server costs.",
+      "Stops MCP configs in the C++ agent from reading other apps' keyring passwords."
     ],
-    merged: [8535, 6525, 6629, 6724, 6238, 6239, 8121, 8294],
+    merged: [8535, 6525, 6629, 6724, 6238, 6239, 8121, 8294, 10862],
     open: [],
     others: [
       { name: "CrossGL crosstl", count: "2 merged", text: "Fixes in a shader compiler", href: "https://github.com/CrossGL/crosstl/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },
