@@ -19,6 +19,12 @@ const spy = new IntersectionObserver((es) => es.forEach((e) => {
 }), { rootMargin: "-45% 0px -54% 0px" });
 navLinks.forEach((l) => spy.observe($(l.hash)));
 
+// On phones the longer parts start closed. Without JavaScript they stay open.
+const phone = matchMedia("(max-width: 600px)");
+const fold = () => $$("details.how, details.group:nth-of-type(-n+2)").forEach((d) => { d.open = !phone.matches; });
+if (phone.matches) fold();
+phone.addEventListener("change", fold);
+
 // ---- The checker -----------------------------------------------------------
 const ck = $("#checker"), ckInput = $("#ckInput"), ckSource = $("#ckSource"), ckTry = $$(".ck-try button");
 const sourceWords = [...ckSource.children], sourceText = ckSource.textContent;
@@ -118,7 +124,7 @@ askForm.addEventListener("submit", async (e) => {
       await wait(200);
     }
     const n = res.trace.length, next = SUGGEST.filter((s) => !asked.has(s)).slice(0, 2);
-    turn.insertAdjacentHTML("beforeend", `<div class="ask-a"><p class="ask-text">${esc(res.answer)}</p><p class="ask-meta">${n} tool call${n === 1 ? "" : "s"}. ${res.mode === "preset" ? "Fixed answer from this site's data, no AI model." : "AI answer from this site's data only."}</p>${res.links?.length ? `<p class="ask-links">${res.links.map(link).join("")}</p>` : ""}</div>${next.length ? `<div class="ask-follow">${next.map((s) => `<button type="button">${s}</button>`).join("")}</div>` : ""}`);
+    turn.insertAdjacentHTML("beforeend", `<div class="ask-a"><p class="ask-text">${esc(res.answer)}</p><p class="ask-meta">${n} tool call${n === 1 ? "" : "s"}. ${res.mode === "preset" ? "Fixed answer from this site's data, no AI model." : res.check?.status === "fallback" ? "The AI's answer failed the check, so this is the site's own data." : `AI answer.${res.check ? ` ${res.check.checked} names and numbers checked against the tool results${res.check.status === "repaired" ? ", after one correction" : ""}.` : ""}`}</p>${res.links?.length ? `<p class="ask-links">${res.links.map(link).join("")}</p>` : ""}</div>${next.length ? `<div class="ask-follow">${next.map((s) => `<button type="button">${s}</button>`).join("")}</div>` : ""}`);
   } catch (err) {
     spans.remove();
     const p = document.createElement("p"); p.className = "ask-a";

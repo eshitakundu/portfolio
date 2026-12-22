@@ -17,11 +17,12 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 | `js/check.js` | The word-for-word claim checker, shared by the page, the build and the tests |
 | `css/base.css` | Palette, type and buttons shared by every page, in light and dark |
 | `css/home.css` | Home-page layout |
+| `lib/ground.js` | Checks every name and number in the agent's answer against its tool results |
 | `functions/api/ask.js` | The agent: Workers AI (NVIDIA NIM as fallback) with four read-only tools over the site's own data, rate limited |
 | `scripts/build.mjs` | Pre-renders the home page, writes `lib/kb.js`, then copies the site into `dist/` |
 | `scripts/kb.mjs` | Builds the agent's knowledge (`lib/kb.js`) from `data.js` |
 | `scripts/github.mjs` | Refreshes the GitHub numbers |
-| `test/` | Tests for the checker, the agent's fixed answers and broken links |
+| `test/` | Tests for the checker, the agent's grounding and fixed answers, facts shared with the résumé, and broken links |
 | `assets/fonts/` | Mona Sans (SIL Open Font License), self-hosted |
 | `_headers` | Cache and security headers for Cloudflare Pages |
 
@@ -29,7 +30,7 @@ All content is in the HTML, so the page reads completely without JavaScript.
 
 ## The agent
 
-The section only appears when `/api/ask` answers its health check, so the page is complete without it. To turn it on, add a **Workers AI** binding named `AI` to the Pages project (optional fallback: an `NIM_API_KEY` secret). The agent can only answer from `lib/kb.js` and shows each tool call it makes. Add `?agent=mock` to the URL to try the panel locally with canned answers.
+The section only appears when `/api/ask` answers its health check, so the page is complete without it. To turn it on, add a **Workers AI** binding named `AI` to the Pages project (optional fallback: an `NIM_API_KEY` secret). The agent can only answer from `lib/kb.js` and shows each tool call it makes. An answer containing a name or number its tools didn't return gets one correction, then is replaced by the site's own data. The check covers names and numbers, not whether a sentence is a fair summary. Add `?agent=mock` to the URL to try the panel locally with canned answers.
 
 ## Develop and deploy
 

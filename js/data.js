@@ -63,7 +63,7 @@ const CASES = [
     evidence: [
       ["41", "offline evals in CI, 6 of them adversarial", 7],
       ["0", "ungrounded claims in live runs on 3 models", 7],
-      ["7/8", "briefings written by Nemotron on NVIDIA NIM", 7],
+      ["81 to 49", "warnings on the same 100 mainnet transactions, once I taught it to decode batches", 22],
       ["157", "pytest, Vitest and Playwright tests", 8]
     ],
     how: "A NOOA planner calls 3 typed, read-only tools under a budget enforced in code. The reporter can only cite claims the tools verified, and falls back to a deterministic report. An MCP server also lets other agents check an approval or permit before signing: rules over on-chain evidence return allow, warn or block, and fail closed.", howCite: 7,
@@ -163,6 +163,8 @@ const SOURCES = [
   { n: 18, type: "Video", title: "Agon hackathon demo", href: "https://youtu.be/2ded1QWIE_g" },
   { n: 19, type: "Discussion", title: "Heym maintainers ship the proposed Python node (#136)", href: "https://github.com/heymrun/heym/discussions/136" },
   { n: 20, type: "Live", title: "Agon landing page", href: "https://agon-landing-mu.vercel.app" },
+  { n: 22, type: "Docs", title: "TraceIntel pre-sign check, before and after", href: "https://github.com/eshitakundu/TraceIntel/blob/main/docs/presign.md" },
+  { n: 23, type: "Docs", title: "TraceIntel model versus rule-based baseline", href: "https://github.com/eshitakundu/TraceIntel/blob/main/docs/model-vs-baseline.md" },
   { n: 21, type: "Recommendation", title: "LinkedIn recommendation, XPMC program", href: "https://www.linkedin.com/in/eshitakundu/details/recommendations/" }
 ];
 
@@ -250,10 +252,10 @@ const EXPERIENCE = [
 
 const ACHIEVEMENTS = [
   {
-    title: "2nd Place - BRICS-FS-36 Data Analysis & Visualization",
+    title: "Second prize, BRICS-FS-36 Data Analysis & Visualization",
     cert: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link",
-    org: "International final, China, Dec 2024",
-    desc: "Won 2nd Prize in the international final held in China and hosted by WorldSkills Russia and partner organizations."
+    org: "International final, China, 2024, competed remotely",
+    desc: "Won second prize in the international final held in China and hosted by WorldSkills Russia and partner organizations."
   },
   {
     title: "EL Excellence Award - Top 50 Learner",
@@ -287,12 +289,12 @@ const CERTIFICATIONS_MORE = [
   { name: "PRAYAS 2024", org: "", cert: "https://drive.google.com/file/d/1Zq0Yrm_673zGfjQP2Fzi01vTTBW6cq4W/view?usp=sharing" }
 ];
 
+// Same groups and wording as the résumé.
 const SKILLS = {
-  "Languages": ["JavaScript", "Python", "SQL"],
-  "GenAI & Agentic AI": [ "LLM agents", "agent orchestration", "MCP", "NVIDIA NIM APIs", "agent eval design", "grounding validators"],
-  "Data Engineering": ["dbt", "Snowflake", "AWS S3", "Apache Airflow", "ELT Pipelines", "PostgreSQL"],
-  "Analytics & BI": ["Apache Superset", "Tableau", "Power BI", "Excel", "Streamlit", "scikit-learn"],
-  "Tools & Infra": ["GitHub Actions", "Herdr", "tmux", "Docker", "CI/CD", "Git", "REST APIs", "UiPath (RPA)", "Oracle VBCS"]
+  "AI and agents": ["MCP (Python SDK, FastMCP)", "tool calling", "RAG", "prompt engineering", "LangChain", "LangGraph", "LangSmith"],
+  "LLMs and retrieval": ["Claude", "Gemini", "OpenRouter", "NVIDIA NIM", "embeddings", "FAISS"],
+  "Engineering": ["Python", "TypeScript", "SQL", "FastAPI", "React", "PostgreSQL", "GitHub Actions"],
+  "Cloud and testing": ["Docker", "AWS S3", "Cloudflare Workers", "LLM evals", "pytest", "Playwright", "Claude Code"]
 };
 
 // ---- PROJECTS -----------------------------------------------------------
@@ -387,6 +389,7 @@ const FLAGSHIP = [
   },
   {
     id: "study-buddy-mcp",
+    kind: "mcp-server",
     name: "Study Buddy MCP | Personal Study System",
     hex: ["#F5A3C7", "#6699FF"],
     caption: "a personal MCP server for studying, doubling as a full protocol reference",
@@ -396,6 +399,7 @@ const FLAGSHIP = [
   },
   {
     id: "github-ranker-mcp",
+    kind: "mcp-server",
     name: "GitHub Ranker | Remote MCP Server",
     hex: ["#6699FF", "#000000"],
     caption: "ranks candidates against a job description, automatically",
@@ -405,6 +409,7 @@ const FLAGSHIP = [
   },
   {
     id: "flowchart-mcp",
+    kind: "mcp-server",
     name: "Flowchart MCP Server",
     hex: ["#8FC97A", "#000000"],
     caption: "describe a process in English, get a flowchart back",
@@ -414,6 +419,7 @@ const FLAGSHIP = [
   },
   {
     id: "hn-mcp",
+    kind: "mcp-server",
     name: "Hacker News MCP Server",
     hex: ["#FFD84D", "#000000"],
     caption: "Hacker News, exposed as MCP tools",
@@ -550,12 +556,11 @@ const MESSAGES = [
 const HOME = {
   line: "I build AI assistants that check their facts before they answer.",
   meta: "AI engineer in Kolkata. Open to full-time roles, remote or anywhere in India.",
+  // The three hero facts: [figure, what it is, where to check it].
   trace: [
-    { label: "Built 2 AI tools anyone can try today", value: "2 live", href: "#work" },
-    { label: "Code merged into AMD's open-source AI agent framework", value: "9 merged", href: "#open-source" },
-    { label: "Tested to catch made-up answers", value: "0 made-up claims", href: "https://github.com/eshitakundu/TraceIntel/tree/main/evals" },
-    { label: "2nd place, international data analysis final in China", value: "2024", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
-    { label: "B.Tech in Computer Science, Sister Nivedita University", value: "CGPA 8.80", href: "resume.html" }
+    { value: "86% less", label: "tool-token overhead from my change to AMD GAIA, on a 15-tool benchmark", href: "https://github.com/amd/gaia/pull/8535" },
+    { value: "2 live agents", label: "TraceIntel checks crypto permissions, DevPulse reads Hacker News", href: "#work" },
+    { value: "2nd of 102", label: "for BLOWUP at MagicBlock's Solana Blitz v10", href: "https://x.com/magicblock/status/2128127152495460604" }
   ],
   work: {
     traceintel: {
@@ -564,21 +569,27 @@ const HOME = {
       proof: ["Live tests on 3 AI models:", "0 made-up claims", "https://github.com/eshitakundu/TraceIntel/tree/main/evals"],
       // [who decides, what happens]: shown as the "model or code" path under each project.
       steps: [["model", "Plans which on-chain lookups to run"], ["code", "Runs 3 read-only tools, inside a fixed budget"], ["model", "Writes the briefing and cites its evidence"], ["code", "Rejects any claim the tools didn't verify"]],
-      demo: "1:56"
+      demo: "1:56",
+      show: [0, 1, 2], // which CASES evidence rows the page shows
+      built: "Grounded is not the same as right. On 8 labelled scenarios, one model cited real evidence every time and still gave the wrong advice in 6. The best model got 7 right and plain rules got all 8. So the check that other agents call before signing has no model in the verdict: the model can only help explain it.", builtSource: 23
     },
     aris: {
       problem: "Picking a new library means digging through CVEs, GitHub activity and download charts, then judging whether it fits your codebase.",
       plain: "Name a library and point it at your repo. It researches the library across 8 sources and emails you a scored verdict: adopt, trial, hold or avoid.",
       proof: ["Every score is checked by", "38 automated tests", "https://github.com/eshitakundu/ARIS/actions/workflows/tests.yml"],
-      steps: [["code", "Runs 7 research branches at once, over 8 sources"], ["model", "Extracts the facts from what they find"], ["code", "Computes every score in 18 Python nodes"], ["model", "Narrates the scored brief you get by email"]],
+      steps: [["code", "Runs 7 research branches at once, over 8 sources"], ["model", "Extracts the facts from what they find"], ["code", "Computes every score in 18 Python nodes, covered by 38 tests in CI"], ["model", "Narrates the scored brief you get by email"]],
       demo: "1:21",
+      show: [],
+      built: "The workflow is a 104-node graph on my self-hosted fork of Heym. I added a node that runs Python, so scoring could stay out of the model, and proposed it upstream. The maintainers shipped it as a native feature.", builtSource: 19,
       status: "The hosted research backend is offline, so the site shows recorded reports and a demo video instead of running new briefs."
     },
     devpulse: {
       problem: "What developers think of a tool is buried in long Hacker News threads, and AI summaries of those threads can make up quotes.",
       plain: "Ask about any dev tool and get pros and cons from Hacker News, each one quoting and linking the actual comment.",
       proof: ["Checked word for word in a live run:", "149 quoted points", "https://github.com/eshitakundu/DevPulse/blob/main/evals/results/live-2026-11-17.json"],
-      steps: [["code", "Fetches the Hacker News threads about a tool"], ["model", "Proposes pros and cons, each with a quote"], ["code", "Drops a point if its quote isn't word for word"], ["code", "Allows one repair round, then falls back to rules"]]
+      steps: [["code", "Fetches the Hacker News threads about a tool"], ["model", "Proposes pros and cons, each with a quote"], ["code", "Drops a point if its quote isn't word for word"], ["code", "Allows one repair round, then falls back to rules"]],
+      show: [0, 1],
+      built: "It runs as a Python Worker on Cloudflare. Reports are cached in a D1 database, which cut the response time from 17.8 seconds to 0.27.", builtSource: 12
     }
   },
   oss: {
@@ -592,6 +603,8 @@ const HOME = {
       "A test that measures how many prompt tokens each MCP server costs.",
       "Stops MCP configs in the C++ agent from reading other apps' keyring passwords."
     ],
+    // One pull request per line of `changes`, in order; the rest are documentation fixes.
+    changePrs: [8535, 6525, 6724, 6629, 8121, 8294, 10862],
     merged: [8535, 6525, 6629, 6724, 6238, 6239, 8121, 8294, 10862],
     open: [],
     others: [
@@ -601,6 +614,11 @@ const HOME = {
       { name: "Heym", count: "idea adopted", text: "I proposed its Python code node; the maintainers built it", href: "https://github.com/heymrun/heym/discussions/136" }
     ]
   },
+  // Team builds that get a card of their own, above the smaller builds.
+  team: [
+    { name: "Agon", figure: "100+", unit: "registered accounts", role: "I co-designed the MCP server, with 8 typed tools that let AI clients like Claude Code research and paper-trade Solana tokens. I also specified the trade guard: plain code outside the model that caps size and slippage in about 3 microseconds.", at: "Colosseum hackathon", links: [["Open the site", "https://agon-landing-mu.vercel.app"], ["Watch the demo", "https://youtu.be/2ded1QWIE_g"]] },
+    { name: "BLOWUP", figure: "2nd", unit: "of 102 projects", role: "A six-player party game on Solana where players pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial.", at: "MagicBlock Solana Blitz v10", links: [["Play it", "https://blowup-magicblock.onrender.com"], ["Source", "https://github.com/luxw-tf/BlowUp-MagicBlock"]] }
+  ],
   more: [
     { name: "BLOWUP", tag: "Solana Blitz v10", href: "https://blowup-magicblock.onrender.com", plain: "A six-player party game on Solana where players pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial. Placed 2nd out of 102 projects." },
     { name: "Readmit", tag: "ETHGlobal Mumbai 2026", href: "https://readmit-kohl.vercel.app", plain: "Tells you which step of a new-style Ethereum transaction broke, why, and how to fix it. It then resends the corrected transaction." },
@@ -622,7 +640,7 @@ const HOME = {
   background: [
     { k: "Award", title: "Solana Blitz v10, 2nd place", text: "BLOWUP placed second among 102 projects.", href: "https://x.com/magicblock/status/2128127152495460604" },
     { k: "Experience", title: "Automation Developer and Business Analyst", text: "Federation University Australia industry program, Sep to Nov 2024. Built bots that saved a team 10+ hours a week.", href: "https://drive.google.com/file/d/1UYP0-IhTqH1KCa6GsnZkKMWBa8agiodJ/view?usp=sharing" },
-    { k: "Award", title: "2nd place, BRICS-FS-36 Data Analysis and Visualization", text: "International final, China, Dec 2024 (competed remotely).", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
+    { k: "Award", title: "Second prize, BRICS-FS-36 Data Analysis and Visualization", text: "International final, China, 2024. I competed remotely.", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
     { k: "Result", title: "Kaggle Gemma 4 Developer Agent, top 14%", text: "Ranked 972nd of 7,142 entries. I built an offline coding agent that reproduces a reported bug, edits the code and reruns the example to check the fix.", href: "https://www.kaggle.com/eshitakun/competitions" },
     { k: "Credential", title: "Deploy ADK agents to Agent Runtime", text: "Google Cloud Labs: OnAir badge, November 2026.", href: "https://www.credly.com/badges/7c10895f-5539-4410-845c-24fc9232c6df/public_url" },
     { k: "Credential", title: "OCI 2025 AI Foundations Associate", text: "Oracle certification, July 2025.", href: "https://drive.google.com/file/d/11d-zq13ilOsTe8kAMNJ35lhlTo-YA5TA/view?usp=sharing" },

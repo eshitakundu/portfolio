@@ -1,4 +1,3 @@
-document.querySelector('#printResume').addEventListener('click',()=>window.print());
 const resumeSections = document.querySelectorAll('.cv-content section[id]');
 const sectionObserver = new IntersectionObserver(entries=>{
   const active=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];

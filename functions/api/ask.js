@@ -3,6 +3,7 @@
 // read-only tools over KB, which scripts/build.mjs generates from js/data.js.
 // It returns the real tool calls it made, so the page can show each step.
 import { KB } from "../../lib/kb.js";
+import { ground } from "../../lib/ground.js";
 
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const NIM_MODEL = "meta/llama-3.3-70b-instruct";
@@ -22,7 +23,7 @@ const TOOLS = [
   { name: "search_projects", description: "Find Eshita's projects matching a topic, skill or keyword. Returns ids and one-line summaries.", parameters: { type: "object", properties: { query: { type: "string", description: "topic or keyword, e.g. MCP, security, evals" } }, required: ["query"] } },
   { name: "get_project", description: "Details, measured results and links for one project id from search_projects.", parameters: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
   { name: "get_open_source", description: "Eshita's open-source contributions (AMD GAIA and others) with pull request numbers.", parameters: { type: "object", properties: {} } },
-  { name: "get_background", description: "Education, experience, awards, location, what roles she wants, and how to contact her.", parameters: { type: "object", properties: {} } }
+  { name: "get_background", description: "Skills, education, experience, awards, location, what roles she wants, and how to contact her.", parameters: { type: "object", properties: {} } }
 ];
 
 const words = (s) => String(s).toLowerCase().match(/[a-z0-9]+/g) || [];
@@ -36,7 +37,7 @@ function runTool(name, args = {}) {
   if (name === "get_project") {
     const p = KB.projects.find((x) => x.id === String(args.id).toLowerCase().trim()) || KB.projects.find((x) => x.name.toLowerCase() === String(args.id).toLowerCase());
     if (!p) return { result: { error: "unknown id" }, note: "not found" };
-    return { result: { name: p.name, status: p.status, summary: p.plain, details: p.details, results: p.results }, note: p.name, links: p.links };
+    return { result: { name: p.name, status: p.status, stack: p.stack, summary: p.plain, details: p.details, results: p.results }, note: p.name, links: p.links };
   }
   if (name === "get_open_source") return { result: KB.oss, note: `${KB.oss.merged_total} merged PRs`, links: KB.ossLinks };
   if (name === "get_background") return { result: KB.background, note: "education, experience, contact", links: KB.backgroundLinks };
@@ -74,16 +75,15 @@ const PRESETS = {
     step(trace, links, "search_projects", { query: "" });
     const f = (id) => KB.projects.find((p) => p.id === id);
     const [ti, ar, dp] = ["traceintel", "aris", "devpulse"].map(f);
-    const smaller = KB.projects.filter((p) => !p.flagship).length;
+    const smaller = KB.projects.length - 3;
     [ti, ar, dp].forEach((p) => p.links[0] && links.set(p.links[0].href, p.links[0]));
-    return `Three AI agents: ${ti.name} (live) finds old crypto permissions that could still drain a wallet; ${ar.name} (recorded demo) tells a team whether a new library is safe to adopt; ${dp.name} (live) sums up what Hacker News thinks of a dev tool, quoting the source comment for every point. She also has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${smaller} smaller builds and hackathon projects.`;
+    return `Three AI agents: ${ti.name} (live) finds old crypto permissions that could still drain a wallet; ${ar.name} (recorded demo) tells a team whether a new library is safe to adopt; ${dp.name} (live) sums up what Hacker News thinks of a dev tool, quoting the source comment for every point. She also has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${smaller} other builds and hackathon projects.`;
   },
   [norm("Has she worked with MCP?")]: (trace, links) => {
-    const hits = step(trace, links, "search_projects", { query: "MCP" });
+    step(trace, links, "search_projects", { query: "MCP" });
     step(trace, links, "get_open_source", {});
-    const servers = KB.projects.filter((p) => !p.flagship && /mcp/i.test(p.name)).map((p) => p.name);
-    const others = (hits || []).filter((h) => !h.flagship && !/mcp/i.test(h.name)).map((h) => h.name);
-    return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has also built MCP servers: ${list(servers)}${others.length ? `, and used MCP in ${list(others)}` : ""}.`;
+    const servers = KB.projects.filter((p) => p.kind === "mcp-server").map((p) => p.name.replace(/ MCP( Server)?$/, ""));
+    return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, and she co-designed the one in Agon.`;
   },
   [norm("Is she open to remote work?")]: (trace, links) => {
     const b = step(trace, links, "get_background", {});
@@ -103,13 +103,30 @@ export function presetAnswer(q) {
   return { trace, answer, links: [...links.values()].slice(0, 3), mode: "preset" };
 }
 
-export async function runAgent(env, q) {
-  const chat = env.AI ? chatWorkersAI : chatNIM;
+export async function runAgent(env, q, chat = env.AI ? chatWorkersAI : chatNIM) {
   const messages = [{ role: "system", content: SYSTEM }, { role: "user", content: q }];
-  const trace = [], links = new Map(), seen = new Set();
+  const trace = [], links = new Map(), seen = new Set(), results = [];
+  const use = (name, args) => {
+    const t0 = Date.now(), out = runTool(name, args);
+    trace.push({ tool: name, args, ms: Date.now() - t0, note: out.note });
+    results.push(out.result);
+    (out.links || []).forEach((l) => links.set(l.href, l));
+    return out.result;
+  };
+  // No answer leaves without passing the grounding check: one repair, then the site's own data.
+  const settle = async (text) => {
+    const clean = (t) => String(t || "").replace(/\s+/g, " ").trim().slice(0, 700), evidence = JSON.stringify(results);
+    let answer = clean(text), g = ground(answer, evidence, q), status = "passed";
+    if (answer && !g.ok) {
+      messages.push({ role: "assistant", content: answer }, { role: "user", content: `These are not in the tool results: ${g.unsupported.slice(0, 8).join(", ")}. Rewrite the answer without them, using only the tool results.` });
+      answer = clean((await chat(env, messages, false)).text); g = ground(answer, evidence, q); status = "repaired";
+    }
+    if (!answer || !g.ok) { answer = fallback(results); status = "fallback"; }
+    return { trace, answer, links: [...links.values()].slice(0, 3), check: { status, checked: g.checked } };
+  };
   const answerNow = async () => {
     messages.push({ role: "user", content: "Answer the original question now, in plain English, using only the tool results above." });
-    return finish((await chat(env, messages, false)).text, trace, links);
+    return settle((await chat(env, messages, false)).text);
   };
   for (let step = 0; step <= MAX_STEPS; step++) {
     const { text, calls: raw } = await chat(env, messages, step < MAX_STEPS);
@@ -118,32 +135,31 @@ export async function runAgent(env, q) {
     if (!calls.length || step === MAX_STEPS) {
       if (!String(text || "").trim() && trace.length) return answerNow();
       if (!trace.length) { // the model skipped its tools: ground it anyway with a search
-        const t0 = Date.now(), out = runTool("search_projects", { query: q });
-        trace.push({ tool: "search_projects", args: { query: q }, ms: Date.now() - t0, note: out.note });
-        messages.push({ role: "assistant", content: "" }, { role: "user", content: `Tool search_projects returned: ${JSON.stringify(out.result)}. Answer the original question using only this.` });
-        const again = await chat(env, messages);
-        return finish(again.text, trace, links);
+        const found = use("search_projects", { query: q });
+        messages.push({ role: "user", content: `Tool search_projects returned: ${JSON.stringify(found)}. Answer the original question using only this.` });
+        return settle((await chat(env, messages, false)).text);
       }
-      return finish(text, trace, links);
+      return settle(text);
     }
     for (const c of calls.slice(0, 2)) {
-      const t0 = Date.now(), out = runTool(c.name, c.args);
-      trace.push({ tool: c.name, args: c.args, ms: Date.now() - t0, note: out.note });
-      (out.links || []).forEach((l) => links.set(l.href, l));
+      const result = JSON.stringify(use(c.name, c.args));
       if (env.AI) {
         messages.push({ role: "assistant", content: JSON.stringify({ name: c.name, arguments: c.args }) });
-        messages.push({ role: "tool", name: c.name, content: JSON.stringify(out.result) });
+        messages.push({ role: "tool", name: c.name, content: result });
       } else {
         const id = "call_" + trace.length;
         messages.push({ role: "assistant", content: "", tool_calls: [{ id, type: "function", function: { name: c.name, arguments: JSON.stringify(c.args) } }] });
-        messages.push({ role: "tool", tool_call_id: id, content: JSON.stringify(out.result) });
+        messages.push({ role: "tool", tool_call_id: id, content: result });
       }
     }
   }
 }
-function finish(text, trace, links) {
-  const answer = String(text || "").replace(/\s+/g, " ").trim().slice(0, 700) || "I can only talk about Eshita's work. Her résumé has everything.";
-  return { trace, answer, links: [...links.values()].slice(0, 3) };
+// Built from the tool results alone, with no model involved.
+function fallback(results) {
+  const flat = results.flat(), projects = flat.filter((r) => r?.name && r.summary).slice(0, 2);
+  if (projects.length) return `I couldn't verify a full answer to that. The closest work of hers: ${projects.map((p) => `${p.name}: ${p.summary.replace(/\.$/, "")}.`).join(" ")}`;
+  if (flat.some((r) => r?.gaia)) return `I couldn't verify a full answer to that. She has ${KB.oss.merged_total} pull requests merged into other people's projects, ${KB.oss.gaia.merged_prs.length} of them in AMD GAIA.`;
+  return "I can only talk about Eshita's work, and I couldn't verify an answer to that. Her résumé has the full picture.";
 }
 
 const hits = new Map();
