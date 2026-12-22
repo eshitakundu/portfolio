@@ -13,8 +13,7 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 | `404.html` | Not-found page |
 | `js/data.js` | Single source of truth for projects, open source and experience |
 | `js/render.js` | Turns `data.js` into HTML at build time. Not sent to visitors |
-| `js/main.js` | Browser behaviour: the checker, clips, demo player, agent panel |
-| `js/check.js` | The word-for-word claim checker, shared by the page, the build and the tests |
+| `js/main.js` | Browser behaviour: the eight-case test, gameplay clip, agent panel |
 | `css/base.css` | Palette, type and buttons shared by every page, in light and dark |
 | `css/home.css` | Home-page layout |
 | `lib/ground.js` | Checks every name and number in the agent's answer against its tool results |
@@ -22,8 +21,8 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 | `scripts/build.mjs` | Pre-renders the home page, writes `lib/kb.js`, then copies the site into `dist/` |
 | `scripts/kb.mjs` | Builds the agent's knowledge (`lib/kb.js`) from `data.js` |
 | `scripts/github.mjs` | Refreshes the GitHub numbers |
-| `test/` | Tests for the checker, the agent's grounding and fixed answers, facts shared with the résumé, and broken links |
-| `assets/fonts/` | Mona Sans (SIL Open Font License), self-hosted |
+| `test/` | Tests for the eight-case results, the agent's grounding and fixed answers, facts shared with the résumé, and broken links |
+| `assets/fonts/` | Familjen Grotesk (SIL Open Font License), self-hosted |
 | `_headers` | Cache and security headers for Cloudflare Pages |
 
 All content is in the HTML, so the page reads completely without JavaScript.

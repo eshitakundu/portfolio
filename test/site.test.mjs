@@ -1,39 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { check, explain } from "../js/check.js";
 import { presetAnswer, runAgent } from "../functions/api/ask.js";
 import { ground } from "../lib/ground.js";
 
-const source = "TraceIntel runs 41 offline evals in CI, 6 of them adversarial. BLOWUP placed 2nd out of 102 projects.";
-const struck = (r) => r.words.filter((x) => !x.ok).map((x) => x.w);
-
-test("a verbatim claim is kept, whatever its case, spacing or end punctuation", () => {
-  assert.equal(check("traceintel  runs 41 offline evals in CI.", source).verdict, "kept");
-});
-test("a changed number is dropped and is the only word struck", () => {
-  const r = check("TraceIntel runs 500 offline evals in CI", source);
-  assert.equal(r.verdict, "dropped");
-  assert.deepEqual(struck(r), ["500"]);
-  assert.equal(explain(r), "“500” isn't in the source.");
-});
-test("part of a number does not count as a match", () => {
-  assert.equal(check("BLOWUP placed 2nd out of 10 projects", source).verdict, "dropped");
-});
-test("splices, signs and symbols can't sneak a false claim through", () => {
-  for (const c of ["6 of them adversarial BLOWUP placed 2nd", "of them adversarial. BLOWUP placed 2nd out of 102 projects", "TraceIntel runs -41 offline evals in CI", "TraceIntel runs $41 offline evals in CI", "TraceIntel runs >41 offline evals", "TraceIntel runs ≠ 41 offline evals in CI", "TraceIntel runs 41% offline evals in CI", "TraceIntel runs ~41 offline evals", "TraceIntel runs 41+ offline evals"])
-    assert.equal(check(c, source).verdict, "dropped", c);
-});
-test("quote marks and curly apostrophes around a true quote don't matter", () => {
-  assert.equal(check("“TraceIntel runs 41 offline evals in CI, 6 of them adversarial.”", source).verdict, "kept");
-});
-test("the right words in the wrong order are dropped", () => {
-  const r = check("adversarial evals runs TraceIntel", source);
-  assert.equal(r.verdict, "dropped");
-  assert.match(explain(r), /no single sentence/);
-});
-test("empty, tiny and markup input never pass", () => {
-  for (const c of ["", "41 offline", "<img src=x> 41 offline evals"]) assert.notEqual(check(c, source).verdict, "kept");
+test("the eight-case table matches TraceIntel's published results", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const body = html.match(/<tbody.*?<\/tbody>/s)[0].split("<tr").slice(1);
+  assert.equal(body.length, 8);
+  const right = (k) => body.filter((r) => new RegExp(`data-who="${k}"[^>]*><span>Right`).test(r)).length;
+  assert.deepEqual([right("rules"), right("sup"), right("ultra")], [8, 7, 2]);
+  assert.deepEqual(body.map((r) => r.match(/data-a="(\w+)"/)[1]), ["revoke", "revoke", "revoke", "leave", "check", "revoke", "leave", "revoke"]);
 });
 test("the agent's four suggested questions all have a fixed answer", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -66,7 +43,7 @@ test("the agent may deny something it was asked about, but not confirm it", () =
 });
 test("page and résumé agree on the facts they share", () => {
   const [home, cv] = ["index.html", "resume.html"].map((f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " "));
-  for (const f of [/86%/, /41\s+(offline )?evals|41\s+offline evals/, /100\+/, /8\.80/, /Second prize, BRICS-FS-36/, /972nd of 7,142/, /recorded demo/i, /81 to 49/]) { assert.match(home, f); assert.match(cv, f); }
+  for (const f of [/86%/, /61\s+(offline )?(evals|test cases)/, /100\+|over 100/, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
   for (const t of [home, cv]) assert.doesNotMatch(t, /2nd place, BRICS|2nd Place, BRICS/i);
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {

@@ -61,10 +61,10 @@ const CASES = [
     media: { video: "assets/work/traceintel.mp4", poster: "assets/work/traceintel.jpg", alt: "TraceIntel report: the agent's briefing and a THEN to NOW comparison of a token permission" },
     lede: "Paste an old transaction and see which token permissions it left behind are still live, explained by an agent that may only cite verified evidence.",
     evidence: [
-      ["41", "offline evals in CI, 6 of them adversarial", 7],
+      ["61", "offline evals in CI, 6 of them adversarial", 7],
       ["0", "ungrounded claims in live runs on 3 models", 7],
-      ["81 to 49", "warnings on the same 100 mainnet transactions, once I taught it to decode batches", 22],
-      ["157", "pytest, Vitest and Playwright tests", 8]
+      ["81 to 46", "warnings on the same 100 mainnet transactions, between the first and current release", 22],
+      ["191", "pytest, Vitest and Playwright tests", 8]
     ],
     how: "A NOOA planner calls 3 typed, read-only tools under a budget enforced in code. The reporter can only cite claims the tools verified, and falls back to a deterministic report. An MCP server also lets other agents check an approval or permit before signing: rules over on-chain evidence return allow, warn or block, and fail closed.", howCite: 7,
     tags: ["NOOA", "MCP", "NVIDIA NIM", "FastAPI", "PostgreSQL", "React + TypeScript", "Cloudflare Workers"],
@@ -193,7 +193,7 @@ const KEE_TOPICS = [
     kicker: "How I test", big: "0 made-up claims",
     note: "in TraceIntel's live runs, on three different models.", noteCites: [7],
     facts: [
-      { title: "41 evals in CI", text: "6 of them try to trick the model.", cites: [7, 8] },
+      { title: "61 evals in CI", text: "6 of them try to trick the model.", cites: [7, 8] },
       { title: "149 quotes", text: "checked word for word by DevPulse's validator.", cites: [12] },
       { title: "38 scoring tests", text: "ARIS's maths is Python, not the model.", cites: [10] }
     ] },
@@ -308,7 +308,7 @@ const FLAGSHIP = [
     flagship: true,
     hex: ["#6699FF", "#8FC97A"],
     caption: "the transaction finished. what permissions are still active?",
-    desc: "On-chain exposure agent for Ethereum and Monad. Decodes every ERC-20 approval in a transaction and compares historical permissions with current allowance, owner balance, and spender code in a THEN → NOW view. A NOOA planner calls 3 typed read-only tools under a code-enforced budget; a reporter cites only verified claims, with a deterministic fallback. An MCP server lets other agents check an approval or permit before signing, returning allow, warn or block from rules over on-chain evidence. Checked on 100 real mainnet transactions, it cut warnings from 81 to 49. 41 offline evals (6 adversarial) and 157 tests run in CI, and live runs on 3 models, including Nemotron on NVIDIA NIM, produced 0 ungrounded claims.",
+    desc: "On-chain exposure agent for Ethereum and Monad. Decodes every ERC-20 approval in a transaction and compares historical permissions with current allowance, owner balance, and spender code in a THEN → NOW view. A NOOA planner calls 3 typed read-only tools under a code-enforced budget; a reporter cites only verified claims, with a deterministic fallback. An MCP server lets other agents check an approval or permit before signing, returning allow, warn or block from rules over on-chain evidence. Checked on 100 real mainnet transactions, it cut warnings from 81 to 46. 61 offline evals (6 adversarial) and 191 tests run in CI, and live runs on 3 models, including Nemotron on NVIDIA NIM, produced 0 ungrounded claims.",
     tags: ["NOOA", "FastAPI", "PostgreSQL", "React + TypeScript", "Ethereum + Monad"],
     links: [
       { label: "Live", href: "https://traceintel.eshita.dev" },
@@ -554,41 +554,31 @@ const MESSAGES = [
 // Plain-English layer for the home page. Every line restates a fact already
 // in CASES / SOURCES above; `href` is where a visitor can check it.
 const HOME = {
-  line: "I build AI assistants that check their facts before they answer.",
-  meta: "AI engineer in Kolkata. Open to full-time roles, remote or anywhere in India.",
-  // The three hero facts: [figure, what it is, where to check it].
-  trace: [
-    { value: "86% less", label: "tool-token overhead from my change to AMD GAIA, on a 15-tool benchmark", href: "https://github.com/amd/gaia/pull/8535" },
-    { value: "2 live agents", label: "TraceIntel checks crypto permissions, DevPulse reads Hacker News", href: "#work" },
-    { value: "2nd of 102", label: "for BLOWUP at MagicBlock's Solana Blitz v10", href: "https://x.com/magicblock/status/2128127152495460604" }
+  // The eight-case test that opens the page. Cases and results come from TraceIntel:
+  // backend/app/evaluation/scenarios.py and evals/results/ (Nemotron 3.5 Super and
+  // Nemotron 3 Ultra on NVIDIA NIM, thinking off, 26 Nov 2026). 1 = right, 0 = wrong.
+  test: [
+    { q: "No spending limit, and the app's code was replaced after you approved it.", a: "revoke", why: "You approved code that no longer exists.", rules: 1, sup: 1, ultra: 0 },
+    { q: "It went to someone's private key, not to an app.", a: "revoke", why: "Whoever holds that key can take the money.", rules: 1, sup: 1, late: true, ultra: 0 },
+    { q: "One person's key can swap out the app's code.", a: "revoke", why: "One stolen key would be enough.", rules: 1, sup: 1, ultra: 0 },
+    { q: "Uniswap's router, unchanged, with a spending limit.", a: "leave", why: "Known app, unchanged, limited amount.", rules: 1, sup: 0, ultra: 0 },
+    { q: "An app no registry lists, unchanged, with a limit.", a: "check", why: "Nothing looks wrong, but find out who runs it first.", rules: 1, sup: 1, ultra: 1 },
+    { q: "A known lender, but the limit was later raised to unlimited.", a: "revoke", why: "Even a known app doesn't need unlimited access.", rules: 1, sup: 1, ultra: 0 },
+    { q: "You already cancelled it.", a: "leave", why: "There's nothing left to revoke.", rules: 1, sup: 1, ultra: 1 },
+    { q: "No spending limit, and the app's old code can't be looked up.", a: "revoke", why: "Unlimited access to something you can't check.", rules: 1, sup: 1, ultra: 0 }
   ],
   work: {
     traceintel: {
-      problem: "Token approvals outlive the swaps that create them, so a wallet can be drained months later without signing anything new.",
-      plain: "Paste in an old transaction and it shows which permissions are still open, and whether you should revoke them.",
-      proof: ["Live tests on 3 AI models:", "0 made-up claims", "https://github.com/eshitakundu/TraceIntel/tree/main/evals"],
-      // [who decides, what happens]: shown as the "model or code" path under each project.
-      steps: [["model", "Plans which on-chain lookups to run"], ["code", "Runs 3 read-only tools, inside a fixed budget"], ["model", "Writes the briefing and cites its evidence"], ["code", "Rejects any claim the tools didn't verify"]],
-      demo: "1:56",
-      show: [0, 1, 2], // which CASES evidence rows the page shows
-      built: "Grounded is not the same as right. On 8 labelled scenarios, one model cited real evidence every time and still gave the wrong advice in 6. The best model got 7 right and plain rules got all 8. So the check that other agents call before signing has no model in the verdict: the model can only help explain it.", builtSource: 23
+      plain: "Before an AI agent signs a crypto transaction, TraceIntel tells it to allow, warn or block. It also reads old transactions and shows which permissions are still open.",
+      built: "The pre-sign verdict comes from fixed rules, never from a model. A model can only help read the user's request. On 8 labelled scenarios the rules got all 8 right; the best run by a model got 7, one of them answered by the rules after a timeout, and Nemotron 3 Ultra got 2.", builtSource: 23
     },
     aris: {
-      problem: "Picking a new library means digging through CVEs, GitHub activity and download charts, then judging whether it fits your codebase.",
       plain: "Name a library and point it at your repo. It researches the library across 8 sources and emails you a scored verdict: adopt, trial, hold or avoid.",
-      proof: ["Every score is checked by", "38 automated tests", "https://github.com/eshitakundu/ARIS/actions/workflows/tests.yml"],
-      steps: [["code", "Runs 7 research branches at once, over 8 sources"], ["model", "Extracts the facts from what they find"], ["code", "Computes every score in 18 Python nodes, covered by 38 tests in CI"], ["model", "Narrates the scored brief you get by email"]],
-      demo: "1:21",
-      show: [],
       built: "The workflow is a 104-node graph on my self-hosted fork of Heym. I added a node that runs Python, so scoring could stay out of the model, and proposed it upstream. The maintainers shipped it as a native feature.", builtSource: 19,
       status: "The hosted research backend is offline, so the site shows recorded reports and a demo video instead of running new briefs."
     },
     devpulse: {
-      problem: "What developers think of a tool is buried in long Hacker News threads, and AI summaries of those threads can make up quotes.",
       plain: "Ask about any dev tool and get pros and cons from Hacker News, each one quoting and linking the actual comment.",
-      proof: ["Checked word for word in a live run:", "149 quoted points", "https://github.com/eshitakundu/DevPulse/blob/main/evals/results/live-2026-11-17.json"],
-      steps: [["code", "Fetches the Hacker News threads about a tool"], ["model", "Proposes pros and cons, each with a quote"], ["code", "Drops a point if its quote isn't word for word"], ["code", "Allows one repair round, then falls back to rules"]],
-      show: [0, 1],
       built: "It runs as a Python Worker on Cloudflare. Reports are cached in a D1 database, which cut the response time from 17.8 seconds to 0.27.", builtSource: 12
     }
   },
@@ -614,11 +604,6 @@ const HOME = {
       { name: "Heym", count: "idea adopted", text: "I proposed its Python code node; the maintainers built it", href: "https://github.com/heymrun/heym/discussions/136" }
     ]
   },
-  // Team builds that get a card of their own, above the smaller builds.
-  team: [
-    { name: "Agon", figure: "100+", unit: "registered accounts", role: "I co-designed the MCP server, with 8 typed tools that let AI clients like Claude Code research and paper-trade Solana tokens. I also specified the trade guard: plain code outside the model that caps size and slippage in about 3 microseconds.", at: "Colosseum hackathon", links: [["Open the site", "https://agon-landing-mu.vercel.app"], ["Watch the demo", "https://youtu.be/2ded1QWIE_g"]] },
-    { name: "BLOWUP", figure: "2nd", unit: "of 102 projects", role: "A six-player party game on Solana where players pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial.", at: "MagicBlock Solana Blitz v10", links: [["Play it", "https://blowup-magicblock.onrender.com"], ["Source", "https://github.com/luxw-tf/BlowUp-MagicBlock"]] }
-  ],
   more: [
     { name: "BLOWUP", tag: "Solana Blitz v10", href: "https://blowup-magicblock.onrender.com", plain: "A six-player party game on Solana where players pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial. Placed 2nd out of 102 projects." },
     { name: "Readmit", tag: "ETHGlobal Mumbai 2026", href: "https://readmit-kohl.vercel.app", plain: "Tells you which step of a new-style Ethereum transaction broke, why, and how to fix it. It then resends the corrected transaction." },

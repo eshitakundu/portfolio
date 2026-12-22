@@ -1,28 +1,27 @@
-/* Shared by the home page, the résumé and the 404 page.
-   The palette comes from the portrait: its crimson backdrop, black jacket and blush. */
-@font-face{font-family:"Mona Sans";src:url(../assets/fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+/* Shared by the home page, the résumé and the 404 page. The page itself is black on
+   white: colour appears only inside the evidence a project shows. */
+@font-face{font-family:"Familjen Grotesk";src:url(../assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light dark;
-  --crimson:#6b141c;--crimson-deep:#560e14;--on-crimson:#fff3f2;--on-crimson-soft:#f0c4c3;
-  --bg:light-dark(#fff,#160a0c);--ink:light-dark(#1b0e10,#f8ecec);--muted:light-dark(#66504f,#c4a9aa);--line:light-dark(#e3d3d3,#43282b);
-  --blush:light-dark(#f9e7e6,#261114);--accent:light-dark(#a81c2c,#ff9a9f);--good:light-dark(#176b43,#7fd8a6);--mark:light-dark(#cdebd9,#1d4a34);
+  --bg:light-dark(#fff,#131313);--ink:light-dark(#111,#f1f1f1);--muted:light-dark(#595959,#adadad);--line:light-dark(#d6d6d6,#3b3b3b);
+  --wrong:light-dark(#b8321a,#ff8f78);--hn:#ff6600;--hn-tint:light-dark(#ffd9bd,#6b3208);
   --ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 "Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-stretch:112%;font-weight:650;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
 p,li{text-wrap:pretty}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 a:hover{text-decoration-color:currentColor}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-::selection{background:var(--crimson);color:var(--on-crimson)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--bg)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip-link{position:absolute;left:16px;top:-80px;z-index:30;padding:12px 16px;background:#fff;color:#1b0e10}.skip-link:focus{top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;transition:background-color .15s,color .15s,transform .15s var(--ease)}
 .btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--muted);border-color:var(--muted)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
