@@ -562,19 +562,23 @@ const HOME = {
       problem: "Token approvals outlive the swaps that create them, so a wallet can be drained months later without signing anything new.",
       plain: "Paste in an old transaction and it shows which permissions are still open, and whether you should revoke them.",
       proof: ["Live tests on 3 AI models:", "0 made-up claims", "https://github.com/eshitakundu/TraceIntel/tree/main/evals"],
+      // [who decides, what happens]: shown as the "model or code" path under each project.
+      steps: [["model", "Plans which on-chain lookups to run"], ["code", "Runs 3 read-only tools, inside a fixed budget"], ["model", "Writes the briefing and cites its evidence"], ["code", "Rejects any claim the tools didn't verify"]],
       demo: "1:56"
     },
     aris: {
       problem: "Picking a new library means digging through CVEs, GitHub activity and download charts, then judging whether it fits your codebase.",
       plain: "Name a library and point it at your repo. It researches the library across 8 sources and emails you a scored verdict: adopt, trial, hold or avoid.",
       proof: ["Every score is checked by", "38 automated tests", "https://github.com/eshitakundu/ARIS/actions/workflows/tests.yml"],
+      steps: [["code", "Runs 7 research branches at once, over 8 sources"], ["model", "Extracts the facts from what they find"], ["code", "Computes every score in 18 Python nodes"], ["model", "Narrates the scored brief you get by email"]],
       demo: "1:21",
       status: "The hosted research backend is offline, so the site shows recorded reports and a demo video instead of running new briefs."
     },
     devpulse: {
       problem: "What developers think of a tool is buried in long Hacker News threads, and AI summaries of those threads can make up quotes.",
       plain: "Ask about any dev tool and get pros and cons from Hacker News, each one quoting and linking the actual comment.",
-      proof: ["Checked word for word in a live run:", "149 quoted points", "https://github.com/eshitakundu/DevPulse/blob/main/evals/results/live-2026-11-17.json"]
+      proof: ["Checked word for word in a live run:", "149 quoted points", "https://github.com/eshitakundu/DevPulse/blob/main/evals/results/live-2026-11-17.json"],
+      steps: [["code", "Fetches the Hacker News threads about a tool"], ["model", "Proposes pros and cons, each with a quote"], ["code", "Drops a point if its quote isn't word for word"], ["code", "Allows one repair round, then falls back to rules"]]
     }
   },
   oss: {

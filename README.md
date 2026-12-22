@@ -8,31 +8,37 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 
 | Path | What it does |
 |---|---|
-| `index.html` | Portfolio page |
+| `index.html` | Portfolio page. Hand-written, except the blocks between `<!-- name:start -->` and `<!-- name:end -->`, which the build fills in |
 | `resume.html` + `css/resume.css` + `js/resume.js` | Web résumé with a print stylesheet |
+| `404.html` | Not-found page |
 | `js/data.js` | Single source of truth for projects, open source and experience |
-| `js/main.js` | Renders the sections from `data.js`; demo player, agent panel, motion and small interactions |
-| `css/editorial.css` | The site's base look |
-| `css/home.css` | Home-page sections, the agent panel and the motion layer |
+| `js/render.js` | Turns `data.js` into HTML at build time. Not sent to visitors |
+| `js/main.js` | Browser behaviour: the checker, clips, demo player, agent panel |
+| `js/check.js` | The word-for-word claim checker, shared by the page, the build and the tests |
+| `css/base.css` | Palette, type and buttons shared by every page, in light and dark |
+| `css/home.css` | Home-page layout |
 | `functions/api/ask.js` | The agent: Workers AI (NVIDIA NIM as fallback) with four read-only tools over the site's own data, rate limited |
+| `scripts/build.mjs` | Pre-renders the home page, writes `lib/kb.js`, then copies the site into `dist/` |
 | `scripts/kb.mjs` | Builds the agent's knowledge (`lib/kb.js`) from `data.js` |
-| `scripts/build.mjs` | Pre-renders the sections into `index.html` (same renderer as the browser, run in a Node `vm`), writes `lib/kb.js`, then copies the site into `dist/` |
-| `assets/work/` | Short silent loops and stills from the project demos |
-| `_headers` | Cache-control headers for Cloudflare Pages |
+| `scripts/github.mjs` | Refreshes the GitHub numbers |
+| `test/` | Tests for the checker, the agent's fixed answers and broken links |
+| `assets/fonts/` | Mona Sans (SIL Open Font License), self-hosted |
+| `_headers` | Cache and security headers for Cloudflare Pages |
 
-Pre-rendering means the content is in the HTML that search engines and link previews see, while the page still renders the same way in the browser.
+All content is in the HTML, so the page reads completely without JavaScript.
 
 ## The agent
 
-The panel only appears when `/api/ask` answers its health check, so the page is complete without it. To turn it on, add a **Workers AI** binding named `AI` to the Pages project (optional fallback: an `NIM_API_KEY` secret). The agent can only answer from `lib/kb.js` and shows each tool call it makes. Add `?agent=mock` to the URL to try the panel locally with canned answers.
+The section only appears when `/api/ask` answers its health check, so the page is complete without it. To turn it on, add a **Workers AI** binding named `AI` to the Pages project (optional fallback: an `NIM_API_KEY` secret). The agent can only answer from `lib/kb.js` and shows each tool call it makes. Add `?agent=mock` to the URL to try the panel locally with canned answers.
 
 ## Develop and deploy
 
 ```bash
+node --test                   # tests
 node scripts/build.mjs        # pre-render, rebuild the agent's knowledge and dist/
 npx serve dist                # preview locally
 ```
 
 Pushing to `main` deploys to Cloudflare Pages.
 
-To add a project, edit `js/data.js` and run the build. Entries with `draft: true` stay off the page.
+To add a project, edit `js/data.js` and run the build. Home-page wording is in the `HOME` object at the end of the file. Entries with `draft: true` stay off the page.
