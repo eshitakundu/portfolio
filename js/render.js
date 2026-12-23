@@ -35,7 +35,7 @@ export function renderAll({ HOME, SKILLS, GITHUB }) {
     const now = dashes(after, 5, 11), rest = dashes(before, now.end + 12, 29), H = rest.end - PITCH + 5;
     const pct = (y) => `${((y / H) * 100).toFixed(2)}%`;
     return `<div class="tokens"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="rest" d="${rest.d}"/><path class="now" d="${now.d}"/></svg>
-<div class="hang"><p style="top:${pct(now.y[2])}"><b>${fmt(after)} after:</b> relevant tools and a menu</p><p style="top:${pct(rest.y[17])}"><b>${fmt(before)} before:</b> every tool described</p></div></div>`;
+<div class="hang"><p style="top:${pct(now.y[2])}"><b>After: ${fmt(after)}</b> relevant tools and a menu</p><p style="top:${pct(rest.y[17])}"><b>Before: ${fmt(before)}</b> every tool described</p></div></div>`;
   };
 
   const gaia = () => `<ul class="prs">${oss.changes.map((t, i) => (![8535, 6525, 10862].includes(oss.changePrs[i]) ? `<li>${t.replace(/\.$/, "")} ${pr(oss.changePrs[i])}</li>` : "")).join("")}<li>Corrected the documentation ${oss.merged.filter((n) => !oss.changePrs.includes(n)).map(pr).join(" and ")}</li></ul>`;
