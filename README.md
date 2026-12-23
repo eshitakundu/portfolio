@@ -13,19 +13,19 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 | `404.html` | Not-found page |
 | `js/data.js` | Single source of truth for projects, open source and experience |
 | `js/render.js` | Turns `data.js` into HTML at build time. Not sent to visitors |
-| `js/main.js` | Browser behaviour: the eight-case test, gameplay clip, agent panel |
-| `css/base.css` | Palette, type and buttons shared by every page, in light and dark |
-| `css/home.css` | Home-page layout |
+| `js/main.js` | Browser behaviour: gameplay clip, agent panel |
+| `css/base.css` | Palette and type shared by every page, in light and dark |
+| `css/home.css` | Home-page layout, including the blue lines that join a detail to its note |
 | `lib/ground.js` | Checks every name and number in the agent's answer against its tool results |
 | `functions/api/ask.js` | The agent: Workers AI (NVIDIA NIM as fallback) with four read-only tools over the site's own data, rate limited |
 | `scripts/build.mjs` | Pre-renders the home page, writes `lib/kb.js`, then copies the site into `dist/` |
 | `scripts/kb.mjs` | Builds the agent's knowledge (`lib/kb.js`) from `data.js` |
 | `scripts/github.mjs` | Refreshes the GitHub numbers |
-| `test/` | Tests for the eight-case results, the agent's grounding and fixed answers, facts shared with the résumé, and broken links |
-| `assets/fonts/` | Familjen Grotesk (SIL Open Font License), self-hosted |
+| `test/` | Tests for the eight-case results, the token drawing, the lines, the agent's grounding and fixed answers, facts shared with the résumé, and broken links |
+| `assets/fonts/` | Kreon and Alegreya Sans (SIL Open Font License), self-hosted |
 | `_headers` | Cache and security headers for Cloudflare Pages |
 
-All content is in the HTML, so the page reads completely without JavaScript.
+All content is in the HTML, so the page reads completely without JavaScript. The blue lines are CSS borders on boxes that touch both the detail and its note, or are placed as percentages of the picture they point into, so they need no script and stay attached at any width.
 
 ## The agent
 
@@ -41,4 +41,4 @@ npx serve dist                # preview locally
 
 Pushing to `main` deploys to Cloudflare Pages.
 
-To add a project, edit `js/data.js` and run the build. Home-page wording is in the `HOME` object at the end of the file. Entries with `draft: true` stay off the page.
+To add a project, edit `js/data.js` and run the build. The home page's lists, token figures and eight test cases are in the `HOME` object at the end of the file; the paragraphs are in `index.html`. Items marked `onPage` have their own section, so they stay out of the lists.

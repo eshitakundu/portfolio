@@ -1,27 +1,27 @@
-/* Shared by the home page, the résumé and the 404 page. The page itself is black on
-   white: colour appears only inside the evidence a project shows. */
-@font-face{font-family:"Familjen Grotesk";src:url(../assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Shared by the home page, the résumé and the 404 page.
+   Yellow paper, dark ink, and one blue that is only ever used for the lines that
+   join a detail to its explanation. Red belongs to TraceIntel's BLOCK and wrong answers. */
+@font-face{font-family:Kreon;src:url(../assets/fonts/kreon.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../assets/fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(../assets/fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;
-  --bg:light-dark(#fff,#131313);--ink:light-dark(#111,#f1f1f1);--muted:light-dark(#595959,#adadad);--line:light-dark(#d6d6d6,#3b3b3b);
-  --wrong:light-dark(#b8321a,#ff8f78);--hn:#ff6600;--hn-tint:light-dark(#ffd9bd,#6b3208);
-  --ease:cubic-bezier(.23,1,.32,1)}
+  --bg:#fce694;--ink:#22203a;--muted:#5c5230;--rule:#cfb659;
+  --mark:#2744c4;--red:#b0211a;--faint:#96803a;
+  --slab:Kreon,Rockwell,"Roboto Slab",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1f1d35;--ink:#f7e7b3;--muted:#bdb193;--rule:#49446a;--mark:#93a7ff;--red:#ff8169;--faint:#6f6a93}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 "Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3,p,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
-p,li{text-wrap:pretty}
-img,video{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
-a:hover{text-decoration-color:currentColor}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1875rem/1.42 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--slab);font-weight:700;line-height:1.1;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+img,video,svg{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:3px}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 ::selection{background:var(--ink);color:var(--bg)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip-link{position:absolute;left:16px;top:-80px;z-index:30;padding:12px 16px;background:#fff;color:#1b0e10}.skip-link:focus{top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;transition:background-color .15s,color .15s,transform .15s var(--ease)}
-.btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--muted);border-color:var(--muted)}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:30;padding:12px 16px;background:var(--ink);color:var(--bg)}.skip-link:focus{top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}

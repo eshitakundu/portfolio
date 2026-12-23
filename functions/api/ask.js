@@ -71,25 +71,25 @@ function step(trace, links, name, args) {
   return out.result;
 }
 const PRESETS = {
-  [norm("What has she built?")]: (trace, links) => {
+  [norm("What has Eshita built?")]: (trace, links) => {
     step(trace, links, "search_projects", { query: "" });
     const f = (id) => KB.projects.find((p) => p.id === id);
     const [ti, ar, dp] = ["traceintel", "aris", "devpulse"].map(f);
     const smaller = KB.projects.length - 3;
     [ti, ar, dp].forEach((p) => p.links[0] && links.set(p.links[0].href, p.links[0]));
-    return `Three AI agents: ${ti.name} (live) finds old crypto permissions that could still drain a wallet; ${ar.name} (recorded demo) tells a team whether a new library is safe to adopt; ${dp.name} (live) sums up what Hacker News thinks of a dev tool, quoting the source comment for every point. She also has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${smaller} other builds and hackathon projects.`;
+    return `Three AI agents: ${ti.name} (live) checks crypto payments before an AI agent makes them; ${ar.name} (recorded demo) tells a team whether a new library is safe to adopt; ${dp.name} (live) sums up what Hacker News thinks of a dev tool, quoting the source comment for every point. She also has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${smaller} other builds and hackathon projects.`;
   },
-  [norm("Has she worked with MCP?")]: (trace, links) => {
+  [norm("Has Eshita worked with MCP?")]: (trace, links) => {
     step(trace, links, "search_projects", { query: "MCP" });
     step(trace, links, "get_open_source", {});
     const servers = KB.projects.filter((p) => p.kind === "mcp-server").map((p) => p.name.replace(/ MCP( Server)?$/, ""));
     return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, and she co-designed the one in Agon.`;
   },
-  [norm("Is she open to remote work?")]: (trace, links) => {
+  [norm("Is Eshita open to remote work?")]: (trace, links) => {
     const b = step(trace, links, "get_background", {});
     return `Yes. She is looking for full-time AI engineering roles, remote or anywhere in India, and is based in ${b.location}. Email: ${b.contact.email}.`;
   },
-  [norm("What has she done in open source?")]: (trace, links) => {
+  [norm("What has Eshita done in open source?")]: (trace, links) => {
     const o = step(trace, links, "get_open_source", {});
     const others = o.others.map((x) => x.split(":")[0] + " (" + x.split(":")[1].split(",")[0].trim() + ")");
     return `Her main open-source work is in AMD GAIA, AMD's framework for running AI agents locally: ${o.gaia.merged_prs.length} pull requests merged${o.gaia.open_prs.length ? ` and ${o.gaia.open_prs.length} in review` : ""}, mostly on its MCP layer. She has also contributed to ${list(others)}.`;

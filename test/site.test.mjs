@@ -4,13 +4,35 @@ import fs from "node:fs";
 import { presetAnswer, runAgent } from "../functions/api/ask.js";
 import { ground } from "../lib/ground.js";
 
+const text = (html) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+
 test("the eight-case table matches TraceIntel's published results", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const body = html.match(/<tbody.*?<\/tbody>/s)[0].split("<tr").slice(1);
   assert.equal(body.length, 8);
   const right = (k) => body.filter((r) => new RegExp(`data-who="${k}"[^>]*><span>Right`).test(r)).length;
+  const wrong = (k) => body.filter((r) => new RegExp(`data-who="${k}"[^>]*><span>Wrong`).test(r)).length;
   assert.deepEqual([right("rules"), right("sup"), right("ultra")], [8, 7, 2]);
+  assert.deepEqual([wrong("rules"), wrong("sup"), wrong("ultra")], [0, 1, 6]);
+  assert.deepEqual([...html.match(/<tfoot.*?<\/tfoot>/s)[0].matchAll(/<b>(\d+)<\/b>/g)].map((m) => +m[1]), [8, 7, 2]);
+  assert.match(text(html), /in all 8, Nemotron 3\.5 Super in 7 and Nemotron 3 Ultra in 2/);
+  assert.match(text(html), /One of Nemotron 3\.5 Super.s seven came from the rules/);
   assert.deepEqual(body.map((r) => r.match(/data-a="(\w+)"/)[1]), ["revoke", "revoke", "revoke", "leave", "check", "revoke", "leave", "revoke"]);
+});
+test("the token drawing has one dash per token, and 86% keeps its scope and trade-off", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const count = (c) => html.match(new RegExp(`<path class="${c}" d="([^"]+)"`))[1].match(/h\d+/g).length;
+  assert.equal(count("now"), 229);
+  assert.equal(count("rest"), 1681);
+  assert.equal(Math.round((1 - 229 / 1681) * 100), 86);
+  assert.match(text(html), /86% fewer tokens, measured on GAIA.s web profile with 15 tools[^<]*76% of the tools it needed, down from 100%/);
+});
+test("every line has words at both ends and stays out of the reading order", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const runs = html.split('class="run"').slice(1);
+  assert.equal(runs.length, 7);
+  for (const r of runs) assert.match(r, /class="t">[^<]+<\/span><i aria-hidden="true"><\/i><span class="n">(<span class="sr-only">\(<\/span>)?[^<]+/);
+  assert.equal(html.match(/class="point".*?<\/div>/s)[0].match(/<span>/g).length, html.match(/<blockquote class="parts".*?<\/blockquote>/s)[0].match(/<span>/g).length);
 });
 test("the agent's four suggested questions all have a fixed answer", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -19,7 +41,7 @@ test("the agent's four suggested questions all have a fixed answer", () => {
   for (const q of qs) assert.ok(presetAnswer(q)?.answer, q);
 });
 test("the MCP answer names her MCP servers and not the DevOps hub", () => {
-  const { answer } = presetAnswer("Has she worked with MCP?");
+  const { answer } = presetAnswer("Has Eshita worked with MCP?");
   for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "Agon", "TraceIntel"]) assert.ok(answer.includes(n), n);
   assert.ok(!/DevOps/i.test(answer));
 });
@@ -43,7 +65,7 @@ test("the agent may deny something it was asked about, but not confirm it", () =
 });
 test("page and résumé agree on the facts they share", () => {
   const [home, cv] = ["index.html", "resume.html"].map((f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " "));
-  for (const f of [/86%/, /61\s+(offline )?(evals|test cases)/, /100\+|over 100/, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
+  for (const f of [/86%/, /61\s+(offline )?(evals|test cases)/, /100\+|(over|more than) 100 accounts/, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
   for (const t of [home, cv]) assert.doesNotMatch(t, /2nd place, BRICS|2nd Place, BRICS/i);
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {

@@ -13,7 +13,7 @@ const BIO = {
   whisper: "she/her | Kolkata | open to full-time roles",
   photoSrc: "assets/img/avatar-photo.webp",
   body: `
-    <p>I built and deployed <strong>ARIS</strong>, a live tool that scores whether a software dependency is safe to adopt. It runs on a self-hosted fork of Heym.</p>
+    <p>I built and deployed <strong>ARIS</strong>, a tool that scores whether a software dependency is safe to adopt. It runs on a self-hosted fork of Heym.</p>
     <p>Most of my time goes into the unglamorous parts: getting scoring logic to give the same answer twice, keeping agent workflows from silently breaking, and building dashboards that hold up once people start clicking around in them.</p>
     <p>I won <strong>2nd Prize</strong> at the BRICS-FS-36 international final in China, hosted by WorldSkills Russia and partner organizations.</p>
   `
@@ -35,7 +35,7 @@ const TERMINAL_LINES = [
   { cmd: true, text: "ps --running" },
   { text: "TraceIntel.exe      RUNNING" },
   { text: "DevPulse.exe        RUNNING" },
-  { text: "ARIS.exe            RUNNING" },
+  { text: "ARIS.exe            OFFLINE, saved reports" },
   { text: "job-search.exe      RUNNING" },
   { cmd: true, text: "contact --email" },
   { text: "eshita.kundu.2026@gmail.com" },
@@ -81,16 +81,16 @@ const CASES = [
     name: "ARIS",
     host: "aris.eshita.dev",
     media: { video: "assets/work/aris.mp4", poster: "assets/work/aris.jpg", alt: "ARIS run console: seven evidence branches filling in, ending in a Keep 72.6 verdict" },
-    lede: "Name a package and point ARIS at your repo. Seven parallel branches gather evidence from 8 sources, and you get an emailed brief with an adopt, trial, hold or avoid verdict.",
+    lede: "Name a package and point ARIS at your repo. Seven parallel branches gather evidence from 8 sources, and you get an emailed brief with a keep, adopt, trial, hold or avoid verdict.",
     evidence: [
       ["104", "node DAG with 7 evidence branches running in parallel", 9],
       ["18", "Python nodes compute every score; LLMs only extract and narrate", 9],
       ["38", "scoring tests in CI", 10]
     ],
-    how: "Runs on my self-hosted fork of Heym. I proposed its Python exec node upstream, and the maintainers of the 1.7K-star project shipped it as a native feature.", howCite: 19,
+    how: "Runs on my self-hosted fork of Heym. I proposed its Python exec node upstream, and the maintainers built their own version into the project.", howCite: 19,
     tags: ["Heym", "Python", "NVIDIA NIM", "GitHub / OSV / Tavily", "Docker + Cloudflare Tunnel"],
     links: [
-      { label: "Open live", href: "https://aris.eshita.dev", primary: true },
+      { label: "Saved reports", href: "https://aris.eshita.dev", primary: true },
       { label: "Watch 1:21 demo", href: "https://drive.google.com/file/d/1jML5SADdQUz9jS4FM7lG59d3zc-DFHqd/view?usp=sharing" },
       { label: "Code", href: "https://github.com/eshitakundu/ARIS" }
     ]
@@ -105,7 +105,7 @@ const CASES = [
     lede: "Ask what developers think of a tool and get pros and cons where every point quotes a Hacker News comment word for word and links to it.",
     evidence: [
       ["149", "verbatim-cited points in a live run over 20 tools", 12],
-      ["18/19", "model reports passed the quote validator", 12],
+      ["18 of 19", "published reports were written by the model, the other by a rule-based version; one of the 20 requests failed", 12],
       ["0.27 s", "cached response, down from 17.8 s, with Cloudflare D1", 12]
     ],
     how: "The model only proposes. A validator keeps a point only if its quote appears word for word in the comment it cites, with one repair round and a rule-based fallback.", howCite: 13,
@@ -144,7 +144,7 @@ const CASES = [
 // and CASES evidence rows carry the source number as a third element.
 const SOURCES = [
   { n: 1, type: "Live", title: "TraceIntel, running", href: "https://traceintel.eshita.dev" },
-  { n: 2, type: "Live", title: "ARIS, running", href: "https://aris.eshita.dev" },
+  { n: 2, type: "Site", title: "ARIS, saved reports (research server offline)", href: "https://aris.eshita.dev" },
   { n: 3, type: "Live", title: "DevPulse, running", href: "https://devpulse.eshita.dev/?tool=Bun" },
   { n: 4, type: "PRs", title: "My merged pull requests in amd/gaia", href: "https://github.com/amd/gaia/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },
   { n: 5, type: "Credential", title: "BRICS-FS-36 second prize certificate", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
@@ -179,11 +179,11 @@ const KEE_TOPICS = [
     facts: [
       { title: "AI engineer", text: "Kolkata, India" },
       { title: "B.Tech, Computer Science", text: "CGPA 8.80" },
-      { title: "3 agents live", text: "TraceIntel, ARIS, DevPulse", cites: [1, 2, 3], go: "#work" }
+      { title: "2 agents live", text: "TraceIntel and DevPulse. ARIS shows saved reports.", cites: [1, 2, 3], go: "#work" }
     ] },
-  { id: "projects", label: "projects()", sub: "3 agents, live", pose: "laptop", side: "left", wash: "#d2dbe7", inkTone: "#22201c",
-    kicker: "Projects", big: "3 agents, all live",
-    note: "Open any of them right now.",
+  { id: "projects", label: "projects()", sub: "2 live, 1 with saved reports", pose: "laptop", side: "left", wash: "#d2dbe7", inkTone: "#22201c",
+    kicker: "Projects", big: "3 agents",
+    note: "TraceIntel and DevPulse are live. ARIS shows saved reports.",
     facts: [
       { img: "assets/work/traceintel.jpg", title: "TraceIntel", text: "Which token permissions did an old transaction leave behind?", cites: [1, 7], go: "#project-traceintel" },
       { img: "assets/work/aris.jpg", title: "ARIS", text: "Should this dependency enter your stack? A scored brief, by email.", cites: [2, 9], go: "#project-aris" },
@@ -325,7 +325,7 @@ const FLAGSHIP = [
     desc: "Agent workflow that scores a software dependency against your repo across 6 weighted dimensions and emails a verdict-backed Adoption Brief. A 104-node DAG with 7 parallel evidence branches runs on a self-hosted Heym fork; LLMs only extract and narrate, while 18 Python nodes compute every score, covered by 38 tests in CI. I proposed the Python exec node to Heym, and its maintainers shipped it as a native Code node. Ran with Docker Compose on a DigitalOcean droplet behind a Cloudflare Tunnel.",
     tags: ["Heym self-hosted fork", "PythonExec node", "LLM Agents", "NVIDIA NIM", "GitHub/OSV/Tavily APIs"],
     links: [
-      { label: "Live", href: "https://aris.eshita.dev" },
+      { label: "Saved reports", href: "https://aris.eshita.dev" },
       { label: "Demo", href: "https://drive.google.com/file/d/1jML5SADdQUz9jS4FM7lG59d3zc-DFHqd/view?usp=sharing" },
       { label: "GitHub", href: "https://github.com/eshitakundu/ARIS" }
     ]
@@ -335,7 +335,7 @@ const FLAGSHIP = [
     name: "DevPulse | Grounded Opinions from Hacker News",
     hex: ["#FFD84D", "#6699FF"],
     caption: "what do developers actually say about a tool?",
-    desc: "Reads the Hacker News threads about a developer tool and returns pros and cons where every point quotes a comment word for word and links to it. The model only proposes; a validator keeps a point only if its quote appears word for word in the comment it cites, with one repair round and a rule-based fallback. In a live run over 20 tools, the model wrote 18 of 19 reports that passed validation (149 verbatim-cited points), and the D1 cache cut response time from 17.8 s to 0.27 s. Runs as a Python Worker on Cloudflare.",
+    desc: "Reads the Hacker News threads about a developer tool and returns pros and cons where every point quotes a comment word for word and links to it. The model only proposes; a validator keeps a point only if its quote appears word for word in the comment it cites, with one repair round and a rule-based fallback. In a live run over 20 tools, 19 reports came back and one request failed. The model wrote 18 of them and a rule-based version the other (149 verbatim-cited points in all), and the D1 cache cut response time from 17.8 s to 0.27 s. Runs as a Python Worker on Cloudflare.",
     tags: ["Python", "FastAPI", "Pydantic", "OpenRouter", "Cloudflare Workers + D1"],
     links: [
       { label: "Live", href: "https://devpulse.eshita.dev/?tool=Bun" },
@@ -554,18 +554,19 @@ const MESSAGES = [
 // Plain-English layer for the home page. Every line restates a fact already
 // in CASES / SOURCES above; `href` is where a visitor can check it.
 const HOME = {
-  // The eight-case test that opens the page. Cases and results come from TraceIntel:
+  // TraceIntel's eight test cases, shown as a table. Cases and results come from TraceIntel:
   // backend/app/evaluation/scenarios.py and evals/results/ (Nemotron 3.5 Super and
   // Nemotron 3 Ultra on NVIDIA NIM, thinking off, 26 Nov 2026). 1 = right, 0 = wrong.
+  // `late`: the model timed out and the rules answered.
   test: [
-    { q: "No spending limit, and the app's code was replaced after you approved it.", a: "revoke", why: "You approved code that no longer exists.", rules: 1, sup: 1, ultra: 0 },
-    { q: "It went to someone's private key, not to an app.", a: "revoke", why: "Whoever holds that key can take the money.", rules: 1, sup: 1, late: true, ultra: 0 },
-    { q: "One person's key can swap out the app's code.", a: "revoke", why: "One stolen key would be enough.", rules: 1, sup: 1, ultra: 0 },
-    { q: "Uniswap's router, unchanged, with a spending limit.", a: "leave", why: "Known app, unchanged, limited amount.", rules: 1, sup: 0, ultra: 0 },
-    { q: "An app no registry lists, unchanged, with a limit.", a: "check", why: "Nothing looks wrong, but find out who runs it first.", rules: 1, sup: 1, ultra: 1 },
-    { q: "A known lender, but the limit was later raised to unlimited.", a: "revoke", why: "Even a known app doesn't need unlimited access.", rules: 1, sup: 1, ultra: 0 },
-    { q: "You already cancelled it.", a: "leave", why: "There's nothing left to revoke.", rules: 1, sup: 1, ultra: 1 },
-    { q: "No spending limit, and the app's old code can't be looked up.", a: "revoke", why: "Unlimited access to something you can't check.", rules: 1, sup: 1, ultra: 0 }
+    { q: "No spending limit. The app's code changed after the user approved it.", a: "revoke", why: "The user approved different code.", rules: 1, sup: 1, ultra: 0 },
+    { q: "The permission went to a personal account instead of an app.", a: "revoke", why: "Whoever holds that account's key can take the money.", rules: 1, sup: 1, late: true, ultra: 0 },
+    { q: "There is a spending limit, but one person can replace the app's code.", a: "revoke", why: "One stolen key would be enough to change what the app does.", rules: 1, sup: 1, ultra: 0 },
+    { q: "Uniswap, a well-known exchange. Its code is unchanged and there is a limit.", a: "leave", why: "The app is known and the amount is limited.", rules: 1, sup: 0, ultra: 0 },
+    { q: "An app TraceIntel doesn't recognise. Its code is unchanged and there is a limit.", a: "check", why: "Nothing looks wrong, but it isn't clear who runs it.", rules: 1, sup: 1, ultra: 1 },
+    { q: "A known lending app. The limit was later raised to unlimited.", a: "revoke", why: "The app can now take more than the original permission allowed.", rules: 1, sup: 1, ultra: 0 },
+    { q: "The user already cancelled the permission.", a: "leave", why: "There is nothing left to remove.", rules: 1, sup: 1, ultra: 1 },
+    { q: "No spending limit, and the app's earlier code can't be looked up.", a: "revoke", why: "Access is unlimited and there's no way to tell whether the code changed.", rules: 1, sup: 1, ultra: 0 }
   ],
   work: {
     traceintel: {
@@ -573,8 +574,8 @@ const HOME = {
       built: "The pre-sign verdict comes from fixed rules, never from a model. A model can only help read the user's request. On 8 labelled scenarios the rules got all 8 right; the best run by a model got 7, one of them answered by the rules after a timeout, and Nemotron 3 Ultra got 2.", builtSource: 23
     },
     aris: {
-      plain: "Name a library and point it at your repo. It researches the library across 8 sources and emails you a scored verdict: adopt, trial, hold or avoid.",
-      built: "The workflow is a 104-node graph on my self-hosted fork of Heym. I added a node that runs Python, so scoring could stay out of the model, and proposed it upstream. The maintainers shipped it as a native feature.", builtSource: 19,
+      plain: "Name a library and point it at your repo. It researches the library across 8 sources and emails you a scored verdict: keep, adopt, trial, hold or avoid.",
+      built: "The workflow is a 104-node graph on my self-hosted fork of Heym. I added a node that runs Python, so scoring could stay out of the model, and proposed it upstream. The maintainers built their own version into Heym.", builtSource: 19,
       status: "The hosted research backend is offline, so the site shows recorded reports and a demo video instead of running new briefs."
     },
     devpulse: {
@@ -584,53 +585,58 @@ const HOME = {
   },
   oss: {
     plain: "I added on-demand MCP tool loading to AMD GAIA. In a 15-tool web-profile benchmark, it cut first-turn tool token overhead by 86%.",
+    // Tokens spent on tool descriptions in the first turn, from the benchmark in #8535.
+    tokens: { before: 1681, after: 229 },
+    // The home page tells the story of the first change; the others are listed under it.
     changes: [
       "Shipped on-demand MCP tool loading in v0.27.1.",
-      "Fixed GAIA's MCP client to follow the spec, so servers built with the official MCP SDK accept it.",
-      "Made AI calls stop as soon as the requesting app disconnects.",
-      "Keeps saved connectors in sync when the connector catalog changes.",
-      "Passes large tool results by reference to keep them out of the prompt.",
-      "A test that measures how many prompt tokens each MCP server costs.",
-      "Stops MCP configs in the C++ agent from reading other apps' keyring passwords."
+      "Fixed the MCP client so it works with servers built on the official MCP toolkit.",
+      "Stopped the model's work when the app that asked for it disconnects.",
+      "Kept saved tool connections up to date when GAIA's catalog changes.",
+      "Passed large tool results between tools without putting them in the prompt.",
+      "Added a way to measure how many tokens each connected server uses.",
+      "Stopped tool configurations in the C++ version from reading other apps' saved passwords."
     ],
     // One pull request per line of `changes`, in order; the rest are documentation fixes.
     changePrs: [8535, 6525, 6724, 6629, 8121, 8294, 10862],
     merged: [8535, 6525, 6629, 6724, 6238, 6239, 8121, 8294, 10862],
     open: [],
     others: [
-      { name: "CrossGL crosstl", count: "2 merged", text: "Fixes in a shader compiler", href: "https://github.com/CrossGL/crosstl/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },
-      { name: "ai-engineering-from-scratch", count: "2 merged", text: "Corrected tutor lesson counts and revised quiz answers", href: "https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v2026.11.2" },
-      { name: "OpenWA", count: "accepted answer", text: "Explained how to connect its MCP server to ChatGPT", href: "https://github.com/rmyndharis/OpenWA/discussions/2035" },
-      { name: "Heym", count: "idea adopted", text: "I proposed its Python code node; the maintainers built it", href: "https://github.com/heymrun/heym/discussions/136" }
+      { name: "CrossGL", count: "2 merged", text: "Two merged fixes to a tool that translates graphics code between languages", href: "https://github.com/CrossGL/crosstl/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },
+      { name: "AI Engineering from Scratch", count: "2 merged", text: "Two merged corrections to a course, covering lesson counts and quiz answers", href: "https://github.com/rohitg00/ai-engineering-from-scratch/releases/tag/v2026.11.2" },
+      { name: "OpenWA", count: "accepted answer", text: "An accepted answer explaining how to connect its MCP server to ChatGPT", href: "https://github.com/rmyndharis/OpenWA/discussions/2035" },
+      // Told in the ARIS section on the page, so not repeated in the list.
+      { name: "Heym", count: "idea adopted", onPage: true, text: "I proposed its Python code node; the maintainers built it", href: "https://github.com/heymrun/heym/discussions/136" }
     ]
   },
+  // `tag` is where it was built; `note` is what else a visitor should know. `onPage` items have their own section.
   more: [
-    { name: "BLOWUP", tag: "Solana Blitz v10", href: "https://blowup-magicblock.onrender.com", plain: "A six-player party game on Solana where players pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial. Placed 2nd out of 102 projects." },
-    { name: "Readmit", tag: "ETHGlobal Mumbai 2026", href: "https://readmit-kohl.vercel.app", plain: "Tells you which step of a new-style Ethereum transaction broke, why, and how to fix it. It then resends the corrected transaction." },
-    { name: "Origami Verse", tag: "NEAR hackathon 2026", href: "https://multiverse-lending.vercel.app", plain: "Conditional markets on NEAR: hold assets across possible outcomes and borrow against the least favourable one." },
-    { name: "Ebbflow", tag: "NEAR hackathon 2026", href: "https://github.com/prithwish122/near-pm", plain: "An order book on NEAR where each order is a price curve, so a single trade can fill across many sellers at once." },
-    { id: "jev-flow", plain: "Sorts support messages and hands the unclear ones to a human" },
-    { id: "agon", name: "Agon", tag: "Colosseum hackathon", plain: "An AI trading assistant with hard spending limits the AI can't override" },
-    { id: "study-buddy-mcp", plain: "Gives Claude structured access to my study notes and past papers" },
-    { id: "deep-research-agent", plain: "Three AI agents research one question at the same time, then combine what they found" },
-    { id: "github-ranker-mcp", plain: "Ranks GitHub profiles against a job description" },
-    { id: "mcp-devops-hub", plain: "Team build: run server health checks by chatting with a Telegram bot" },
-    { id: "repobrief", plain: "Explains any GitHub repo in a few seconds" },
-    { id: "reply-radar", plain: "Finds X posts worth replying to and drafts replies in my voice" },
-    { id: "flowchart-mcp", plain: "Describe a process in plain English, get a flowchart back" },
-    { id: "hn-mcp", plain: "Lets AI assistants browse Hacker News" },
-    { id: "moodify", plain: "Tell it how you feel and get a song someone in the community shared for that feeling" },
-    { id: "lost-media-detective", plain: "Work in progress: turns a vague memory of a lost video into ranked leads with evidence links" }
+    { name: "BLOWUP", onPage: true, tag: "Solana Blitz v10", href: "https://blowup-magicblock.onrender.com", plain: "A party game on Solana for up to six players, who pass a lit bomb around a harbour dock. I co-built it and rebuilt the 3D client: the arena, animated characters, weather, game UI and tutorial. Placed 2nd out of 102 projects." },
+    { id: "jev-flow", name: "Jev Flow", href: "https://jevflow.eshita.dev", plain: "Sorts customer support messages and passes the unclear ones to a person" },
+    { id: "agon", name: "Agon", onPage: true, tag: "Colosseum hackathon", plain: "An AI trading assistant with hard spending limits the AI can't override" },
+    { id: "study-buddy-mcp", name: "Study Buddy", note: "MCP server", href: "https://github.com/eshitakundu/study-buddy", plain: "Lets Claude search my study notes and past exam papers and track what I've learned" },
+    { id: "github-ranker-mcp", name: "GitHub Ranker", note: "MCP server", href: "https://github.com/eshitakundu/github-ranker-remote-mcp-server", plain: "Ranks GitHub profiles against a job description" },
+    { id: "deep-research-agent", name: "Deep Research Agent", href: "https://github.com/eshitakundu/deep-research-agent", plain: "Three AI agents research the same question and combine what they find" },
+    { id: "mcp-devops-hub", name: "DevOps Hub", note: "Team project, video", href: "https://drive.google.com/file/d/1hDGKNvoISSvxF2wnWiTTDwlYouhe_ICL/view?usp=sharing", plain: "Runs server checks from a Telegram chat. I built the chat bot and its six commands" },
+    { name: "Readmit", tag: "ETHGlobal Mumbai 2026", href: "https://readmit-kohl.vercel.app", plain: "Finds the step that failed in an Ethereum transaction, explains why and resends a corrected version" },
+    { name: "Ebbflow", tag: "NEAR hackathon 2026", note: "Team project", href: "https://github.com/prithwish122/near-pm", plain: "A crypto exchange where sellers set a range of prices and one purchase can draw from several sellers" },
+    { name: "Origami Verse", tag: "NEAR hackathon 2026", href: "https://multiverse-lending.vercel.app", plain: "Lets people hold crypto assets tied to different outcomes of an event and borrow against the least favourable one" },
+    { id: "repobrief", name: "repobrief", href: "https://github.com/eshitakundu/repobrief", plain: "Summarises a GitHub project from its README, details and recent changes" },
+    { id: "moodify", name: "MoodIfy", href: "https://moodify.eshita.dev", plain: "Suggests a song someone else shared for the mood you describe" },
+    { id: "reply-radar", name: "Reply Radar", href: "https://github.com/eshitakundu/reply-radar", plain: "Finds posts on X worth replying to and drafts replies for me to review" },
+    { id: "flowchart-mcp", name: "Flowchart Server", note: "MCP server", href: "https://github.com/eshitakundu/flowchart-mcp-server", plain: "Turns a written description or code into a flowchart" },
+    { id: "hn-mcp", name: "Hacker News Server", note: "MCP server", href: "https://github.com/eshitakundu/hn-mcp-server", plain: "Lets AI assistants browse Hacker News" },
+    { id: "lost-media-detective", name: "Lost Media Detective", note: "In progress", href: "https://github.com/eshitakundu/lost-media-detective", plain: "Searches for a half-remembered online video and lists possible matches with links" }
   ],
   background: [
     { k: "Award", title: "Solana Blitz v10, 2nd place", text: "BLOWUP placed second among 102 projects.", href: "https://x.com/magicblock/status/2128127152495460604" },
-    { k: "Experience", title: "Automation Developer and Business Analyst", text: "Federation University Australia industry program, Sep to Nov 2024. Built bots that saved a team 10+ hours a week.", href: "https://drive.google.com/file/d/1UYP0-IhTqH1KCa6GsnZkKMWBa8agiodJ/view?usp=sharing" },
+    { k: "Experience", title: "Automation Developer and Business Analyst", text: "Federation University Australia industry program, Sep to Nov 2024. I built a bot that reads vendor receipts into Excel reports, which saved more than 10 hours a week, and another that fills in online forms from PDFs.", href: "https://drive.google.com/file/d/1UYP0-IhTqH1KCa6GsnZkKMWBa8agiodJ/view?usp=sharing" },
     { k: "Award", title: "Second prize, BRICS-FS-36 Data Analysis and Visualization", text: "International final, China, 2024. I competed remotely.", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
     { k: "Result", title: "Kaggle Gemma 4 Developer Agent, top 14%", text: "Ranked 972nd of 7,142 entries. I built an offline coding agent that reproduces a reported bug, edits the code and reruns the example to check the fix.", href: "https://www.kaggle.com/eshitakun/competitions" },
     { k: "Credential", title: "Deploy ADK agents to Agent Runtime", text: "Google Cloud Labs: OnAir badge, November 2026.", href: "https://www.credly.com/badges/7c10895f-5539-4410-845c-24fc9232c6df/public_url" },
     { k: "Credential", title: "OCI 2025 AI Foundations Associate", text: "Oracle certification, July 2025.", href: "https://drive.google.com/file/d/11d-zq13ilOsTe8kAMNJ35lhlTo-YA5TA/view?usp=sharing" },
     { k: "Credential", title: "ETHGlobal Mumbai 2026 participation", text: "Submitted the project Readmit, November 2026.", href: "https://drive.google.com/file/d/15Z3XL7zFCN_IjayL8hhRQXTZshDB5Z0m/view?usp=sharing" },
-    { k: "Award", title: "Top 100, UnvibeCode Engineering Challenge", text: "Alphashots.ai, Cohort 3, 2026. Rank 88, recognised for open-source contribution.", href: "assets/certs/unvibecode-cohort3-certificate.pdf" },
+    { k: "Award", title: "Top 100, UnvibeCode Engineering Challenge", text: "Alphashots.ai, Cohort 3, 2026. Rank 88, recognised for open-source feedback.", href: "assets/certs/unvibecode-cohort3-certificate.pdf" },
     { k: "Award", title: "Top 50 Learner", text: "Federation University Australia, Feb 2026.", href: "https://drive.google.com/file/d/1GGTMfMh05PWTjIRcA4W3HnQFWSENJk-e/view" },
     { k: "Education", title: "B.Tech, Computer Science and Engineering", text: "Sister Nivedita University, 2022 to 2026. CGPA 8.80 out of 10.", href: "resume.html" }
   ]

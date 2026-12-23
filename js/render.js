@@ -4,48 +4,65 @@ const esc = (s) => String(s).replace(/&(?![a-z#0-9]+;)/gi, "&amp;").replace(/</g
 const ext = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noreferrer"' : "");
 const a = (href, text) => `<a href="${esc(href)}"${ext(href)}>${text}</a>`;
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
-const ANSWERS = { revoke: "Revoke", check: "Check", leave: "Leave" };
+const ANSWERS = { revoke: "Remove", check: "Check", leave: "Leave" };
 
-export function renderAll({ CASES, HOME, FLAGSHIP, DATA_PROJECTS, MISC_PROJECTS, SKILLS, GITHUB }) {
-  const all = [...FLAGSHIP, ...DATA_PROJECTS, ...MISC_PROJECTS];
+// Lines of dashes, one dash per token, every full line the same width. Dash lengths come from a
+// fixed sequence, so a rebuild draws the same picture. Returns the path and each line's y.
+const W = 840, PITCH = 19, GAP = 6;
+function dashes(count, top, seed) {
+  const rows = []; let row = [], used = 0;
+  for (let i = 0; i < count; i++) {
+    seed = (seed * 16807) % 2147483647;
+    const w = 6 + (seed % 17);
+    if (used + w > W) { rows.push(row); row = []; used = 0; }
+    row.push(w); used += w + GAP;
+  }
+  rows.push(row);
+  let d = "";
+  rows.forEach((r, i) => {
+    const spare = i < rows.length - 1 ? W - r.reduce((n, w) => n + w, 0) - GAP * (r.length - 1) : 0;
+    r.forEach((w, k) => { w += Math.floor(spare / r.length) + (k < spare % r.length ? 1 : 0); d += k ? `m${GAP} 0h${w}` : `M0 ${top + i * PITCH}h${w}`; });
+  });
+  return { d, y: rows.map((_, i) => top + i * PITCH), end: top + rows.length * PITCH };
+}
 
-  // The page is complete without JavaScript: the table shows every answer. main.js turns it into a test.
-  const test = () => {
-    const T = HOME.test, sum = (k) => T.reduce((n, c) => n + c[k], 0);
-    const who = [["rules", "Rules"], ["sup", "Nemotron Super"], ["ultra", "Nemotron Ultra"]];
-    return `<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">A permission to spend your money</th><th role="columnheader" scope="col" class="you"><span class="js-only">You</span><span class="no-js">Right answer</span></th>${who.map(([, l]) => `<th role="columnheader" scope="col">${l}</th>`).join("")}</tr></thead>
-<tbody role="rowgroup">${T.map((c) => `<tr role="row" data-a="${c.a}" data-why="${esc(c.why)}"><th role="rowheader" scope="row">${c.q}</th><td role="cell" class="you"><span class="no-js">${ANSWERS[c.a]}</span><span class="pick js-only" role="group" aria-label="${esc(c.q)}">${Object.entries(ANSWERS).map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join("")}</span></td>${who.map(([k, l]) => `<td role="cell" class="res" data-who="${k}" data-l="${l}"${c[k] ? "" : ' data-wrong'}><span>${c[k] ? "Right" : "Wrong"}${k === "sup" && c.late ? "*" : ""}</span></td>`).join("")}</tr>`).join("")}</tbody>
-<tfoot role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Right, out of ${T.length}</th><td role="cell" class="you" data-l="You"><b id="score">–</b></td>${who.map(([k, l]) => `<td role="cell" data-l="${l}"><b>${sum(k)}</b></td>`).join("")}</tr></tfoot></table>`;
+export function renderAll({ HOME, SKILLS, GITHUB }) {
+  const oss = HOME.oss, pr = (n) => a(`https://github.com/amd/gaia/pull/${n}`, `#${n}`);
+
+  // What GAIA sends the model now, above what it used to send, drawn to the same scale.
+  const tokens = () => {
+    const { before, after } = oss.tokens;
+    const now = dashes(after, 5, 11), rest = dashes(before, now.end + 12, 29), H = rest.end - PITCH + 5;
+    const pct = (y) => `${((y / H) * 100).toFixed(2)}%`;
+    return `<div class="tokens"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="rest" d="${rest.d}"/><path class="now" d="${now.d}"/></svg>
+<div class="hang"><p style="top:${pct(now.y[2])}"><b>${fmt(after)} after:</b> relevant tools and a menu</p><p style="top:${pct(rest.y[17])}"><b>${fmt(before)} before:</b> every tool described</p></div></div>`;
   };
 
-  const gaia = () => {
-    const o = HOME.oss, pr = (n) => a(`https://github.com/amd/gaia/pull/${n}`, `#${n}`);
-    return `<ul class="prs">${o.changes.map((t, i) => `<li>${t.replace(/\.$/, "")} ${pr(o.changePrs[i])}</li>`).join("")}<li>Two documentation fixes ${o.merged.filter((n) => !o.changePrs.includes(n)).map(pr).join(" ")}</li></ul>`;
+  const gaia = () => `<ul class="prs">${oss.changes.map((t, i) => (i ? `<li>${t.replace(/\.$/, "")} ${pr(oss.changePrs[i])}</li>` : "")).join("")}<li>Corrected the documentation ${oss.merged.filter((n) => !oss.changePrs.includes(n)).map(pr).join(" and ")}</li></ul>`;
+
+  const cases = () => {
+    const who = [["rules", "Rules"], ["sup", "Nemotron 3.5 Super"], ["ultra", "Nemotron 3 Ultra"]], T = HOME.test;
+    const h = (role, tag, attrs, html) => `<${tag} role="${role}"${attrs}>${html}</${tag}>`; // roles survive the phone layout's display:block
+    return `<table role="table"><caption>Eight test cases, with simulated blockchain data. Each model ran once with its reasoning mode off, November 2026.</caption>
+<thead role="rowgroup"><tr role="row">${["Case", "Expected answer", ...who.map(([, l]) => l)].map((l) => h("columnheader", "th", ' scope="col"', l)).join("")}</tr></thead>
+<tbody role="rowgroup">${T.map((c) => `<tr role="row" data-a="${c.a}">${h("rowheader", "th", ' scope="row"', c.q)}${h("cell", "td", ' class="want"', `<b>${ANSWERS[c.a]}.</b> ${c.why}`)}${who.map(([k, l]) => h("cell", "td", ` data-who="${k}" data-l="${l}"${c[k] ? "" : ' class="wrong"'}`, `<span>${c[k] ? "Right" : "Wrong"}${k === "sup" && c.late ? "*" : ""}</span>`)).join("")}</tr>`).join("")}</tbody>
+<tfoot role="rowgroup"><tr role="row">${h("rowheader", "th", ' scope="row"', "Total")}${h("cell", "td", ' class="want"', "")}${who.map(([k, l]) => h("cell", "td", ` data-l="${l}"`, `<b>${T.reduce((n, c) => n + c[k], 0)}</b>`)).join("")}</tr></tfoot></table>`;
   };
 
-  // Every other build, then smaller open-source work, in one list.
+  const item = (m) => {
+    const note = [m.note, m.tag].filter(Boolean).join(", ");
+    return `<li><h3>${a(m.href, m.name)}</h3><p>${m.plain}.${note ? ` <em>${note}</em>` : ""}</p></li>`;
+  };
+  // The first six are always visible; the rest open on request.
   const list = () => {
-    const builds = HOME.more.filter((m) => !["BLOWUP", "Agon"].includes(m.name)).map((m) => {
-      const p = m.id ? all.find((x) => x.id === m.id) : null, links = p?.links || [];
-      return [m.name || p.name.split(" | ")[0], m.plain.replace(/\.$/, "").replace(/^Team build: r/, "R"), m.tag || (m.id === "mcp-devops-hub" ? "Team build" : p?.kind === "mcp-server" ? "MCP server" : ""), m.href || (links.find((l) => /live|demo|try|open/i.test(l.label)) || links[0]).href];
-    });
-    const row = ([n, d, t, h]) => `<li>${a(h, `<b>${n}</b><span>${d}</span><em>${t}</em>`)}</li>`;
-    return `<ul class="rows">${builds.map(row).join("")}</ul><h3>Smaller open-source work</h3><ul class="rows">${HOME.oss.others.map((x) => row([x.name, x.text, x.count, x.href])).join("")}</ul>
-<p class="note">${fmt(GITHUB.yearContributions)} contributions on ${a("https://github.com/eshitakundu", "GitHub")} in the last year.</p>`;
+    const all = HOME.more.filter((m) => !m.onPage), ul = (x) => `<ul class="index">${x.map(item).join("")}</ul>`;
+    return `${ul(all.slice(0, 6))}<details><summary>${all.length - 6} more projects</summary>${ul(all.slice(6))}</details>`;
   };
 
-  const about = () => {
-    const b = HOME.background, find = (re) => b.find((x) => re.test(x.title));
-    const line = (when, x, title = x.title, text = x.text) => `<li><span>${when}</span><p><b>${title}</b> ${text} ${/resume/.test(x.href) ? "" : a(x.href, "Proof")}</p></li>`;
-    return `<ul class="dated">${[
-      line("2022 to 2026", find(/B\.Tech/), "B.Tech in Computer Science.", "Sister Nivedita University, Kolkata. CGPA 8.80 out of 10."),
-      line("Sep to Nov 2024", find(/Automation/), "Automation developer and business analyst.", "An industry program with Federation University Australia. The bots I built saved a team over 10 hours a week."),
-      line("2024", find(/BRICS/), "Second prize, BRICS Skills Competition,", "data analysis and visualization. International final in China; I competed remotely."),
-      line("2026", find(/Solana/), "2nd of 102, MagicBlock Solana Blitz v10,", "with BLOWUP."),
-      line("2026", find(/Kaggle/), "Top 14%, Kaggle Gemma 4 Developer Agent.", "972nd of 7,142."),
-      line("2026", find(/Unvibe/), "88th, UnvibeCode Engineering Challenge,", "for open-source contribution."),
-      line("2026", find(/Top 50/), "Top 50 learner,", "Federation University Australia.")].join("")}</ul>
-<dl class="skills">${Object.entries(SKILLS).map(([k, v]) => `<div><dt>${k}</dt><dd>${v.join(", ")}</dd></div>`).join("")}</dl>`;
-  };
-  return { test: test(), gaia: gaia(), list: list(), about: about() };
+  const contributions = () => `<ul class="plain">${oss.others.filter((x) => !x.onPage).map((x) => `<li>${a(x.href, `<b>${x.name}</b>`)} ${x.text}.</li>`).join("")}</ul>
+<p class="small">${fmt(GITHUB.yearContributions)} contributions on ${a("https://github.com/eshitakundu", "GitHub")} in the last year.</p>`;
+
+  const skills = () => `<dl>${Object.entries(SKILLS).map(([k, v]) => `<div><dt>${k}</dt><dd>${v.join(", ")}</dd></div>`).join("")}</dl>`;
+
+  return { tokens: tokens(), gaia: gaia(), cases: cases(), list: list(), contributions: contributions(), skills: skills() };
 }
