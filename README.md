@@ -10,6 +10,7 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 |---|---|
 | `index.html` | Portfolio page. Hand-written, except the blocks between `<!-- name:start -->` and `<!-- name:end -->`, which the build fills in |
 | `resume.html` + `css/resume.css` + `js/resume.js` | Web résumé with a print stylesheet |
+| `resume/Eshita_Kundu_Resume.tex` | Source of the one-page PDF. Run `pdflatex` on it and copy the result to `assets/` |
 | `404.html` | Not-found page |
 | `js/data.js` | Single source of truth for projects, open source and experience |
 | `js/render.js` | Turns `data.js` into HTML at build time. Not sent to visitors |

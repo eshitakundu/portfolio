@@ -13,21 +13,22 @@ html{scroll-padding-top:84px}body{font-size:1.0625rem}
 .cv-content h3{font-size:1.3125rem}.cv-project-sub,.cv-tech,.cv-date{color:var(--muted)}.cv-project-sub{margin-top:3px}.cv-tech{margin-top:3px}.cv-entry>p:not(.cv-date),.cv-skills p,.cv-award>p:not(.cv-date){margin-top:4px}
 .cv-content ul{list-style:disc;padding-left:18px;margin-top:10px}.cv-content li{margin-bottom:7px}.cv-content li::marker{color:var(--muted)}
 .cv-links{margin-top:8px}.cv-award>a{display:inline-block;margin-top:6px}
-.cv-skills{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}.cv-certifications{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px}.cv-certifications h3{font-size:1.125rem}
+.cv-skills{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
 footer{padding-bottom:20px}
-@media(max-width:56.25em){.cv-shell{margin:20px 24px;grid-template-columns:180px minmax(0,1fr)}.cv-certifications{grid-template-columns:1fr 1fr}}
+@media(max-width:56.25em){.cv-shell{margin:20px 24px;grid-template-columns:180px minmax(0,1fr)}}
 @media(max-width:40em){
   .cv-bar{padding:8px 20px}.cv-bar a{padding:11px 0}.cv-bar .cv-download{padding:11px 14px}.cv-shell{display:block;margin:12px 20px}
   .cv-contact{flex-direction:row;flex-wrap:wrap;gap:0 20px;margin:8px 0}.cv-contact a,.cv-links a,.cv-project-top a{padding:10px 0}.cv-sticky{position:static}
-  .cv-sidebar nav{display:none}.cv-content{margin-top:28px}.cv-skills,.cv-certifications{grid-template-columns:1fr}.cv-content section{margin-bottom:40px}
+  .cv-sidebar nav{display:none}.cv-content{margin-top:28px}.cv-skills,.cv-content section{margin-bottom:40px}
 }
+.cv-content a{overflow-wrap:anywhere}@media(max-width:20em){.cv-skills{grid-template-columns:minmax(0,1fr)}}
 /* Print: black on white, real addresses instead of bare link names, and a tighter page */
 @media print{
   :root{color-scheme:light;--bg:#fff;--ink:#000;--muted:#444;--rule:#999}html{font-size:12px}body{background:#fff;font-size:9.5pt;line-height:1.32}
   .cv-bar,.cv-sidebar nav,footer{display:none}.cv-shell{display:block;margin:0;max-width:none}.cv-sidebar h1{font-size:22pt}.cv-role{margin-top:2px}
   .cv-contact{flex-direction:row;flex-wrap:wrap;gap:2px 16px;margin:6px 0 12px}.cv-contact a::after{content:": " attr(href)}.cv-contact a[href^=mailto]::after{content:": eshita.kundu.2026@gmail.com"}
   .cv-content h2{font-size:14pt}#cv-profile h2{display:none}.cv-content h3{font-size:11.5pt}.cv-content section{margin-bottom:14px}.cv-section-title{margin-bottom:8px}
-  .cv-project,.cv-entry,.cv-award{margin-bottom:10px}.cv-project,.cv-entry,.cv-award,.cv-skills article,.cv-certifications article{break-inside:avoid}.cv-section-title,.cv-content h3{break-after:avoid}
-  .cv-summary{max-width:none;margin-top:0}.cv-content ul{margin-top:4px}.cv-content li{margin-bottom:2px}.cv-links,.cv-award>a{margin-top:3px}.cv-skills{gap:8px 24px}.cv-certifications{gap:8px 20px}
+  .cv-project,.cv-entry,.cv-award{margin-bottom:10px}.cv-project,.cv-entry,.cv-award,.cv-skills article{break-inside:avoid}.cv-section-title,.cv-content h3{break-after:avoid}
+  .cv-summary{max-width:none;margin-top:0}.cv-content ul{margin-top:4px}.cv-content li{margin-bottom:2px}.cv-links,.cv-award>a{margin-top:3px}.cv-skills{gap:8px 24px}
   @page{margin:12mm}
 }

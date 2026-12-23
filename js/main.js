@@ -19,7 +19,7 @@ const askLog = $("#askLog"), askForm = $("#askForm"), askInput = $("#askInput"),
 const wait = (ms) => new Promise((r) => setTimeout(r, still.matches ? 0 : ms));
 const mock = new URLSearchParams(location.search).get("agent") === "mock";
 async function api(q) {
-  if (mock) { await wait(700); return { trace: [{ tool: "search_projects", args: { query: q }, ms: 4, note: "3 matches" }, { tool: "get_project", args: { id: "traceintel" }, ms: 2, note: "TraceIntel" }], answer: "This is test data. She built TraceIntel and DevPulse, which are live, and ARIS, which has a recorded demo.", links: [{ label: "TraceIntel", href: "#project-traceintel" }] }; }
+  if (mock) { await wait(700); return { trace: [{ tool: "search_projects", args: { query: q }, ms: 4, note: "3 matches" }, { tool: "get_project", args: { id: "traceintel" }, ms: 2, note: "TraceIntel" }], answer: "This is test data. Eshita built TraceIntel and DevPulse, which are live, and ARIS, which has a recorded demo.", links: [{ label: "TraceIntel", href: "#project-traceintel" }] }; }
   const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }) });
   if (!r.ok) throw new Error(r.status === 429 ? "limit" : "down");
   return r.json();
@@ -45,7 +45,7 @@ askForm.addEventListener("submit", async (e) => {
   asked.add(q); askInput.value = ""; send.disabled = true;
   const turn = document.createElement("div");
   turn.innerHTML = `<p class="ask-q">${esc(q)}</p><ol class="ask-spans"><li>Choosing tools…</li></ol>`;
-  askLog.replaceChildren(turn);
+  askInput.focus({ preventScroll: true }); askLog.replaceChildren(turn);
   const spans = turn.querySelector(".ask-spans");
   try {
     const res = await api(q); spans.innerHTML = "";

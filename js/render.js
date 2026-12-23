@@ -53,10 +53,10 @@ export function renderAll({ HOME, SKILLS, GITHUB }) {
     const note = [m.note, m.tag].filter(Boolean).join(", ");
     return `<li><h3>${a(m.href, m.name)}</h3><p>${m.plain}.${note ? ` <em>${note}</em>` : ""}</p></li>`;
   };
-  // The first six are always visible; the rest open on request.
+  // Six are shown here; the smaller ones are left to GitHub and the agent.
   const list = () => {
     const all = HOME.more.filter((m) => !m.onPage), ul = (x) => `<ul class="index">${x.map(item).join("")}</ul>`;
-    return `${ul(all.slice(0, 6))}<details><summary>${all.length - 6} more projects</summary>${ul(all.slice(6))}</details>`;
+    return `${ul(all.slice(0, 6))}<p class="rest-link">${a("https://github.com/eshitakundu?tab=repositories", "The rest are on GitHub")}</p>`;
   };
 
   const contributions = () => `<ul class="plain">${oss.others.filter((x) => !x.onPage).map((x) => `<li>${a(x.href, `<b>${x.name}</b>`)} ${x.text}.</li>`).join("")}</ul>

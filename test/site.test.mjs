@@ -68,6 +68,11 @@ test("page and résumé agree on the facts they share", () => {
   for (const f of [/86%/, /61\s+(offline )?(evals|test cases)/, /100\+|(over|more than) 100 accounts/, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
   for (const t of [home, cv]) assert.doesNotMatch(t, /2nd place, BRICS|2nd Place, BRICS/i);
 });
+test("the PDF résumé's source agrees with the web résumé", () => {
+  const cv = text(fs.readFileSync(new URL("../resume.html", import.meta.url), "utf8"));
+  const tex = fs.readFileSync(new URL("../resume/Eshita_Kundu_Resume.tex", import.meta.url), "utf8").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
+  for (const f of [/86%/, /76%/, /from 81 to 46/, /61 evals/, /191 tests/, /rules scored 8\/8 and Nemotron 3\.5 Super 7\/8 \(one supplied by the rules after a timeout\)/, /alert volume, not accuracy/, /9 merged PRs/, /19 reports/, /100\+ registered accounts/, /built their own version/, /Second prize/, /1\.7K\+/]) { assert.match(cv, f); assert.match(tex, f); }
+});
 test("pages only reference files, and in-page links only ids, that exist", () => {
   for (const page of ["index.html", "resume.html", "404.html"]) {
     const html = fs.readFileSync(new URL("../" + page, import.meta.url), "utf8");
