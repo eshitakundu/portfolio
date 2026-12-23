@@ -5,7 +5,7 @@
 body{padding:0 max(20px,4vw)}
 body>*:not(.skip-link){max-width:1320px;margin-left:auto;margin-right:auto}
 html:not(.js) .js-only{display:none!important}
-h2{font-size:2.25rem}h1{font-size:clamp(2.5rem,3.4vw,3rem)}
+h2{font-size:2.25rem}h1{font-size:clamp(2.75rem,5.4vw,4.75rem);letter-spacing:-.015em;line-height:1}
 p+p{margin-top:.7em}
 .project,.pair{margin-top:clamp(84px,9vw,128px)}
 .say p,.tested p,details>p{max-width:60ch}h2+p{margin-top:12px}
@@ -18,8 +18,12 @@ summary{display:inline-block;padding:9px 0;font-weight:700;cursor:pointer;text-d
 summary::before{content:"+";display:inline-block;width:1.1em;font-family:var(--slab)}[open]>summary::before{content:"–"}
 summary::-webkit-details-marker{display:none}summary:hover{text-decoration-thickness:3px}
 
-.intro{display:grid;grid-template-columns:3.1fr 5.4fr 3.5fr;gap:12px clamp(28px,4vw,64px);padding-top:clamp(24px,4.6vh,44px)}
-.intro .contact{line-height:1.3}
+.intro{display:grid;grid-template-columns:8.5fr 3.5fr;gap:12px clamp(28px,4vw,64px);padding-top:clamp(24px,4.6vh,44px)}
+.intro .contact{line-height:1.3}.lead{font-size:clamp(1.375rem,2.15vw,1.875rem);line-height:1.25;margin-top:18px;max-width:32em}
+.intro nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 22px}.intro nav a{padding:3px 0}
+.made{color:var(--muted)}.big{font:700 clamp(2.25rem,3.6vw,3rem)/1 var(--slab);margin-bottom:8px}
+.links{align-items:center;margin-top:14px}.links .go{padding:9px 16px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none}.links .go:hover{background:var(--mark)}
+#more,#background,#skills-section,footer{margin-top:clamp(60px,5.6vw,80px)}
 .intro+main>.project:first-child{margin-top:clamp(36px,6vh,64px)}
 
 /* A target's underline runs on until it reaches the note that explains it. */
@@ -41,11 +45,12 @@ summary::-webkit-details-marker{display:none}summary:hover{text-decoration-thick
 
 /* TraceIntel: the verdict, in its own words */
 .trace{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:0 clamp(36px,5vw,80px)}
-.trace figure{order:-1}.trace details,.tested{grid-column:1/-1}
+.trace{grid-template-rows:repeat(3,auto) 1fr;align-items:start}.trace .say{grid-area:1/2}.trace figure:not(.shot){grid-area:1/1}.tested{grid-area:2/1}.trace details{grid-column:1}.trace .shot{grid-area:2/2/span 3}
 .verdict{font:700 clamp(5.4rem,11vw,9.6rem)/.8 var(--slab);letter-spacing:-.02em;color:var(--red);margin:.06em 0 0 -.03em}
 .payload{margin-top:22px;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.2}.payload .run+.run{margin-top:14px}.payload .run>*{line-height:1.05;white-space:nowrap}
 .order{margin-top:16px;font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.2}.trace figcaption{margin-top:14px;max-width:56ch}
-.tested{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:12px clamp(36px,5vw,80px);margin:40px 0 8px}.tested p+p{margin:0}
+.tested{margin:40px 0 8px}.shot{margin-top:46px;max-width:420px}.report{grid-column:1/-1;max-width:740px;margin-top:30px}.report figcaption,.shot figcaption{margin-top:8px}
+.report img,.shot img{border:2px solid var(--ink)}
 table{width:100%;margin:8px 0 12px;border-collapse:collapse;font-size:1.0625rem;line-height:1.3}
 caption{text-align:left;color:var(--muted);padding-bottom:12px}
 th,td{text-align:left;vertical-align:top;padding:8px 20px 8px 0;font-weight:400}thead th{font-weight:700;vertical-align:bottom}
@@ -91,20 +96,20 @@ button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:
 .ask-meta{color:var(--muted);font-size:1.0625rem}.ask-links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .ask-form{display:flex;border-top:2px solid var(--ink)}.ask-form input{flex:1;min-height:52px;padding:0 16px;border:0;border-radius:0;background:transparent}.ask-form input::placeholder{color:var(--muted);opacity:1}.ask-form button{border-width:0 0 0 2px;border-radius:0;padding:0 26px}
 
-footer{display:grid;grid-template-columns:3.1fr 5.4fr 3.5fr;gap:12px clamp(28px,4vw,64px);padding:clamp(84px,9vw,128px) 0 56px}footer .contact{line-height:1.3}
+footer{display:grid;grid-template-columns:3.1fr 5.4fr 3.5fr;gap:12px clamp(28px,4vw,64px);padding:0 0 56px}.mail{grid-column:2/-1;font:700 clamp(1.15rem,3.6vw,3rem)/1.1 var(--slab)}.mail+div{grid-column:2}footer .contact{line-height:1.3}
 
 @media(max-width:62.5em){
-  .intro,.pulse,footer{grid-template-columns:minmax(0,1fr)}.intro p{max-width:56ch}.contact{display:flex;flex-wrap:wrap;gap:0 24px}
+  /* the picture comes right after the first paragraph, so proof isn't a long read away */
+  .gaia,.trace,.blowup{display:flex;flex-direction:column;gap:0}.gaia .say,.trace .say,.blowup .say{display:contents}
+  .say>*{order:2}.trace>.shot{order:3!important;max-width:440px}.say>h2,.say>h2+p{order:0}.project>figure{order:1!important;margin:22px 0 18px!important}.project>.tested,.project>details{order:3}
+  .intro,.pulse,footer{grid-template-columns:minmax(0,1fr)}.mail,.mail+div{grid-column:1}.intro p{max-width:56ch}.contact{display:flex;flex-wrap:wrap;gap:0 24px}
   .blowup figure{justify-self:start}
-  .gaia,.trace,.tested,.blowup,.ask{grid-template-columns:minmax(0,1fr)}.trace figure{order:0;margin-top:24px}.gaia figure{margin-top:12px}
+  .ask{grid-template-columns:minmax(0,1fr)}
   .index{grid-template-columns:1fr 1fr}.skills dl{grid-template-columns:1fr 1fr}.pair{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:40em){
-  /* the picture comes right after the first paragraph, so proof isn't a full screen of reading away */
-  .gaia,.trace,.blowup{display:flex;flex-direction:column;gap:0}.gaia .say,.trace .say,.blowup .say{display:contents}
-  .say>*{order:2}.say>h2,.say>h2+p{order:0}.project>figure{order:1!important;margin:22px 0 18px!important}.project>.tested,.project>details{order:3}
   .keep{font-size:2rem}
-  body{font-size:1.125rem;line-height:1.38}h2{font-size:2rem}.intro+main>.project:first-child{margin-top:0}.project,.pair,footer{margin-top:0;padding-top:60px}.pair{gap:60px}.tested{margin-top:24px}
+  body{font-size:1.125rem;line-height:1.38}.links .go{padding:11px 16px}.intro nav a{padding:11px 0}#more,#background,#skills-section,footer{margin-top:0}h2{font-size:2rem}.intro+main>.project:first-child{margin-top:0}.project,.pair,footer{margin-top:0;padding-top:60px}.pair{gap:60px}.tested{margin-top:24px}
   .links a,.contact a{padding:11px 0;min-width:44px}summary{padding:11px 0}.contact b{font-size:1.1875rem}
   .tokens{grid-template-columns:58% 42%;margin-bottom:22px}.hang p{padding-left:16px;font-size:1.0625rem}.hang b{font-size:1.25rem}
   .run>.n{font-size:1.0625rem}.payload .run{flex-wrap:wrap}.payload .pre{flex-basis:100%;border:0;padding:0}.payload .run+.run{margin-top:10px}
@@ -115,4 +120,4 @@ footer{display:grid;grid-template-columns:3.1fr 5.4fr 3.5fr;gap:12px clamp(28px,
   th,td{padding:0;width:auto!important}tbody th,.want,tfoot th{grid-column:1/-1}tfoot .want{display:none}tbody th{font-weight:700}
   td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-weight:400;font-size:1rem}
 }
-@media(max-width:22.5em){.hang p{padding-left:10px;font-size:1rem;line-height:1.15}.hang b{font-size:1.125rem}}
+@media(max-width:22.5em){.asks .t{font-size:1.125rem}.run>i{min-width:10px}.asks .n{font-size:1rem}.hang p{padding-left:10px;font-size:1rem;line-height:1.15}.hang b{font-size:1.125rem}}

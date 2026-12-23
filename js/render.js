@@ -38,7 +38,7 @@ export function renderAll({ HOME, SKILLS, GITHUB }) {
 <div class="hang"><p style="top:${pct(now.y[2])}"><b>${fmt(after)} after:</b> relevant tools and a menu</p><p style="top:${pct(rest.y[17])}"><b>${fmt(before)} before:</b> every tool described</p></div></div>`;
   };
 
-  const gaia = () => `<ul class="prs">${oss.changes.map((t, i) => (i ? `<li>${t.replace(/\.$/, "")} ${pr(oss.changePrs[i])}</li>` : "")).join("")}<li>Corrected the documentation ${oss.merged.filter((n) => !oss.changePrs.includes(n)).map(pr).join(" and ")}</li></ul>`;
+  const gaia = () => `<ul class="prs">${oss.changes.map((t, i) => (![8535, 6525, 10862].includes(oss.changePrs[i]) ? `<li>${t.replace(/\.$/, "")} ${pr(oss.changePrs[i])}</li>` : "")).join("")}<li>Corrected the documentation ${oss.merged.filter((n) => !oss.changePrs.includes(n)).map(pr).join(" and ")}</li></ul>`;
 
   const cases = () => {
     const who = [["rules", "Rules"], ["sup", "Nemotron 3.5 Super"], ["ultra", "Nemotron 3 Ultra"]], T = HOME.test;

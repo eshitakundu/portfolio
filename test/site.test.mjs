@@ -15,8 +15,8 @@ test("the eight-case table matches TraceIntel's published results", () => {
   assert.deepEqual([right("rules"), right("sup"), right("ultra")], [8, 7, 2]);
   assert.deepEqual([wrong("rules"), wrong("sup"), wrong("ultra")], [0, 1, 6]);
   assert.deepEqual([...html.match(/<tfoot.*?<\/tfoot>/s)[0].matchAll(/<b>(\d+)<\/b>/g)].map((m) => +m[1]), [8, 7, 2]);
-  assert.match(text(html), /in all 8, Nemotron 3\.5 Super in 7 and Nemotron 3 Ultra in 2/);
-  assert.match(text(html), /One of Nemotron 3\.5 Super.s seven came from the rules/);
+  assert.match(text(html), /in all 8, Nemotron 3\.5 Super in 7 \(one of them supplied by the rules after a timeout\) and Nemotron 3 Ultra in 2/);
+  assert.match(text(html), /so the test favours them/);
   assert.deepEqual(body.map((r) => r.match(/data-a="(\w+)"/)[1]), ["revoke", "revoke", "revoke", "leave", "check", "revoke", "leave", "revoke"]);
 });
 test("the token drawing has one dash per token, and 86% keeps its scope and trade-off", () => {
@@ -25,7 +25,7 @@ test("the token drawing has one dash per token, and 86% keeps its scope and trad
   assert.equal(count("now"), 229);
   assert.equal(count("rest"), 1681);
   assert.equal(Math.round((1 - 229 / 1681) * 100), 86);
-  assert.match(text(html), /86% fewer tokens, measured on GAIA.s web profile with 15 tools[^<]*76% of the tools it needed, down from 100%/);
+  assert.match(text(html), /86% fewer tokens.{0,300}?Measured on GAIA.s web profile with 15 tools[^<]*76% of the tools it needed, down from 100%/);
 });
 test("every line has words at both ends and stays out of the reading order", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");

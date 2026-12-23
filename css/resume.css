@@ -17,7 +17,7 @@ html{scroll-padding-top:84px}body{font-size:1.0625rem}
 footer{padding-bottom:20px}
 @media(max-width:56.25em){.cv-shell{margin:20px 24px;grid-template-columns:180px minmax(0,1fr)}.cv-certifications{grid-template-columns:1fr 1fr}}
 @media(max-width:40em){
-  .cv-bar{padding:8px 20px}.cv-bar a{padding:11px 0}.cv-bar .cv-download{padding:11px 14px}.cv-bar>div a:first-child{display:none}.cv-shell{display:block;margin:12px 20px}
+  .cv-bar{padding:8px 20px}.cv-bar a{padding:11px 0}.cv-bar .cv-download{padding:11px 14px}.cv-shell{display:block;margin:12px 20px}
   .cv-contact{flex-direction:row;flex-wrap:wrap;gap:0 20px;margin:8px 0}.cv-contact a,.cv-links a,.cv-project-top a{padding:10px 0}.cv-sticky{position:static}
   .cv-sidebar nav{display:none}.cv-content{margin-top:28px}.cv-skills,.cv-certifications{grid-template-columns:1fr}.cv-content section{margin-bottom:40px}
 }
