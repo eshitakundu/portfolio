@@ -9,10 +9,10 @@ html{scroll-padding-top:84px}body{font-size:1.0625rem}
 .cv-sidebar nav a:hover,.cv-sidebar nav a.active{border-color:var(--mark)}
 .cv-content section{margin-bottom:52px}.cv-content h2{font-size:1.75rem}.cv-section-title{margin-bottom:18px}
 #cv-profile h2{font-size:2rem;max-width:24ch}.cv-summary{margin-top:14px;max-width:64ch}
-.cv-project,.cv-entry,.cv-award{margin-bottom:32px}.cv-project-top{display:flex;justify-content:space-between;gap:15px;color:var(--muted)}.cv-project-top>div,.cv-links{display:flex;flex-wrap:wrap;gap:4px 18px}.cv-project-top a{color:var(--ink)}
+.cv-project,.cv-entry,.cv-award{margin-bottom:32px}.cv-project-top{display:flex;justify-content:space-between;align-items:baseline;gap:15px;color:var(--muted)}.cv-project-top>div,.cv-links{display:flex;flex-wrap:wrap;gap:4px 18px}.cv-project-top a{color:var(--ink)}
 .cv-content h3{font-size:1.3125rem}.cv-project-sub,.cv-tech,.cv-date{color:var(--muted)}.cv-project-sub{margin-top:3px}.cv-tech{margin-top:3px}.cv-entry>p:not(.cv-date),.cv-skills p,.cv-award>p:not(.cv-date){margin-top:4px}
 .cv-content ul{list-style:disc;padding-left:18px;margin-top:10px}.cv-content li{margin-bottom:7px}.cv-content li::marker{color:var(--muted)}
-.cv-links{margin-top:8px}.cv-award>a{display:inline-block;margin-top:6px}
+.cv-content code{font-size:.88em}.cv-links{margin-top:8px}.cv-award>a{display:inline-block;margin-top:6px}
 .cv-skills{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
 footer{padding-bottom:20px}
 @media(max-width:56.25em){.cv-shell{margin:20px 24px;grid-template-columns:180px minmax(0,1fr)}}
