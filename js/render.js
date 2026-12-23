@@ -56,7 +56,7 @@ export function renderAll({ HOME, SKILLS, GITHUB }) {
   // Six are shown here; the smaller ones are left to GitHub and the agent.
   const list = () => {
     const all = HOME.more.filter((m) => !m.onPage), ul = (x) => `<ul class="index">${x.map(item).join("")}</ul>`;
-    return `${ul(all.slice(0, 6))}<p class="rest-link">${a("https://github.com/eshitakundu?tab=repositories", "The rest are on GitHub")}</p>`;
+    return `${ul(all.slice(0, 6))}<p class="rest-link">${a("https://github.com/eshitakundu?tab=repositories", "The rest are on my GitHub")}, apart from two hackathon projects: ${all.filter((m) => ["Ebbflow", "Origami Verse"].includes(m.name)).map((m) => a(m.href, m.name)).join(" and ")}.</p>`;
   };
 
   const contributions = () => `<ul class="plain">${oss.others.filter((x) => !x.onPage).map((x) => `<li>${a(x.href, `<b>${x.name}</b>`)} ${x.text}.</li>`).join("")}</ul>

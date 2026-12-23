@@ -213,7 +213,7 @@ const KEE_TOPICS = [
     ] },
   { id: "hire", label: "contact()", sub: "say hi", pose: "letter", side: "right", wash: "#ead4cc", inkTone: "#22201c",
     kicker: "Contact", big: "Say hi",
-    note: "Looking for full-time AI engineering roles. Remote, or relocating within India.",
+    note: "Looking for full-time AI engineering roles. Remote, or relocating in India or abroad.",
     facts: [
       { contact: true },
       { title: "Résumé", text: "Everything on one page.", go: "resume.html", goLabel: "Open it" }
@@ -506,7 +506,7 @@ const MISC_PROJECTS = [
     ]
   },
   { id: "nooa-mini-lab", name: "nooa-mini-lab", desc: "Minimal NVIDIA NOOA experiment: an agent that inspects and modifies live Python state through object-oriented actions.", tags: ["Python", "NOOA", "Agents"], links: [{ label: "GitHub", href: "https://github.com/eshitakundu/nooa-mini-lab" }] },
-  { id: "mcp-api-key-server", name: "mcp-api-key-server", desc: "Tiny MCP server that only answers requests carrying an API key, for checking what clients and tunnels really send.", tags: ["Python", "MCP", "Auth"], links: [{ label: "GitHub", href: "https://github.com/eshitakundu/mcp-api-key-server" }] },
+  { id: "mcp-api-key-server", name: "mcp-api-key-server", kind: "mcp-server", desc: "Tiny MCP server that only answers requests carrying an API key, for checking what clients and tunnels really send.", tags: ["Python", "MCP", "Auth"], links: [{ label: "GitHub", href: "https://github.com/eshitakundu/mcp-api-key-server" }] },
   { id: "demo-mcp-server", name: "demo-mcp-server", desc: "Minimal FastMCP server with two typed tools; my template for larger MCP servers, with MCP Inspector and Claude Desktop setup.", tags: ["Python", "FastMCP"], links: [{ label: "GitHub", href: "https://github.com/eshitakundu/demo-mcp-server" }] },
   { id: "lost-media-detective", name: "Lost Media Detective", desc: "Turns a vague memory of a lost online video into ranked candidates with evidence links, or says not found yet. Work in progress.", tags: ["LangGraph", "LangSmith", "Tavily"], links: [{ label: "GitHub", href: "https://github.com/eshitakundu/lost-media-detective" }] },
   { id: "daily-tech-digest-live", name: "daily-tech-digest", desc: "Heym workflow that summarises top Hacker News stories with an LLM and emails a daily digest.", tags: ["Heym", "LLM", "Email"], links: [{ label: "GitHub", href: "https://github.com/eshitakundu/daily-tech-digest" }] },
@@ -616,16 +616,18 @@ const HOME = {
     { id: "agon", name: "Agon", onPage: true, tag: "Colosseum hackathon", plain: "An AI trading assistant with hard spending limits the AI can't override" },
     { id: "study-buddy-mcp", name: "Study Buddy", note: "MCP server", href: "https://github.com/eshitakundu/study-buddy", plain: "Lets Claude search my study notes and past exam papers and track what I've learned" },
     { id: "github-ranker-mcp", name: "GitHub Ranker", note: "MCP server", href: "https://github.com/eshitakundu/github-ranker-remote-mcp-server", plain: "Ranks GitHub profiles against a job description" },
-    { id: "deep-research-agent", name: "Deep Research Agent", href: "https://github.com/eshitakundu/deep-research-agent", plain: "Three AI agents research the same question and combine what they find" },
+    { name: "Constellation", href: "https://constellation.eshita.dev", plain: "Turns any name into its own constellation, creature and tune. It also makes star maps for any date and place" },
     { id: "mcp-devops-hub", name: "DevOps Hub", note: "Team project, video", href: "https://drive.google.com/file/d/1hDGKNvoISSvxF2wnWiTTDwlYouhe_ICL/view?usp=sharing", plain: "Runs server checks from a Telegram chat. I built the chat bot and its six commands" },
-    { name: "Readmit", tag: "ETHGlobal Mumbai 2026", href: "https://readmit-kohl.vercel.app", plain: "Finds the step that failed in an Ethereum transaction, explains why and resends a corrected version" },
-    { name: "Ebbflow", tag: "NEAR hackathon 2026", note: "Team project", href: "https://github.com/prithwish122/near-pm", plain: "A crypto exchange where sellers set a range of prices and one purchase can draw from several sellers" },
+    { name: "Readmit", tag: "ETHGlobal Mumbai 2026", note: "Team project", href: "https://readmit-kohl.vercel.app", plain: "Finds the step that failed in an Ethereum transaction, explains why and resends a corrected version. I built most of the web app" },
+    { id: "deep-research-agent", name: "Deep Research Agent", href: "https://github.com/eshitakundu/deep-research-agent", plain: "Three AI agents research the same question and combine what they find" },
+    { name: "Ebbflow", tag: "NEAR hackathon 2026", note: "Team project", href: "https://github.com/prithwish122/near-pm", plain: "A crypto exchange where sellers set a range of prices and one purchase can draw from several sellers. I built the landing page and most of the app pages" },
     { name: "Origami Verse", tag: "NEAR hackathon 2026", href: "https://multiverse-lending.vercel.app", plain: "Lets people hold crypto assets tied to different outcomes of an event and borrow against the least favourable one" },
     { id: "repobrief", name: "repobrief", href: "https://github.com/eshitakundu/repobrief", plain: "Summarises a GitHub project from its README, details and recent changes" },
     { id: "moodify", name: "MoodIfy", href: "https://moodify.eshita.dev", plain: "Suggests a song someone else shared for the mood you describe" },
     { id: "reply-radar", name: "Reply Radar", href: "https://github.com/eshitakundu/reply-radar", plain: "Finds posts on X worth replying to and drafts replies for me to review" },
     { id: "flowchart-mcp", name: "Flowchart Server", note: "MCP server", href: "https://github.com/eshitakundu/flowchart-mcp-server", plain: "Turns a written description or code into a flowchart" },
     { id: "hn-mcp", name: "Hacker News Server", note: "MCP server", href: "https://github.com/eshitakundu/hn-mcp-server", plain: "Lets AI assistants browse Hacker News" },
+    { id: "mcp-api-key-server", name: "API Key Server", note: "MCP server", href: "https://github.com/eshitakundu/mcp-api-key-server", plain: "Only answers requests that carry an API key, to check what clients really send" },
     { id: "lost-media-detective", name: "Lost Media Detective", note: "In progress", href: "https://github.com/eshitakundu/lost-media-detective", plain: "Searches for a half-remembered online video and lists possible matches with links" }
   ],
   background: [

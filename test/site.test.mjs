@@ -42,7 +42,7 @@ test("the agent's four suggested questions all have a fixed answer", () => {
 });
 test("the MCP answer names her MCP servers and not the DevOps hub", () => {
   const { answer } = presetAnswer("Has Eshita worked with MCP?");
-  for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "Agon", "TraceIntel"]) assert.ok(answer.includes(n), n);
+  for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "API Key", "5 standalone", "Agon", "TraceIntel"]) assert.ok(answer.includes(n), n);
   assert.ok(!/DevOps/i.test(answer));
 });
 
