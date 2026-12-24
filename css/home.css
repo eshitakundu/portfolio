@@ -86,7 +86,7 @@ button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:
 
 /* From here down the columns are halves, thirds and quarters of the same twelve. */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:64px clamp(20px,2.4vw,36px)}.pair>:first-child,.facts>:first-child{padding-right:clamp(16px,3.6vw,52px)}
-.pair h2,.facts h2,.skills h2{font-size:1.75rem}.pair figure{margin:20px 0}.pair figcaption{margin-top:12px}
+.pair h2,#more h2,.facts h2,.skills h2{font-size:1.75rem}.pair figure{margin:20px 0}.pair figcaption{margin-top:12px}
 .keep{font:700 2.5rem/1.05 var(--slab)}
 .asks .run{padding-top:14px}.asks .t{min-width:min-content!important;font:700 1.3125rem/1.2 var(--slab)}.asks .n{text-align:right}
 
