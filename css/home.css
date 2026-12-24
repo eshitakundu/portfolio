@@ -120,7 +120,7 @@ footer{row-gap:12px;padding-bottom:56px}footer h2{grid-column:1/5}footer h2,.mai
   body{font-size:1.125rem;line-height:1.38}.links .go{padding:11px 16px}.intro nav{gap:0 clamp(12px,calc(16.7vw - 48px),22px)}.intro nav a{padding:11px 0}
   /* GAIA is the next thing on the page here, and without it the links fit two rows */
   .intro nav a:first-child{display:none}#more,#background,#skills-section,footer{margin-top:0}h2{font-size:2rem}.intro+main>.project:first-child{margin-top:0;padding-top:44px}.project,.pair,footer{margin-top:0;padding-top:60px}.pair{gap:60px}.tested{margin-top:24px}
-  .links a,.contact a{padding:11px 0;min-width:44px}summary{padding:11px 0}.contact b{font-size:1.1875rem}
+  .links a,.contact a{padding:11px 0;min-width:44px}summary{padding:11px 0}.mail a,.facts div>details+p>a{display:inline-block;padding:7px 0}.facts div>details+p>a{padding:11px 0}.contact b{font-size:1.1875rem}
   .tokens{grid-template-columns:58% 42%;margin-bottom:22px}.hang p{padding-left:16px;font-size:1.0625rem}.hang b{font-size:1.25rem}
   .run>.n{font-size:1.0625rem}.payload .run{flex-wrap:wrap}.payload .pre{flex-basis:100%;border:0;padding:0}.payload .run+.run{margin-top:10px}
   .match{display:flex;flex-direction:column;margin-top:20px}.match>div,.parts{display:contents}.match .title{align-self:start;padding:0;font-size:1.0625rem}.source .title{order:1;font-weight:400;padding-bottom:4px}
