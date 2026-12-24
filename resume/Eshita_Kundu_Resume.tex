@@ -32,7 +32,7 @@ Kolkata, India (open to relocation \& remote) \textbar{} \href{mailto:eshita.kun
 \entry{\textbf{AMD GAIA -- AMD's local AI agent framework} (\href{https://github.com/amd/gaia/pulls?q=author\%3Aeshitakundu}{9 merged PRs})}{Oct -- Dec 2026}
 \tech{Contributor, MCP layer \textbullet{} Python, C++}
 \begin{pts}
-\item Shipped \textbf{on-demand MCP tool loading}, cutting first-turn tool token overhead by \textbf{86\%} in a 15-tool web-profile benchmark; in a separate 25-tool test, first-turn recall was 76\% and tool search found the rest (\pr{8535}; \href{https://github.com/amd/gaia/releases/tag/v0.27.1\#contributors}{v0.27.1 credit}).
+\item Built opt-in \textbf{on-demand MCP tool loading} that cut first-turn tool tokens \textbf{86\%} (1,681 to 229) in a 15-tool benchmark; in a separate 25-tool test, first-turn recall fell from 100\% to 76\% and tool search found the rest (\pr{8535}; \href{https://github.com/amd/gaia/releases/tag/v0.27.1\#contributors}{v0.27.1 credit}).
 \item Built \textbf{tool-result passing by handle} to keep large outputs out of prompts (\pr{8121}) and an \textbf{MCP prompt-token cost harness} (\pr{8294}; \href{https://github.com/amd/gaia/releases/tag/v0.27.0\#contributors}{v0.27.0 credit}).
 \item Fixed MCP HTTP spec compliance (\pr{6525}), cancelled LLM calls on disconnect (\pr{6724}), and synced saved connectors with catalog changes (\pr{6629}; \href{https://github.com/amd/gaia/releases/tag/v0.25.4\#contributors}{v0.25.4 credit}).
 \item Closed a \textbf{secret-leak path} in the C++ agent: MCP configs can no longer pull other apps' OS-keyring passwords (\pr{10862}).
