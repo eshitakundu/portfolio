@@ -36,13 +36,13 @@
 <p>You can also paste in an old transaction. An AI agent looks up which spending permissions are still open, and code rejects any claim it can’t back with evidence.</p>
 <p class="made">Built with Python, FastAPI, MCP, PostgreSQL and React. 191 automated tests.</p>
 <p class="links"><a class="go" href="https://drive.google.com/file/d/1-5eEX6gudDaP5FLFxx9WotcHQ9CJlThD/view" target="_blank" rel="noreferrer">Watch it work, 1:56</a> <a href="https://traceintel.eshita.dev/check" target="_blank" rel="noreferrer">Try the check</a> <a href="https://github.com/eshitakundu/TraceIntel" target="_blank" rel="noreferrer">Code</a></p>
-<p class="small">After a quiet spell, the check can take up to two minutes to start.</p></div>
+<p class="small">After a quiet spell, the check can take up to two minutes to start.</p>
+<figure class="shot"><img src="assets/work/traceintel-examples.webp" width="584" height="342" loading="lazy" alt="TraceIntel’s check page listing its five examples, each marked allow or block."><figcaption>The five examples on the check page.</figcaption></figure></div>
 <figure><p class="verdict">BLOCK</p>
 <p class="payload"><span class="run"><span class="pre">Your request names</span> <span class="t">0x1111…1111,</span><i aria-hidden="true"></i><span class="n"><span class="sr-only">(</span>who you asked to pay<span class="sr-only">)</span></span></span> <span class="run"><span class="pre">but this payload sends assets to</span> <span class="t">0x0000…beef.</span><i aria-hidden="true"></i><span class="n"><span class="sr-only">(</span>who would get it<span class="sr-only">)</span></span></span></p>
 <p class="order">Do not sign this.</p>
 <figcaption>The web version stopping a payment to an address the user didn’t ask for.</figcaption></figure>
 <div class="tested"><p>Fixed rules make the decision, not a model. I compared them in a small test. On eight cases with simulated blockchain data, the rules gave the expected answer in all 8, Nemotron 3.5 Super in 7 (one of them supplied by the rules after a timeout) and Nemotron 3 Ultra in 2. The expected answers follow from facts the rules already check, so the test favours them.</p></div>
-<figure class="shot"><img src="assets/work/traceintel-examples.webp" width="584" height="342" loading="lazy" alt="TraceIntel’s check page listing its five examples, each marked allow or block."><figcaption>The five examples on the check page.</figcaption></figure>
 <details><summary>See the eight cases</summary>
 <p>Each case was an app with permission to spend someone’s money, and the choice was to remove the permission, check the app or leave it alone.</p>
 <!-- cases:start --><div id="cases"><table role="table"><caption>Eight test cases, with simulated blockchain data. Each model ran once with its reasoning mode off, November 2026.</caption>
