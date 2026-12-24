@@ -15,8 +15,11 @@ test("the eight-case table matches TraceIntel's published results", () => {
   assert.deepEqual([right("rules"), right("sup"), right("ultra")], [8, 7, 2]);
   assert.deepEqual([wrong("rules"), wrong("sup"), wrong("ultra")], [0, 1, 6]);
   assert.deepEqual([...html.match(/<tfoot.*?<\/tfoot>/s)[0].matchAll(/<b>(\d+)<\/b>/g)].map((m) => +m[1]), [8, 7, 2]);
-  assert.match(text(html), /in all 8, Nemotron 3\.5 Super in 7 \(one of them supplied by the rules after a timeout\) and Nemotron 3 Ultra in 2/);
-  assert.match(text(html), /so the test favours them/);
+  // The summary says the test favours the rules; the table marks the one answer the rules supplied for a model.
+  assert.match(text(html), /in all 8, but the test favours them/);
+  assert.equal((html.match(/<tbody.*?<\/tbody>/s)[0].match(/data-who="sup"[^>]*><span>Right\*/g) || []).length, 1);
+  assert.equal((html.match(/<tbody.*?<\/tbody>/s)[0].match(/\*<\/span>/g) || []).length, 1);
+  assert.match(text(html), /\*The model timed out and the rules answered/);
   assert.deepEqual(body.map((r) => r.match(/data-a="(\w+)"/)[1]), ["revoke", "revoke", "revoke", "leave", "check", "revoke", "leave", "revoke"]);
 });
 test("the token drawing has one dash per token, and 86% keeps its scope and trade-off", () => {

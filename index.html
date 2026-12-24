@@ -42,8 +42,8 @@
 <p class="payload"><span class="run"><span class="pre">Your request names</span> <span class="t">0x1111…1111,</span><i aria-hidden="true"></i><span class="n"><span class="sr-only">(</span>who you asked to pay<span class="sr-only">)</span></span></span> <span class="run"><span class="pre">but this payload sends assets to</span> <span class="t">0x0000…beef.</span><i aria-hidden="true"></i><span class="n"><span class="sr-only">(</span>who would get it<span class="sr-only">)</span></span></span></p>
 <p class="order">Do not sign this.</p>
 <figcaption>The web version stopping a payment to an address the user didn’t ask for.</figcaption></figure>
-<div class="tested"><p>Fixed rules make the decision, not a model. I compared them in a small test. On eight cases with simulated blockchain data, the rules gave the expected answer in all 8, Nemotron 3.5 Super in 7 (one of them supplied by the rules after a timeout) and Nemotron 3 Ultra in 2. The expected answers follow from facts the rules already check, so the test favours them.</p></div>
-<details><summary>See the eight cases</summary>
+<div class="tested"><p>Fixed rules make the decision, not a model. I compared them with two models on eight cases with simulated blockchain data. The rules gave the expected answer in all 8, but the test favours them, because those answers follow from facts they already check.</p></div>
+<details><summary>See how the models did</summary>
 <p>Each case was an app with permission to spend someone’s money, and the choice was to remove the permission, check the app or leave it alone.</p>
 <!-- cases:start --><div id="cases"><table role="table"><caption>Eight test cases, with simulated blockchain data. Each model ran once with its reasoning mode off, November 2026.</caption>
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Case</th><th role="columnheader" scope="col">Expected answer</th><th role="columnheader" scope="col">Rules</th><th role="columnheader" scope="col">Nemotron 3.5 Super</th><th role="columnheader" scope="col">Nemotron 3 Ultra</th></tr></thead>
