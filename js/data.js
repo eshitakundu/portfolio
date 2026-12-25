@@ -26,7 +26,7 @@ const TERMINAL_LINES = [
   { cmd: true, text: "whoami" },
   { text: "eshita kundu - agentic ai engineer, cs graduate" },
   { cmd: true, text: "cat status.txt" },
-  { text: "2 agents live, 9 merged OSS PRs, open to full-time roles" },
+  { text: "2 agents live, 10+ merged OSS PRs, open to full-time roles" },
   { cmd: true, text: "cat awards.txt" },
   { text: "2nd place, BRICS-FS-36 international final (data analysis & viz, china)" },
   { cmd: true, text: "ls skills/" },
@@ -65,7 +65,7 @@ const PROJECTS = [
       ["Tests on live models", "I gave two small open models ten office tasks, with an attack hidden in something they read. Without Errand, the attack ran all 48 times a model tried it. With the first version, it ran in 0 of 47. The true rate could still be about 8%, or more."],
       ["How it decides", "Errand writes down what you asked for before the agent reads anything. Fixed rules then check each action against that. It doesn’t try to spot bad text, and no model takes part in the decision."],
       ["What it costs", "It also holds back some honest work. With no attack around, the models finished 33 of 40 tasks without Errand and 21 with the first version. The current version gets to 30, but by then I had seen those tasks."],
-      ["What still gets through", "I’ve written eight rounds of attacks on it, and 33 of them still work. The code lists each one by name. Nobody outside the project has reviewed it yet."]
+      ["What still gets through", "I’ve written nine rounds of attacks on it, and 68 of them still work. The code lists each one by name. Nobody outside the project has reviewed it yet."]
     ],
     links: [
       ["Try the demo", "https://errand.eshita.dev/demo"],
@@ -79,20 +79,21 @@ const PROJECTS = [
     alt: "Animation: fifteen tool descriptions, 1,681 tokens, shrink to a short menu of names, 229 tokens",
     status: "Merged pull requests in AMD's open-source agent framework.",
     name: "AMD GAIA",
-    line: "Nine changes merged into AMD’s open-source agent framework.",
-    lead: "GAIA is AMD’s open-source framework for running AI agents on your own computer. Nine of my changes are part of it. The biggest one stops an agent reading about every connected tool before it knows which ones it needs.",
+    line: "More than ten changes merged into AMD’s open-source agent framework.",
+    lead: "GAIA is AMD’s open-source framework for running AI agents on your own computer. More than ten of my changes are part of it. The biggest one stops an agent reading about every connected tool before it knows which ones it needs.",
     stack: "Python, C++, MCP",
     facts: [
       ["Less to read before the first reply", "I started with a test that counts how much text connected tools add to an agent’s prompt. On one setup, 15 tools added 1,681 tokens. My next change sends a short menu of their names instead, which is 229. The clip above is an animation I made from the real tool text."],
       ["Letting the model know what it has", "GAIA’s main agent already held connected tools back to save space, but nothing told the model they existed. It now gets the same menu, which costs about 110 tokens."],
       ["When the saving applies", "The 229 figure is for a setup GAIA doesn’t switch on by default. I counted it with a script and no live model. Once a request needs one of the tools, all 15 load and the total is 1,800."],
       ["Password fix", "In GAIA’s C++ version, a bad settings file could hand another app’s saved password to a tool server. GAIA now refuses. AMD released the fix in v0.28.1."],
-      ["The other six", "One lets a tool pass a large result straight to another. Three fix cancelled calls, web connections that didn’t follow the MCP standard, and saved connectors that went out of date. Two correct the documentation."]
+      ["Scheduled tasks", "GAIA can run reminders and daily summaries on a schedule. One mistyped setting used to stop all of them without a word. Now only the broken one pauses, and GAIA says what to fix."],
+      ["Smaller changes", "One lets a tool pass a large result straight to another. Others fix cancelled calls, web connections that didn’t follow the MCP standard, saved connectors that went out of date, and mistakes in the documentation."]
     ],
     links: [
       ["The tool-loading change", "https://github.com/amd/gaia/pull/8535"],
       ["The password fix", "https://github.com/amd/gaia/pull/10862"],
-      ["All nine changes", "https://github.com/amd/gaia/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged"]
+      ["All my changes", "https://github.com/amd/gaia/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged"]
     ]
   },
   {
@@ -198,7 +199,7 @@ const PROJECTS = [
 ];
 
 const SITE = {
-  intro: "I’m an AI engineer in Kolkata and a 2026 graduate. I build AI agents and the tools and tests around them. AMD has merged nine of my changes into its agent framework. I’m looking for a full-time job, remote or relocating.",
+  intro: "I’m an AI engineer in Kolkata and a 2026 graduate. I build AI agents and the tools and tests around them. AMD has merged more than ten of my changes into its agent framework. I’m looking for a full-time job, remote or relocating.",
   more: [
     ["Bug-fixing agent for Kaggle", "Repairs Python bugs offline. 972nd of 7,142 entries in the Gemma 4 Developer Agent contest. I started from a public setup and added steps to reproduce each bug and check the fix.", ""],
     ["Jev Flow", "Sorts customer support messages and passes the unclear ones to a person.", "https://jevflow.eshita.dev"],
@@ -533,11 +534,12 @@ const HOME = {
       "Kept saved tool connections up to date when GAIA's catalog changes.",
       "Passed large tool results between tools without putting them in the prompt.",
       "Added a way to measure how many tokens each connected server uses.",
-      "Stopped tool configurations in the C++ version from reading other apps' saved passwords."
+      "Stopped tool configurations in the C++ version from reading other apps' saved passwords.",
+      "Stopped one mistyped setting from halting every scheduled automation."
     ],
     // One pull request per line of `changes`, in order; the rest are documentation fixes.
-    changePrs: [8535, 6525, 6724, 6629, 8121, 8294, 10862],
-    merged: [8535, 6525, 6629, 6724, 6238, 6239, 8121, 8294, 10862],
+    changePrs: [8535, 6525, 6724, 6629, 8121, 8294, 10862, 11561],
+    // The full list of merged pull requests comes from js/github-data.js, refreshed daily.
     open: [],
     others: [
       { name: "CrossGL", count: "2 merged", text: "Two merged fixes to a tool that translates graphics code between languages", href: "https://github.com/CrossGL/crosstl/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged" },

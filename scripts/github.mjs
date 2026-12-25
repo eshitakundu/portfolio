@@ -21,7 +21,7 @@ export function refreshGitHub() {
     const days = cal.weeks.flatMap((w) => w.contributionDays.map((d) => [d.date, d.contributionCount]));
     const external = EXTERNAL.map((repo) => {
       const prs = gh(['search', 'prs', '--author', USER, '--merged', '--repo', repo, '--json', 'number', '--limit', '100']);
-      return { repo, merged: prs.length, href: `https://github.com/${repo}/pulls?q=is%3Apr+author%3A${USER}+is%3Amerged` };
+      return { repo, merged: prs.length, prs: prs.map((p) => p.number).sort((a, b) => a - b), href: `https://github.com/${repo}/pulls?q=is%3Apr+author%3A${USER}+is%3Amerged` };
     });
     const repos = u.repositories.nodes.filter((r) => !HIDE.has(r.name)).slice(0, 6)
       .map((r) => ({ name: r.name, description: r.description || '', language: r.primaryLanguage?.name || '', pushed: r.pushedAt.slice(0, 10), href: `https://github.com/${USER}/${r.name}` }));

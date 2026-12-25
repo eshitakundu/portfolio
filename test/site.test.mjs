@@ -22,7 +22,7 @@ test("every project reads in full without JavaScript, and has its footage", () =
 });
 test("the headline numbers keep their limits beside them", () => {
   const page = (id) => text(read("index.html").match(new RegExp(`<article class="p w" id="${id}".*?</article>`, "s"))[0]);
-  for (const f of [/all 48 times a model tried it/, /0 of 47\. The true rate could still be about 8%, or more/, /33 of 40 tasks without Errand and 21 with the first version/, /33 of them still work/]) assert.match(page("errand"), f);
+  for (const f of [/all 48 times a model tried it/, /0 of 47\. The true rate could still be about 8%, or more/, /33 of 40 tasks without Errand and 21 with the first version/, /68 of them still work/]) assert.match(page("errand"), f);
   for (const f of [/15 tools added 1,681 tokens/, /which is 229/, /doesn’t switch on by default/, /all 15 load and the total is 1,800/, /animation I made/]) assert.match(page("gaia"), f);
   assert.match(page("traceintel"), /all 15 correctly\. I wrote those cases myself/);
   assert.match(page("blowup"), /72% fell to 45%\. The bots can’t tell me/);
@@ -46,7 +46,7 @@ test("the MCP answer names her MCP servers and not the DevOps hub", () => {
 test("the agent knows every project on the page, and what Errand can't do", () => {
   const { answer } = presetAnswer("What has Eshita built?");
   for (const n of ["Errand", "TraceIntel", "DevPulse", "ARIS", "BLOWUP", "Agon", "AMD GAIA"]) assert.ok(answer.includes(n), n);
-  const errand = KB.projects.find((p) => p.id === "errand"); assert.match(errand.details, /33 of them still work/);
+  const errand = KB.projects.find((p) => p.id === "errand"); assert.match(errand.details, /68 of them still work/);
   assert.ok(errand.links.length && KB.projects.filter((p) => p.flagship).length === 7);
 });
 
@@ -75,7 +75,7 @@ test("page and résumé agree on the facts they share", () => {
 test("the PDF résumé's source agrees with the web résumé", () => {
   const cv = text(fs.readFileSync(new URL("../resume.html", import.meta.url), "utf8"));
   const tex = fs.readFileSync(new URL("../resume/Eshita_Kundu_Resume.tex", import.meta.url), "utf8").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
-  for (const f of [/86%/, /76%/, /from 81 to 46/, /61 evals/, /444 tests/, /rules scored 8\/8 and Nemotron 3\.5 Super 7\/8 \(one supplied by the rules after a timeout\)/, /alert volume, not accuracy/, /9 merged PRs/, /19 reports/, /100\+ registered accounts/, /built their own version/, /Second prize/, /1\.7K\+/]) { assert.match(cv, f); assert.match(tex, f); }
+  for (const f of [/86%/, /76%/, /from 81 to 46/, /61 evals/, /444 tests/, /rules scored 8\/8 and Nemotron 3\.5 Super 7\/8 \(one supplied by the rules after a timeout\)/, /alert volume, not accuracy/, /10\+ merged PRs/, /19 reports/, /100\+ registered accounts/, /built their own version/, /Second prize/, /1\.7K\+/]) { assert.match(cv, f); assert.match(tex, f); }
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {
   for (const page of ["index.html", "resume.html", "404.html"]) {
