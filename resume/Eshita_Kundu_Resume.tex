@@ -44,7 +44,7 @@ AI engineer building LLM agents with evals and guardrails. \textbf{AMD GAIA} con
 \item Built a \textbf{planner--reporter agent} that finds token permissions a transaction left open, using 3 budgeted read-only tools.
 \item Built an \textbf{MCP server} that agents call \textbf{before signing} (\textbf{allow/warn/block}); warnings fell from 81 to 46 on 100 real transactions (alert volume, not accuracy).
 \item Added a \textbf{grounding validator} that rejects claims without tool evidence, with one repair and a rule-based fallback; on 8 simulated cases, the rules scored \textbf{8/8} and Nemotron 3.5 Super \textbf{7/8} (one supplied by the rules after a timeout).
-\item Wrote \textbf{61 evals} (6 adversarial) and \textbf{191 tests} (pytest, Vitest, Playwright) in CI; \textbf{0 ungrounded claims} in live runs.
+\item Wrote \textbf{61 evals} (6 adversarial) and \textbf{444 tests} (pytest, Vitest, Playwright) in CI; \textbf{0 ungrounded claims} in live runs.
 \end{pts}
 \entry{\textbf{Agon -- guardrailed AI trading agent (Colosseum hackathon, team project)} \href{https://agon-landing-mu.vercel.app}{Site}\dt\href{https://youtu.be/2ded1QWIE_g}{Demo}}{2026}
 \tech{TypeScript, MCP, Solana, Jupiter API}

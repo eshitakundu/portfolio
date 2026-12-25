@@ -1,22 +1,14 @@
-/* Shared by the home page, the résumé and the 404 page.
-   Yellow paper, dark ink, and one blue that is only ever used for the lines that
-   join a detail to its explanation. Red belongs to TraceIntel's BLOCK and wrong answers. */
-@font-face{font-family:Kreon;src:url(../assets/fonts/kreon.woff2) format("woff2");font-weight:300 700;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(../assets/fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Alegreya Sans";src:url(../assets/fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
-/* Stand-in sized like Alegreya Sans, so nothing moves when the real font arrives. */
-@font-face{font-family:"Alegreya Stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto"),local("Helvetica Neue");size-adjust:85.7%;ascent-override:93.4%;descent-override:23.3%;line-gap-override:0%}
-:root{color-scheme:light dark;
-  --bg:#fce694;--ink:#22203a;--muted:#5c5230;--rule:#cfb659;
-  --mark:#2744c4;--red:#b0211a;--faint:#96803a;
-  --slab:Kreon,Rockwell,"Roboto Slab",Georgia,serif}
-@media(prefers-color-scheme:dark){:root{--bg:#1f1d35;--ink:#f7e7b3;--muted:#bdb193;--rule:#49446a;--mark:#93a7ff;--red:#ff8169;--faint:#6f6a93}}
+/* Shared by the résumé and the 404 page. The home page has its own sheet, css/home.css. */
+@font-face{font-family:"Host Grotesk";src:url(../assets/fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Host Stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto"),local("Helvetica Neue");size-adjust:101%}
+:root{color-scheme:light dark;--bg:#fff;--ink:#14171a;--muted:#5a6164;--rule:#d9dcdd;--mark:#14171a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0c0d;--ink:#eef0ee;--muted:#a6adab;--rule:#2b2e30;--mark:#eef0ee}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1875rem/1.42 "Alegreya Sans","Alegreya Stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 "Host Grotesk","Host Stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
 h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--slab);font-weight:700;line-height:1.1;text-wrap:balance}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 img,video,svg{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}

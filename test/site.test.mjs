@@ -3,47 +3,51 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { presetAnswer, runAgent } from "../functions/api/ask.js";
 import { ground } from "../lib/ground.js";
+import { KB } from "../lib/kb.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 
-test("the eight-case table matches TraceIntel's published results", () => {
-  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const body = html.match(/<tbody.*?<\/tbody>/s)[0].split("<tr").slice(1);
-  assert.equal(body.length, 8);
-  const right = (k) => body.filter((r) => new RegExp(`data-who="${k}"[^>]*><span>Right`).test(r)).length;
-  const wrong = (k) => body.filter((r) => new RegExp(`data-who="${k}"[^>]*><span>Wrong`).test(r)).length;
-  assert.deepEqual([right("rules"), right("sup"), right("ultra")], [8, 7, 2]);
-  assert.deepEqual([wrong("rules"), wrong("sup"), wrong("ultra")], [0, 1, 6]);
-  assert.deepEqual([...html.match(/<tfoot.*?<\/tfoot>/s)[0].matchAll(/<b>(\d+)<\/b>/g)].map((m) => +m[1]), [8, 7, 2]);
-  assert.match(text(html), /in all 8, Nemotron 3\.5 Super in 7 \(one of them supplied by the rules after a timeout\) and Nemotron 3 Ultra in 2/);
-  assert.match(text(html), /so the test favours them/);
-  assert.deepEqual(body.map((r) => r.match(/data-a="(\w+)"/)[1]), ["revoke", "revoke", "revoke", "leave", "check", "revoke", "leave", "revoke"]);
+const read = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
+
+test("every project reads in full without JavaScript, and has its footage", () => {
+  const html = read("index.html"), ids = ["errand", "gaia", "traceintel", "devpulse", "blowup", "agon", "aris"];
+  const pages = html.split('<article class="p w" id="').slice(1), rows = html.match(/<ol id="list".*?<\/ol>/s)[0];
+  assert.deepEqual(pages.map((p) => p.match(/^\w+/)[0]), ids);
+  pages.forEach((p, i) => {
+    assert.ok(rows.includes(`class="row" href="#${ids[i]}"`), ids[i]);
+    assert.ok(p.includes(`class="next" href="#${ids[(i + 1) % ids.length]}"`), ids[i]);
+    assert.match(p, /class="lead">[^<]{60,}/); assert.ok(p.split("<dt>").length > 3, ids[i]); assert.match(p, /class="btn main" href="https:/);
+    for (const f of ["mp4", "webp"]) assert.ok(fs.existsSync(new URL(`../assets/media/${ids[i]}.${f}`, import.meta.url)), ids[i]);
+  });
 });
-test("the token drawing has one dash per token, and 86% keeps its scope and trade-off", () => {
-  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const count = (c) => html.match(new RegExp(`<path class="${c}" d="([^"]+)"`))[1].match(/h\d+/g).length;
-  assert.equal(count("now"), 229);
-  assert.equal(count("rest"), 1681);
-  assert.equal(Math.round((1 - 229 / 1681) * 100), 86);
-  assert.match(text(html), /86% fewer tokens.{0,300}?Measured on GAIA.s web profile with 15 tools[^<]*76% of the tools it needed, down from 100%/);
+test("the headline numbers keep their limits beside them", () => {
+  const page = (id) => text(read("index.html").match(new RegExp(`<article class="p w" id="${id}".*?</article>`, "s"))[0]);
+  for (const f of [/all 48 times a model tried it/, /0 of 47\. The true rate could still be about 8%, or more/, /33 of 40 tasks without Errand and 21 with the first version/, /33 of them still work/]) assert.match(page("errand"), f);
+  for (const f of [/15 tools added 1,681 tokens/, /which is 229/, /doesn’t switch on by default/, /all 15 load and the total is 1,800/, /animation I made/]) assert.match(page("gaia"), f);
+  assert.match(page("traceintel"), /all 15 correctly\. I wrote those cases myself/);
+  assert.match(page("blowup"), /72% fell to 45%\. The bots can’t tell me/);
+  assert.match(page("aris"), /server is offline.*four are samples/);
 });
-test("every line has words at both ends and stays out of the reading order", () => {
-  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const runs = html.split('class="run"').slice(1);
-  assert.equal(runs.length, 7);
-  for (const r of runs) assert.match(r, /class="t">[^<]+<\/span><i aria-hidden="true"><\/i><span class="n">(<span class="sr-only">\(<\/span>)?[^<]+/);
-  assert.equal(html.match(/class="point".*?<\/div>/s)[0].match(/<span>/g).length, html.match(/<blockquote class="parts".*?<\/blockquote>/s)[0].match(/<span>/g).length);
+test("NeuraSeek never appears", () => {
+  for (const f of ["index.html", "resume.html", "lib/kb.js"]) assert.doesNotMatch(read(f), /neuraseek/i);
 });
 test("the agent's four suggested questions all have a fixed answer", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const qs = [...html.match(/class="ask-idle">.*?<\/div>/s)[0].matchAll(/<button type="button">(.*?)<\/button>/g)].map((m) => m[1]);
+  const qs = [...html.match(/class="qs">.*?<\/div>/s)[0].matchAll(/<button type="button">(.*?)<\/button>/g)].map((m) => m[1]);
   assert.equal(qs.length, 4);
   for (const q of qs) assert.ok(presetAnswer(q)?.answer, q);
 });
 test("the MCP answer names her MCP servers and not the DevOps hub", () => {
   const { answer } = presetAnswer("Has Eshita worked with MCP?");
-  for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "API Key", "5 standalone", "Agon", "TraceIntel"]) assert.ok(answer.includes(n), n);
+  for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "API Key", "5 standalone", "Agon", "TraceIntel", "Errand"]) assert.ok(answer.includes(n), n);
   assert.ok(!/DevOps/i.test(answer));
+});
+
+test("the agent knows every project on the page, and what Errand can't do", () => {
+  const { answer } = presetAnswer("What has Eshita built?");
+  for (const n of ["Errand", "TraceIntel", "DevPulse", "ARIS", "BLOWUP", "Agon", "AMD GAIA"]) assert.ok(answer.includes(n), n);
+  const errand = KB.projects.find((p) => p.id === "errand"); assert.match(errand.details, /33 of them still work/);
+  assert.ok(errand.links.length && KB.projects.filter((p) => p.flagship).length === 7);
 });
 
 // A stand-in model: calls get_background, then says whatever the test gives it.
@@ -65,18 +69,19 @@ test("the agent may deny something it was asked about, but not confirm it", () =
 });
 test("page and résumé agree on the facts they share", () => {
   const [home, cv] = ["index.html", "resume.html"].map((f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " "));
-  for (const f of [/86%/, /61\s+(offline )?(evals|test cases)/, /100\+|(over|more than) 100 accounts/, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
+  for (const f of [/1,681/, /229/, /444/, /100\+|(over|more than) 100 accounts/i, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
   for (const t of [home, cv]) assert.doesNotMatch(t, /2nd place, BRICS|2nd Place, BRICS/i);
 });
 test("the PDF résumé's source agrees with the web résumé", () => {
   const cv = text(fs.readFileSync(new URL("../resume.html", import.meta.url), "utf8"));
   const tex = fs.readFileSync(new URL("../resume/Eshita_Kundu_Resume.tex", import.meta.url), "utf8").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
-  for (const f of [/86%/, /76%/, /from 81 to 46/, /61 evals/, /191 tests/, /rules scored 8\/8 and Nemotron 3\.5 Super 7\/8 \(one supplied by the rules after a timeout\)/, /alert volume, not accuracy/, /9 merged PRs/, /19 reports/, /100\+ registered accounts/, /built their own version/, /Second prize/, /1\.7K\+/]) { assert.match(cv, f); assert.match(tex, f); }
+  for (const f of [/86%/, /76%/, /from 81 to 46/, /61 evals/, /444 tests/, /rules scored 8\/8 and Nemotron 3\.5 Super 7\/8 \(one supplied by the rules after a timeout\)/, /alert volume, not accuracy/, /9 merged PRs/, /19 reports/, /100\+ registered accounts/, /built their own version/, /Second prize/, /1\.7K\+/]) { assert.match(cv, f); assert.match(tex, f); }
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {
   for (const page of ["index.html", "resume.html", "404.html"]) {
     const html = fs.readFileSync(new URL("../" + page, import.meta.url), "utf8");
     for (const [, ref] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
+      if (ref === "#") continue; // back to the list of projects
       if (ref.startsWith("#")) { assert.ok(html.includes(`id="${ref.slice(1)}"`), `${page}: ${ref}`); continue; }
       if (/^(https?:|mailto:)/.test(ref) || ref === "/" || ref === "/resume") continue;
       assert.ok(fs.existsSync(new URL("../" + ref.replace(/^\//, ""), import.meta.url)), `${page}: ${ref}`);

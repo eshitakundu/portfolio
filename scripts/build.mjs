@@ -9,7 +9,7 @@ refreshGitHub();
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 // data.js and github-data.js are plain scripts, so evaluate them to get their constants.
-const names = 'CASES,HOME,FLAGSHIP,DATA_PROJECTS,MISC_PROJECTS,SOURCES,EDUCATION,EXPERIENCE,ACHIEVEMENTS,CONTACT,SKILLS,GITHUB';
+const names = 'PROJECTS,SITE,HOME,FLAGSHIP,DATA_PROJECTS,MISC_PROJECTS,SOURCES,EDUCATION,EXPERIENCE,ACHIEVEMENTS,CONTACT,SKILLS,GITHUB';
 const ctx = vm.createContext({});
 vm.runInContext(`${read('js/github-data.js')}\n${read('js/data.js')}\n;this.out={${names}};`, ctx);
 const data = ctx.out;
@@ -18,7 +18,7 @@ let html = read('index.html');
 for (const [id, content] of Object.entries(renderAll(data))) {
   const start = `<!-- ${id}:start -->`, end = `<!-- ${id}:end -->`, from = html.indexOf(start), to = html.indexOf(end);
   if (from < 0 || to < from) throw new Error(`Markers for "${id}" missing from index.html`);
-  html = html.slice(0, from) + start + `<div id="${id}">${content}</div>` + html.slice(to);
+  html = html.slice(0, from) + start + content + html.slice(to);
 }
 // Curly apostrophes in visible text only (never inside tags, scripts or attributes).
 const [head, body] = html.split(/(?=<body)/);

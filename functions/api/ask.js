@@ -32,7 +32,7 @@ function runTool(name, args = {}) {
     const q = words(args.query).filter((w) => w.length > 2 && !["she", "her", "hers", "what", "has", "have", "built", "build", "made", "make", "the", "and", "did", "does", "with", "eshita", "eshitas", "kundu", "work", "worked", "projects", "project", "any", "anything", "about"].includes(w));
     const scored = KB.projects.map((p) => ({ p, s: q.reduce((n, w) => n + (p.text.includes(w) ? 1 : 0), 0) + (p.flagship ? 0.5 : 0) }));
     const hits = scored.filter((x) => x.s >= 1 || !q.length).sort((a, b) => b.s - a.s).slice(0, 5).map(({ p }) => ({ id: p.id, name: p.name, summary: p.plain, flagship: p.flagship }));
-    return { result: hits.length ? hits : KB.projects.filter((p) => p.flagship).map((p) => ({ id: p.id, name: p.name, summary: p.plain })), note: `${hits.length || 3} matches` };
+    return { result: hits.length ? hits : KB.projects.filter((p) => p.flagship).map((p) => ({ id: p.id, name: p.name, summary: p.plain })), note: `${hits.length || KB.projects.filter((p) => p.flagship).length} matches` };
   }
   if (name === "get_project") {
     const p = KB.projects.find((x) => x.id === String(args.id).toLowerCase().trim()) || KB.projects.find((x) => x.name.toLowerCase() === String(args.id).toLowerCase());
@@ -73,17 +73,15 @@ function step(trace, links, name, args) {
 const PRESETS = {
   [norm("What has Eshita built?")]: (trace, links) => {
     step(trace, links, "search_projects", { query: "" });
-    const f = (id) => KB.projects.find((p) => p.id === id);
-    const [ti, ar, dp] = ["traceintel", "aris", "devpulse"].map(f);
-    const smaller = KB.projects.length - 3;
-    [ti, ar, dp].forEach((p) => p.links[0] && links.set(p.links[0].href, p.links[0]));
-    return `Three AI agents: ${ti.name} (live) checks crypto payments before an AI agent makes them; ${ar.name} (recorded demo) tells a team whether a new library is safe to adopt; ${dp.name} (live) sums up what Hacker News thinks of a dev tool, quoting the source comment for every point. She also has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${smaller} other builds and hackathon projects.`;
+    const main = KB.projects.filter((p) => p.flagship), f = (id) => main.find((p) => p.id === id);
+    const say = (id) => { const p = f(id); links.set(p.links[0].href, p.links[0]); return `${p.name} ${p.plain[0].toLowerCase()}${p.plain.slice(1)}`; };
+    return `${say("errand")} ${say("traceintel")} ${say("devpulse")} She also built ARIS, worked on BLOWUP and Agon with teams, and has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${KB.projects.length - main.length} smaller projects.`;
   },
   [norm("Has Eshita worked with MCP?")]: (trace, links) => {
     step(trace, links, "search_projects", { query: "MCP" });
     step(trace, links, "get_open_source", {});
     const servers = KB.projects.filter((p) => p.kind === "mcp-server").map((p) => p.name.replace(/ MCP( Server)?$/, ""));
-    return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, and she co-designed the one in Agon.`;
+    return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, she co-designed the one in Agon, and Errand can sit in front of an MCP server and check each call.`;
   },
   [norm("Is Eshita open to remote work?")]: (trace, links) => {
     const b = step(trace, links, "get_background", {});

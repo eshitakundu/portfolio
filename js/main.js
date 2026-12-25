@@ -1,65 +1,95 @@
-// Browser behaviour for the home page. The content is already in the HTML
-// (js/render.js at build time), so everything here is an enhancement.
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const still = matchMedia("(prefers-reduced-motion: reduce)");
+const $ = (s, r = document) => r.querySelector(s), still = matchMedia("(prefers-reduced-motion:reduce)"), small = matchMedia("(max-width:860px)");
+const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e && k !== "style" ? (e[k] = v) : e.setAttribute(k, v); e.append(...kids); return e; };
+// Every project's page is already in the HTML (js/render.js at build time); this file opens and closes them.
+const arts = [...document.querySelectorAll("article.p")], P = arts.map((a) => ({ id: a.id, name: $("h2", a).textContent })), current = () => $(".p.open");
+const src = (p) => `assets/media/${p.id}.mp4`, poster = (p) => `assets/media/${p.id}.webp`;
+const home = $("#home"), room = $("#room"), page = $("#page"), list = $("#list"), hit = $(".hit"), ask = $("dialog");
+let at = 0, open = -1, paused = still.matches, top = 0, turn = 0, busy = false;
 
-// ---- Gameplay clip: plays only on screen, never for reduced motion, always pausable ----
-const clip = $(".clip video"), pause = $("#pause"); let stopped = still.matches;
-const label = () => { pause.textContent = clip.paused ? "Play clip" : "Pause clip"; };
-pause.addEventListener("click", () => { stopped = !clip.paused; if (stopped) clip.pause(); else clip.play().catch(() => {}); });
-clip.addEventListener("play", label); clip.addEventListener("pause", label); label();
-new IntersectionObserver(([e]) => { if (e.isIntersecting && !stopped) clip.play().catch(() => {}); else clip.pause(); }, { threshold: 0.4 }).observe(clip);
-
-// ---- Ask my AI agent ---------------------------------------------------------
-// Optional. The section only appears when /api/ask answers its health check,
-// so the page is complete without it. ?agent=mock uses canned data for testing.
-const askLog = $("#askLog"), askForm = $("#askForm"), askInput = $("#askInput"), send = askForm.querySelector("button");
-const wait = (ms) => new Promise((r) => setTimeout(r, still.matches ? 0 : ms));
-const mock = new URLSearchParams(location.search).get("agent") === "mock";
-async function api(q) {
-  if (mock) { await wait(700); return { trace: [{ tool: "search_projects", args: { query: q }, ms: 4, note: "3 matches" }, { tool: "get_project", args: { id: "traceintel" }, ms: 2, note: "TraceIntel" }], answer: "This is test data. Eshita built TraceIntel and DevPulse, which are live, and ARIS, which has a recorded demo.", links: [{ label: "TraceIntel", href: "#project-traceintel" }] }; }
-  const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }) });
-  if (!r.ok) throw new Error(r.status === 429 ? "limit" : "down");
-  return r.json();
+let stage = null; const lost = () => { stage = null; document.documentElement.classList.add("flat"); pick(at); play(); };
+try { stage = window.createStage?.(room, P.map((p) => ({ id: p.id, src: src(p), poster: poster(p) }))) || null; } catch (e) { console.error(e); }
+if (stage) stage.onlost = lost; document.documentElement.classList.toggle("flat", !stage);
+// The sheet's click area is set only once the sheet is at rest; mid-move it could cover the list.
+let rest; const place = () => { clearTimeout(rest); hit.hidden = !!stage; rest = setTimeout(() => { const r = open < 0 && !small.matches && stage?.rect(at); if (r) { Object.assign(hit.style, { left: r.left - hit.parentElement.getBoundingClientRect().left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }); hit.hidden = false; } }, 700); };
+const flat = (i) => { if (!stage) hit.style.backgroundImage = `url(${poster(P[i])})`; };
+function pick(i) { at = i; [...list.children].forEach((e, j) => e.classList.toggle("on", j === i)); hit.href = "#" + P[i].id; stage?.go(i); flat(i); place(); }
+function play() {
+  stage?.setPaused(paused || ask.open);
+  for (const v of document.querySelectorAll("video.m")) !paused && !ask.open && !busy && !v.hidden && v.dataset.seen !== "0" && (open < 0 ? small.matches : current()?.contains(v)) ? v.play().catch(() => {}) : v.paused || v.pause();
+  for (const b of document.querySelectorAll("[data-pause]")) { b.hidden = false; b.textContent = paused ? "Play" : "Pause"; }
 }
-(async () => {
-  try { if (!mock) { const r = await fetch("/api/ask"); if (!r.ok || !(await r.json()).ok) return; } } catch { return; }
-  if (mock) $("#agentMode").textContent = "Test mode. This AI agent";
-  $("#ask").hidden = $("#askLink").hidden = false;
-  if (location.hash === "#ask") $("#ask").scrollIntoView();
-})();
+// Only the clips on screen play, so a phone never decodes them all at once.
+const seen = new IntersectionObserver((es) => { for (const e of es) e.target.dataset.seen = e.isIntersecting ? "1" : "0"; play(); });
+document.querySelectorAll("li video").forEach((v) => { v.dataset.seen = "0"; seen.observe(v); });
 
-const SUGGEST = $$(".ask-idle button").map((b) => b.textContent), asked = new Set();
-askLog.addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b || send.disabled) return;
-  askInput.value = b.textContent; askForm.requestSubmit();
-});
-const fmtArgs = (o) => Object.entries(o || {}).map(([k, v]) => `${k}: "${esc(String(v).slice(0, 40))}"`).join(", ");
-const link = (l) => (/^(https?:|\/|#)/.test(l.href) ? `<a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noreferrer"' : ""}>${esc(l.label)}</a>` : "");
-
-askForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const q = askInput.value.trim(); if (!q || send.disabled) return;
-  asked.add(q); askInput.value = ""; send.disabled = true;
-  const turn = document.createElement("div");
-  turn.innerHTML = `<p class="ask-q">${esc(q)}</p><ol class="ask-spans"><li>Choosing tools…</li></ol>`;
-  askInput.focus({ preventScroll: true }); askLog.replaceChildren(turn);
-  const spans = turn.querySelector(".ask-spans");
-  try {
-    const res = await api(q); spans.innerHTML = "";
-    for (const s of res.trace) {
-      spans.insertAdjacentHTML("beforeend", `<li><span class="s-tool">${esc(s.tool)}(<em>${fmtArgs(s.args)}</em>)</span><span>${Number(s.ms) || 0} ms</span><span class="s-note">${esc(s.note || "")}</span></li>`);
-      await wait(200);
-    }
-    const n = res.trace.length, next = SUGGEST.filter((s) => !asked.has(s)).slice(0, 2);
-    turn.insertAdjacentHTML("beforeend", `<div class="ask-a"><p class="ask-text">${esc(res.answer)}</p><p class="ask-meta">${n} tool call${n === 1 ? "" : "s"}. ${res.mode === "preset" ? "Fixed answer from this site's data, no AI model." : res.check?.status === "fallback" ? "The AI's answer failed the check, so this is the site's own data." : `AI answer.${res.check ? ` ${res.check.checked} names and numbers checked against the tool results${res.check.status === "repaired" ? ", after one correction" : ""}.` : ""}`}</p>${res.links?.length ? `<p class="ask-links">${res.links.map(link).join("")}</p>` : ""}</div>${next.length ? `<div class="ask-follow">${next.map((s) => `<button type="button">${s}</button>`).join("")}</div>` : ""}`);
-  } catch (err) {
-    spans.remove();
-    const p = document.createElement("p"); p.className = "ask-a";
-    p.textContent = (err.message === "limit" ? "That's the question limit for now." : "The agent isn't answering right now.") + " The résumé has everything, or email me directly.";
-    turn.appendChild(p);
+function render(i) {
+  arts.forEach((a, j) => { a.classList.toggle("open", j === i); a.classList.remove("landed", "now"); });
+  return arts[i];
+}
+function fill(i) { const box = $("[data-try]", arts[i]), demo = window.TRY?.[P[i].id]; if (box && demo) { box.replaceChildren(h("div")); demo(box.firstChild); box.hidden = false; } }
+// The sheet's own video moves into the page, so the footage never restarts; it goes back before the sheets return.
+function take(i, a) { const v = !small.matches && stage?.video(i), own = $(".hero .m", a); if (v) { v.className = "m"; v.poster = poster(P[i]); v.setAttribute("role", "img"); v.setAttribute("aria-label", own.getAttribute("aria-label")); own.hidden = true; own.before(v); } }
+function give() { for (const v of document.querySelectorAll(".hero .m")) if (P.some((_, i) => stage?.video(i) === v)) { v.nextElementSibling.hidden = false; v.className = ""; v.remove(); } }
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function route(first) {
+  const i = P.findIndex((p) => "#" + p.id === location.hash), from = open; if (i === from) return;
+  const mine = ++turn; busy = false; ask.open && ask.close(); open = i;
+  document.title = (i < 0 ? "" : P[i].name + ", ") + "Eshita Kundu, AI engineer";
+  if (i < 0) {
+    const box = $(".hero", arts[from]).getBoundingClientRect(); give();
+    arts[from].classList.remove("open"); scrollTo(0, 0); home.hidden = false; pick(from); scrollTo(0, top); move();
+    const back = () => mine === turn && home.classList.remove("leaving");
+    if (stage && !small.matches) { stage.hide(false); stage.shrink(from, () => { back(); place(); }, box); setTimeout(back, 650); } else back(); $(".row", list.children[from]).focus({ preventScroll: true }); return play();
   }
-  send.disabled = false; askInput.focus({ preventScroll: true });
+  if (from < 0) { top = scrollY; home.classList.add("leaving"); move(); if (stage && !small.matches && first !== true) await wait(still.matches ? 0 : 140); if (mine !== turn) return; home.hidden = true; }
+  // From one project to the next, the picture at the foot of the page grows into the new page's own.
+  const next = from >= 0 && !still.matches && $(".next", arts[from]), box = next?.hash === location.hash && $("i", next).getBoundingClientRect(), on = box && box.top < innerHeight;
+  busy = on; const hero = $(".hero", show(i, !on && (first === true || from >= 0), on)); if (!on) return;
+  const r = hero.getBoundingClientRect(), k = box.width / r.width, cut = Math.max(0, r.height - box.height / k);
+  hero.animate({ transform: [`translate(${box.left - r.left}px,${box.top - r.top}px) scale(${k})`, "none"], clipPath: [`inset(0 0 ${cut}px 0 round 15px)`, "inset(0 round 15px)"] }, { duration: 800, easing: "cubic-bezier(.3,.7,.15,1)" })
+    .finished.catch(() => {}).then(() => { if (mine === turn) { busy = false; play(); fill(i); } }); // the demo is built once the picture has landed, so it can't hold a frame up
+}
+function show(i, now, grown) {
+  const mine = turn; give(); pick(i); const a = render(i); grown || fill(i); scrollTo(0, 0); $("h2", a).focus({ preventScroll: true });
+  const land = () => { if (mine !== turn || a.classList.contains("landed")) return; take(i, a); if (now) a.classList.add("now"); a.classList.add("landed"); play(); requestAnimationFrame(() => requestAnimationFrame(() => mine === turn && stage?.hide(true))); };
+  if (stage && !small.matches && !now && !grown) { setTimeout(land, 1400); /* text never waits on a slow graphics chip */ stage.hide(false); stage.grow(i, $(".hero", a).getBoundingClientRect(), land); } else land();
+  return a;
+}
+// On the home page the room scrolls with the first screen; behind a project it stays put.
+const move = () => document.documentElement.classList.toggle("inside", open >= 0);
+// A short pause before a sheet is dealt, so sweeping down the list makes one move and not six.
+let intent; list.addEventListener("pointerover", (e) => { const li = e.target.closest("li.pr"); clearTimeout(intent); if (li && !small.matches && e.pointerType !== "touch") { const i = [...list.children].indexOf(li); intent = setTimeout(() => i !== at && open < 0 && pick(i), 70); } });
+list.addEventListener("pointerleave", () => clearTimeout(intent));
+list.addEventListener("focusin", (e) => { const i = [...list.children].indexOf(e.target.closest("li.pr")); if (i >= 0 && i !== at && !small.matches) pick(i); });
+list.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); $(".row", list.children[(at + d + P.length) % P.length]).focus(); } });
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("pause" in b.dataset) { paused = !paused; play(); }
+  if ("ask" in b.dataset) { ask.showModal(); play(); }
+  if ("close" in b.dataset) ask.close();
+  if ("copy" in b.dataset) { try { await navigator.clipboard.writeText("eshita.kundu.2026@gmail.com"); b.textContent = "Copied"; } catch { b.textContent = "Select the address above to copy it"; } setTimeout(() => (b.textContent = "Copy email"), 2500); }
 });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && open >= 0 && !ask.open) location.hash = ""; if (e.key === "/" && !ask.open && !$("[data-ask]").hidden && !e.target.closest("input,textarea,[contenteditable]")) { e.preventDefault(); ask.showModal(); play(); } });
+ask.addEventListener("close", play); ask.addEventListener("click", (e) => e.target === ask && ask.close());
+addEventListener("hashchange", route); addEventListener("resize", () => { stage?.resize(); place(); }); small.addEventListener("change", play);
+
+// Ask my AI agent. Optional: its buttons only appear when /api/ask answers, so the page is complete without it.
+const LOOK = { search_projects: "my projects", get_project: "one project in detail", get_open_source: "my open-source work", get_background: "my background" };
+fetch("/api/ask").then((r) => r.ok && r.json()).then((d) => { if (d?.ok) document.querySelectorAll("[data-ask]").forEach((b) => (b.hidden = false)); }).catch(() => {});
+async function answer(q) {
+  const box = $(".ans", ask), send = $("form button", ask), say = (...kids) => box.replaceChildren(...kids); if (send.disabled) return;
+  send.disabled = true; box.hidden = false; say(h("p", { className: "t" }, "Looking…"));
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q }) });
+    if (!r.ok) throw r.status;
+    const d = await r.json(), how = d.mode === "preset" ? "This is a fixed answer from the site’s data." : d.check?.status === "fallback" ? "The model’s answer didn’t match what it looked up, so this comes straight from the site’s data." : "";
+    say(h("p", { className: "t" }, `Looked up ${[...new Set(d.trace.map((t) => LOOK[t.tool] || t.tool))].join(" and ")}. ${how}`), h("p", { className: "a" }, d.answer),
+      h("div", { className: "acts" }, ...(d.links || []).filter((l) => /^(https?:|\/|#)/.test(l.href)).map((l) => h("a", { className: "btn", href: l.href }, l.label))));
+  } catch (e) { say(h("p", { className: "a" }, (e === 429 ? "That’s the question limit for now." : "The agent isn’t answering right now.") + " My résumé covers most of it, or you can email me.")); }
+  send.disabled = false;
+}
+$(".qs", ask).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) answer(b.textContent); });
+$("form", ask).addEventListener("submit", (e) => { e.preventDefault(); const q = e.target.q.value.trim(); if (q) answer(q); });
+
+history.scrollRestoration = "manual"; // each project opens at its top, and the list returns to where it was
+pick(Math.max(0, P.findIndex((p) => "#" + p.id === location.hash))); play(); route(true);

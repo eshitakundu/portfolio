@@ -1,8 +1,8 @@
 /* Résumé page and its print stylesheet. Tokens and type come from base.css. */
-html{scroll-padding-top:84px}body{font-size:1.0625rem}
+html{scroll-padding-top:84px}
 .cv-bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px max(24px,calc((100vw - 1120px)/2))}
 .cv-bar>div{display:flex;gap:22px;align-items:center}.cv-bar a{padding:8px 0}
-.cv-bar .cv-download{padding:9px 16px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:4px;font-weight:700}
+.cv-bar .cv-download{padding:9px 20px;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:99px;font-weight:500}
 .cv-shell{max-width:1120px;margin:28px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(32px,6vw,80px)}
 .cv-sidebar h1{font-size:2.25rem}.cv-role{margin-top:8px}.cv-contact{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:22px 0 28px}
 .cv-sticky{position:sticky;top:96px}.cv-sidebar nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.cv-sidebar nav a{text-decoration:none;border-bottom:2px solid transparent}
