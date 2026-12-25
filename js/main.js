@@ -11,7 +11,8 @@ try { stage = window.createStage?.(room.firstElementChild, P.map((p) => ({ id: p
 if (stage) stage.onlost = lost; document.documentElement.classList.toggle("flat", !stage);
 // The sheet's click area is set only once the sheet is at rest; mid-move it could cover the list.
 let rest; const place = () => { clearTimeout(rest); hit.hidden = !!stage; rest = setTimeout(() => { const r = open < 0 && !small.matches && stage?.rect(at); if (r) { Object.assign(hit.style, { left: r.left - hit.parentElement.getBoundingClientRect().left + "px", top: r.top - hit.parentElement.getBoundingClientRect().top + "px", width: r.width + "px", height: r.height + "px" }); hit.hidden = false; } }, 700); };
-const flat = (i) => { if (!stage) hit.style.backgroundImage = `url(${poster(P[i])})`; };
+// No graphics chip, or acceleration switched off: the same stack as plain framed pictures, which the processor can move smoothly.
+const flat = (i) => { if (stage) return; if (!hit.firstChild) hit.append(...P.map((p) => h("i", {}, h("img", { src: poster(p), alt: "" })))); [...hit.children].forEach((e, j) => e.style.setProperty("--d", (j - i + P.length) % P.length)); };
 // The first screen stays put while the page scrolls past it, one project for every STEP of its height. However a project
 // is picked, the scroll position moves to match (nothing visible shifts), so the next scroll carries on from there.
 const STEP = .14, first = $(".first"); let lift = 0, step = 1, end = 0, idle;
