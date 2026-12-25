@@ -4,17 +4,30 @@ const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag);
 const arts = [...document.querySelectorAll("article.p")], P = arts.map((a) => ({ id: a.id, name: $("h2", a).textContent })), current = () => $(".p.open");
 const src = (p) => `assets/media/${p.id}.mp4`, poster = (p) => `assets/media/${p.id}.webp`;
 const home = $("#home"), room = $("#room"), page = $("#page"), list = $("#list"), hit = $(".hit"), ask = $("dialog");
-let at = 0, open = -1, paused = still.matches, top = 0, turn = 0, busy = false;
+let at = 0, open = -1, paused = still.matches, top = 0, turn = 0, busy = false, gone = false;
 
 let stage = null; const lost = () => { stage = null; document.documentElement.classList.add("flat"); pick(at); play(); };
-try { stage = window.createStage?.(room, P.map((p) => ({ id: p.id, src: src(p), poster: poster(p) }))) || null; } catch (e) { console.error(e); }
+try { stage = window.createStage?.(room.firstElementChild, P.map((p) => ({ id: p.id, src: src(p), poster: poster(p) }))) || null; } catch (e) { console.error(e); }
 if (stage) stage.onlost = lost; document.documentElement.classList.toggle("flat", !stage);
 // The sheet's click area is set only once the sheet is at rest; mid-move it could cover the list.
-let rest; const place = () => { clearTimeout(rest); hit.hidden = !!stage; rest = setTimeout(() => { const r = open < 0 && !small.matches && stage?.rect(at); if (r) { Object.assign(hit.style, { left: r.left - hit.parentElement.getBoundingClientRect().left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }); hit.hidden = false; } }, 700); };
+let rest; const place = () => { clearTimeout(rest); hit.hidden = !!stage; rest = setTimeout(() => { const r = open < 0 && !small.matches && stage?.rect(at); if (r) { Object.assign(hit.style, { left: r.left - hit.parentElement.getBoundingClientRect().left + "px", top: r.top - hit.parentElement.getBoundingClientRect().top + "px", width: r.width + "px", height: r.height + "px" }); hit.hidden = false; } }, 700); };
 const flat = (i) => { if (!stage) hit.style.backgroundImage = `url(${poster(P[i])})`; };
-function pick(i) { at = i; [...list.children].forEach((e, j) => e.classList.toggle("on", j === i)); hit.href = "#" + P[i].id; stage?.go(i); flat(i); place(); }
+// The first screen stays put while the page scrolls past it, one project for every STEP of its height. However a project
+// is picked, the scroll position moves to match (nothing visible shifts), so the next scroll carries on from there.
+const STEP = .14, first = $(".first"); let lift = 0, step = 1, end = 0, idle;
+function lay() { if (home.hidden) return; step = innerHeight * STEP; lift = Math.max(0, first.offsetHeight - innerHeight); end = lift + step * (P.length - 1); document.documentElement.style.setProperty("--run", end - lift + "px"); document.documentElement.style.setProperty("--lift", -lift + "px"); }
+const pinned = () => open < 0 && !small.matches && scrollY <= end + 1;
+addEventListener("scroll", () => {
+  if (open >= 0 || small.matches) return; later();
+  const i = Math.max(0, Math.min(P.length - 1, Math.round((scrollY - lift) / step))), g = scrollY > end + innerHeight;
+  if (i !== at) pick(i, true); if (g !== gone) { gone = g; play(); }
+}, { passive: true });
+// Left alone, the stack deals the next project every seven seconds. Pause stops it.
+function later() { clearTimeout(idle); idle = setTimeout(() => pinned() && !paused && !ask.open && !document.hidden ? pick((at + 1) % P.length) : later(), 7000); }
+for (const e of ["pointermove", "keydown"]) addEventListener(e, later, { passive: true });
+function pick(i, scrolled) { at = i; later(); if (!scrolled && pinned()) scrollTo(0, lift + i * step); [...list.children].forEach((e, j) => e.classList.toggle("on", j === i)); hit.href = "#" + P[i].id; stage?.go(i, scrolled); flat(i); place(); }
 function play() {
-  stage?.setPaused(paused || ask.open);
+  stage?.setPaused(paused || ask.open || gone && open < 0);
   for (const v of document.querySelectorAll("video.m")) !paused && !ask.open && !busy && !v.hidden && v.dataset.seen !== "0" && (open < 0 ? small.matches : current()?.contains(v)) ? v.play().catch(() => {}) : v.paused || v.pause();
   for (const b of document.querySelectorAll("[data-pause]")) { b.hidden = false; b.textContent = paused ? "Play" : "Pause"; }
 }
@@ -37,7 +50,7 @@ async function route(first) {
   document.title = (i < 0 ? "" : P[i].name + ", ") + "Eshita Kundu, AI engineer";
   if (i < 0) {
     const box = $(".hero", arts[from]).getBoundingClientRect(); give();
-    arts[from].classList.remove("open"); scrollTo(0, 0); home.hidden = false; pick(from); scrollTo(0, top); move();
+    arts[from].classList.remove("open"); home.hidden = false; lay(); scrollTo(0, top); pick(from); move();
     const back = () => mine === turn && home.classList.remove("leaving");
     if (stage && !small.matches) { stage.hide(false); stage.shrink(from, () => { back(); place(); }, box); setTimeout(back, 650); } else back(); $(".row", list.children[from]).focus({ preventScroll: true }); return play();
   }
@@ -71,7 +84,7 @@ document.addEventListener("click", async (e) => {
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && open >= 0 && !ask.open) location.hash = ""; if (e.key === "/" && !ask.open && !$("[data-ask]").hidden && !e.target.closest("input,textarea,[contenteditable]")) { e.preventDefault(); ask.showModal(); play(); } });
 ask.addEventListener("close", play); ask.addEventListener("click", (e) => e.target === ask && ask.close());
-addEventListener("hashchange", route); addEventListener("resize", () => { stage?.resize(); place(); }); small.addEventListener("change", play);
+addEventListener("hashchange", route); addEventListener("resize", () => { const was = pinned(); lay(); stage?.resize(); was && scrollTo(0, lift + at * step); place(); }); small.addEventListener("change", play);
 
 // Ask my AI agent. Optional: its buttons only appear when /api/ask answers, so the page is complete without it.
 const LOOK = { search_projects: "my projects", get_project: "one project in detail", get_open_source: "my open-source work", get_background: "my background" };
@@ -92,4 +105,5 @@ $(".qs", ask).addEventListener("click", (e) => { const b = e.target.closest("but
 $("form", ask).addEventListener("submit", (e) => { e.preventDefault(); const q = e.target.q.value.trim(); if (q) answer(q); });
 
 history.scrollRestoration = "manual"; // each project opens at its top, and the list returns to where it was
+lay();
 pick(Math.max(0, P.findIndex((p) => "#" + p.id === location.hash))); play(); route(true);

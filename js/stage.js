@@ -2,7 +2,7 @@
 // World units: a sheet is 1.6 wide and 1 high, the floor is y=0, the front sheet stands at z=0.
 window.createStage = (el, items) => {
 const T = {vx:.37, vy:-.37, dist:5, gap:.5, yaw:.03, left:.455, high:.6, floor:.83, light:1.08, back:1.8, gloss:6, wall:2.9, cove:.7, shadow:.55, sat:1.3, rough:.22, cap:.2, toe:.014, fade:2, print:.8, own:.5, hue:.5, tint:.62, vivid:5, mirror:.62, contact:.75};
-const canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2", {alpha: false, antialias: false, depth: false});
+const canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2", {alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: true});
 if (!gl) return null;
 canvas.style.cssText = "display:block;width:100%;height:100%";
 canvas.setAttribute("aria-hidden", "true");
@@ -55,7 +55,7 @@ void main(){ vec3 c = vec3(0);
     c += l * (y / (y + .12) + vivid * hue); }                          // a dark screen lights a room with its bright and coloured parts, not its black
   o = vec4(sqrt(c / 64. / 8.), 1); }`);
 
-// 2. The room at low resolution: every point sums the light of 160 patches of each lit sheet, with soft shadows from the sheets behind.
+// 2. The room at low resolution: every point sums the light of 40 patches of each lit sheet, with soft shadows from the sheets behind.
 const roomP = program(full.replace("out vec2 at;", "out vec2 at; flat out float open, dark;" + view).replace("void main(){", "void main(){ open = iris(); dark = .1 / (.1 + bright());"), head + view + `
 in vec2 at; flat in float open, dark; out vec4 o;
 float hash(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -73,13 +73,13 @@ void main(){
       t = (-b + sqrt(max(b * b - a * c, 0.))) / a; X = cam + dir * t; N = vec3(0, -(q + d * t) / cove); }
   }
   vec3 sum = vec3(0);
-  for (int k = 0; k < 2; k++) if (ls[k].z > .002) { vec3 f = facing(k); float area = ls[k].x * ls[k].y / 160.;
-    for (int i = 0; i < 160; i++) { vec2 uv = (vec2(i % 16, i / 16) + .5) / vec2(16, 10);
+  for (int k = 0; k < 2; k++) if (ls[k].z > .002) { vec3 f = facing(k); float area = ls[k].x * ls[k].y / 40.;
+    for (int i = 0; i < 40; i++) { vec2 uv = (vec2(i % 8, i / 8) + .5) / vec2(8, 5);
       vec3 P = onSheet(k, uv), L = P - X; float r2 = dot(L, L) + .004; L /= sqrt(r2);
       float side = -dot(L, f), g = max(dot(N, L), 0.) * (.35 + .65 * abs(side)) * mix(back, 1., smoothstep(-.35, .35, side)) / r2 * area;
       for (int b = 0; b < 2; b++) { float h = (block[b].z - P.z) / (X.z - P.z); if (h > 0. && h < 1.) { vec3 H = mix(P, X, h);
         g *= 1. - shadow * smoothstep(.08, -.08, max(abs(H.x - block[b].x) - .8, H.y - 1.)) * block[b].w; } }
-      sum += emit(k, vec2(uv.x, 1. - uv.y), 2.) * g; } }
+      sum += emit(k, vec2(uv.x, 1. - uv.y), 3.) * g; } }
   sum = max(mix(vec3(lum(sum)), sum, sat + dark * hue), 0.);
   // Worn plaster and polished concrete: slight unevenness in how much each spot gives back.
   float worn = grain(X * vec3(1.3, 1.3, 3.)) + .5 * grain(X * vec3(3.1, 3.1, 7.) + 9.);
@@ -122,9 +122,9 @@ void main(){
   normal = vec3(n.x, 0, n.y); ray = vec3((V.x - O.x) / S, (O.y - V.y) / S, D) - P;
   spill = vec3(0);
   if (lit < .999) { for (int k = 0; k < 2; k++) if (ls[k].z > .002 && lp[k].z > pose.z + .02) { vec3 f = facing(k);
-      for (int i = 0; i < 160; i++) { vec2 w = (vec2(i % 16, i / 16) + .5) / vec2(16, 10); vec3 L = onSheet(k, w) - P; float r2 = dot(L, L) + .01; L /= sqrt(r2);
-        spill += emit(k, vec2(w.x, 1. - w.y), 2.) * max(dot(normal, L), 0.) * abs(dot(L, f)) / r2; } }
-    spill *= print * 1.6 / 160. * .3183 * iris(); }
+      for (int i = 0; i < 40; i++) { vec2 w = (vec2(i % 8, i / 8) + .5) / vec2(8, 5); vec3 L = onSheet(k, w) - P; float r2 = dot(L, L) + .01; L /= sqrt(r2);
+        spill += emit(k, vec2(w.x, 1. - w.y), 3.) * max(dot(normal, L), 0.) * abs(dot(L, f)) / r2; } }
+    spill *= print * 1.6 / 40. * .3183 * iris(); }
   float d = D - P.z; vec2 h = V * d + (vec2(O.x + S * P.x, O.y - S * P.y) - V) * D;
   gl_Position = vec4(h.x / R.x * 2. - d, d - h.y / R.y * 2., 0, d); }`, head + media + encode + `
 in vec2 uv; in vec3 spill, normal, ray; in float up; out vec4 o; uniform float flip;
@@ -147,16 +147,16 @@ void main(){
   if (flip > 0.) { vec3 m = vec3(0); float turn = hash(gl_FragCoord.xy) * 6.283; vec2 g = vec2(1.6, 1) * up * .5;
     for (int i = 0; i < 16; i++) { float a = float(i) * 2.39996 + turn, q = sqrt((float(i) + .5) / 16.); m += pick(clamp(p + vec2(cos(a), sin(a)) * q * up * vec2(.22, .3), .002, .998), vec2(g.x * .12, 0) + x, vec2(0, g.y * .16) + y); }
     float side = smoothstep(0., .004 + up * .3, min(uv.x, 1. - uv.x) + up * .06), a = flip * exp(-up * 7.) * smoothstep(0., .014, up) * side * cover * seen; o = vec4(m / 16. * a + dither() * a, a * .7); return; }
+  if (deep > 0.) { o = vec4(mix(srgb(spill * .3 + accent * own * .6 + .006), vec3(.055) + .12 * smoothstep(.4, .5, .5 - uv.y), lit) * dim, 1) * cover * seen; return; }
   // Four samples in a rotated grid, each at half the footprint: keeps small interface text crisp.
   vec3 c = lit < .5 ? pick(p, x * .7, y * .7) : (pick(p + x * .125 + y * .375, x * .5, y * .5) + pick(p - x * .375 + y * .125, x * .5, y * .5) + pick(p - x * .125 - y * .375, x * .5, y * .5) + pick(p + x * .375 - y * .125, x * .5, y * .5)) / 4.;
   vec3 n = normalize(normal), v = normalize(ray);
   vec3 rim = metal(q, d) + dither();
-  if (deep > 0.) c = mix(srgb(spill * .3 + accent * own * .6 + .006), vec3(.055) + .12 * smoothstep(.4, .5, .5 - uv.y), lit);
-  else { vec3 ink = c * c * (spill * .9 + .03) + spill * .05;
-    c = mix(max(srgb(ink), c * own) + dither(), c, lit);
-    rim *= mix(.55 + .9 * min(dot(srgb(spill), vec3(.33)), .8), 1., lit);
-    float i = box(q, size / 2. - frame, max(radius - frame, radius * .3)); c = mix(c, rim, clamp(.5 + i / length(vec2(dFdx(i), dFdy(i))), 0., 1.));
-    float turn = 1. - abs(dot(n, normalize(vec3(v.x, 0, v.z)))); c *= 1. - .55 * turn * min(abs(bend) * 4., 1.); }
+  vec3 ink = c * c * (spill * .9 + .03) + spill * .05;
+  c = mix(max(srgb(ink), c * own) + dither(), c, lit);
+  rim *= mix(.55 + .9 * min(dot(srgb(spill), vec3(.33)), .8), 1., lit);
+  float i = box(q, size / 2. - frame, max(radius - frame, radius * .3)); c = mix(c, rim, clamp(.5 + i / length(vec2(dFdx(i), dFdy(i))), 0., 1.));
+  float turn = 1. - abs(dot(n, normalize(vec3(v.x, 0, v.z)))); c *= 1. - .55 * turn * min(abs(bend) * 4., 1.);
   o = vec4(c * dim, 1) * cover * seen; }`);
 
 // The driver compiles in the background; asking for the result too early would freeze the page while it loads.
@@ -197,7 +197,7 @@ const upload = (t, src) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.
 const black = texture(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([16, 17, 18, 255])); gl.generateMipmap(gl.TEXTURE_2D);
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-let raf = 0, last = 0, dead = false, paused = false, wide = true, W = 1, H = 1, dpr = 1, S = 1, O = [0, 0], V = [0, 0], RW = 1, RH = 1;
+let raf = 0, last = 0, avg = 8, sharp = 1, dead = false, paused = false, wide = true, W = 1, H = 1, dpr = 1, S = 1, O = [0, 0], V = [0, 0], RW = 1, RH = 1;
 let want = 0, aim = 0, pos = 0, vel = 0, gAim = 0;                         // place in the stack: goal, softened goal, value, speed
 let open = 0, grown = 0, gGoal = 0, gVel = 0, toRect = null, finish = null; // the opened sheet and how far it has grown
 let hidden = false, quiet = 0, look = [0, 0], lookGoal = [0, 0];
@@ -239,7 +239,7 @@ const playing = () => {
 };
 
 function resize() {
-  W = el.clientWidth; H = el.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); wide = innerWidth > 860;
+  W = el.clientWidth; H = el.clientHeight; dpr = Math.min(2, devicePixelRatio || 1) * sharp; wide = innerWidth > 860;
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   // The furthest sheet must clear the links at the top (72px), so a short window gets a smaller stack standing lower.
   const floor = H * (H < 800 ? .87 : T.floor), m = T.dist / (T.dist + (N - 1) * T.gap), vy = H * T.vy, clear = floor - vy - (72 - vy) / m;
@@ -247,7 +247,7 @@ function resize() {
   S = w / 1.6;
   O = wide ? [W - 48 - w / 2, floor] : [W / 2, H * .5];
   V = [wide ? O[0] - w * T.vx : W / 2, vy]; // just inside the front sheet's left edge, so the feet of the sheets behind stay hidden
-  RW = Math.ceil(W / 4); RH = Math.ceil(H / 4); sizeTarget(room, RW, RH);
+  RW = Math.ceil(W / 8); RH = Math.ceil(H / 8); sizeTarget(room, RW, RH);
   playing(); wake();
 }
 
@@ -342,7 +342,7 @@ function draw() {
     gl.uniform1f(sheetP.bend, p.d > 1 ? 0 : s.bend); gl.uniform1f(sheetP.lit, p.lit); gl.uniform1f(sheetP.radius, RADIUS / (top ? px : S));
     gl.uniform1f(sheetP.dim, top ? 1 : shade); gl.uniform1f(sheetP.seen, top ? 1 : seen);
     const thick = THICK * (top ? 1 - grown : 1);
-    for (let n = 6; n--;) if (thick > 2e-4) { gl.uniform1f(sheetP.deep, thick * (n + 1) / 6); gl.drawElements(gl.TRIANGLES, rim.length, gl.UNSIGNED_SHORT, idx.length * 2); }
+    for (let n = 3; n--;) if (thick > 2e-4) { gl.uniform1f(sheetP.deep, thick * (n + 1) / 3); gl.drawElements(gl.TRIANGLES, rim.length, gl.UNSIGNED_SHORT, idx.length * 2); }
     gl.uniform1f(sheetP.deep, 0); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
   }
 }
@@ -351,6 +351,8 @@ function tick(t) {
   raf = 0; if (dead || document.hidden) return;
   try { if (!compiled()) return wake(); } catch (e) { console.error(e); return onLost(); }
   const dt = Math.max(.001, Math.min(.05, (t - last) / 1000)); last = t;
+  // A busy or slow graphics chip gets fewer pixels rather than fewer frames.
+  if (moving()) { avg += (dt * 1000 - avg) * .08; if (avg > 21 && sharp > .5) { sharp -= .25; avg = 8; resize(); } }
   if (moving()) { step(dt); draw(); settle(); playing(); } else draw();
   if (!dead && moving()) wake(); else last = 0;
 }
@@ -372,10 +374,10 @@ canvas.addEventListener("webglcontextlost", onLost);
 addEventListener("pointermove", onLook, {passive: true}); addEventListener("resize", resize); document.addEventListener("visibilitychange", onShow); still.addEventListener("change", onShow);
 
 // The short way round, so last to first is one step. Exactly half way follows the direction of the list.
-const turn = i => { const at = wrap(want), d = wrap(i - at); want += d > N / 2 || (d === N / 2 && i < at) ? d - N : d; };
+const turn = (i, direct) => { const at = wrap(want), d = wrap(i - at); want += direct ? i - at : d > N / 2 || (d === N / 2 && i < at) ? d - N : d; };
 const stage = {
   onlost: null,
-  go(i) { if (i !== wrap(want)) change(() => turn(i)); },
+  go(i, direct) { if (i !== wrap(want)) change(() => turn(i, direct)); },
   grow(i, rect, done) { change(() => { turn(open = i); toRect = rect; gGoal = 1; finish = done; }); },
   shrink(i, done, from) { change(() => { turn(open = i); toRect = from || toRect; gGoal = 0; finish = done; }); },
   hide(b) { hidden = b; playing(); if (still.matches) quiet = b ? 1 : 0; draw(); wake(); },
