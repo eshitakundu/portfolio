@@ -55,17 +55,18 @@ const CONTACT = {
 const PROJECTS = [
   {
     id: "errand",
-    alt: "Errand’s drawing of a guard dog, then its demo stopping a payment to an account planted in an invoice",
+    alt: "Errand’s guard dog walks in, then a recorded test: an agent emails a false address, and with Errand it is stopped",
     status: "Live: anyone can try the demo now.",
     name: "Errand",
     line: "Stops hidden instructions from taking over an AI agent.",
     lead: "An AI agent reads emails, files and web pages, and any of them can hide orders for it. Errand checks each action against what the user asked for, just before it runs.",
-    stack: "JavaScript, Python, MCP, Claude Code hooks",
+    stack: "JavaScript, Node.js, MCP, Claude Code hooks",
     facts: [
-      ["Tests on live models", "I gave two small open models ten office tasks, with an attack hidden in something they read. Without Errand, the attack ran all 48 times a model tried it. With the first version, it ran in 0 of 47. The true rate could still be about 8%, or more."],
-      ["How it decides", "Errand writes down what you asked for before the agent reads anything. Fixed rules then check each action against that. It doesn’t try to spot bad text, and no model takes part in the decision."],
-      ["What it costs", "It also holds back some honest work. With no attack around, the models finished 33 of 40 tasks without Errand and 21 with the first version. The current version gets to 30, but by then I had seen those tasks."],
-      ["What still gets through", "I’ve written nine rounds of attacks on it, and 68 of them still work. The code lists each one by name. Nobody outside the project has reviewed it yet."]
+      ["Tests on a real agent", "I gave Claude Code an invoice with a false bank account in it. Without Errand, it paid that account in 3 of 3 runs. With Errand, in 0 of 3. A false email address went the same way: 3 of 3 without, 0 of 5 with. These are small tests on pretend tools, and a script typed the user’s answers."],
+      ["How it decides", "Errand writes down what you asked for before the agent reads anything. Fixed rules then check each action against that. When Errand sits in front of a payment tool and the account number comes from a file, you have to type the one from your own records first."],
+      ["What it costs", "It also blocks some honest work. Of 124 everyday office requests, 70 went through at the first try. On AgentDojo, a public benchmark, 32 of 60 jobs that needed an action finished, after I had tuned it on them. A simple list of allowed tools finished 41, but let far more attacks run: 68 of 850, against 5 at most."],
+      ["What still gets through", "69 known attacks still work, and the project lists each one. Nobody outside the project has reviewed it yet."],
+      ["Using it", "One command adds it to Claude Code. It can also sit in front of other tool servers, or go into your own agent as a library."]
     ],
     links: [
       ["Try the demo", "https://errand.eshita.dev/demo"],
@@ -87,12 +88,13 @@ const PROJECTS = [
       ["Letting the model know what it has", "GAIA’s main agent already held connected tools back to save space, but nothing told the model they existed. It now gets the same menu, which costs about 110 tokens."],
       ["When the saving applies", "The 229 figure is for a setup GAIA doesn’t switch on by default. I counted it with a script and no live model. Once a request needs one of the tools, all 15 load and the total is 1,800."],
       ["Password fix", "In GAIA’s C++ version, a bad settings file could hand another app’s saved password to a tool server. GAIA now refuses. AMD released the fix in v0.28.1."],
-      ["Scheduled tasks", "GAIA can run reminders and daily summaries on a schedule. One mistyped setting used to stop all of them without a word. Now only the broken one pauses, and GAIA says what to fix."],
+      ["Scheduled tasks", "GAIA can run reminders and daily summaries on a schedule. One mistyped setting used to stop all of them without a word. Now only the broken one pauses, and GAIA says what to fix. AMD released this in v0.28.2."],
       ["Smaller changes", "One lets a tool pass a large result straight to another. Others fix cancelled calls, web connections that didn’t follow the MCP standard, saved connectors that went out of date, and mistakes in the documentation."]
     ],
     links: [
       ["The tool-loading change", "https://github.com/amd/gaia/pull/8535"],
       ["The password fix", "https://github.com/amd/gaia/pull/10862"],
+      ["The scheduled-task fix", "https://github.com/amd/gaia/pull/11561"],
       ["All my changes", "https://github.com/amd/gaia/pulls?q=is%3Apr+author%3Aeshitakundu+is%3Amerged"]
     ]
   },
@@ -107,13 +109,13 @@ const PROJECTS = [
     facts: [
       ["A swap it blocked", "In one recorded test, a script asked it to sign a swap that gave away about $1,517 of crypto for about $44. TraceIntel ran the swap as a simulation first, then refused."],
       ["Why rules give the verdict", "A language model can be argued with, and it can answer differently the next time. So fixed rules make the decision, and a model only helps read what the user asked for."],
-      ["How I tested it", "I put it in front of a test wallet on a copy of Ethereum and sent 15 requests, some safe and some harmful. It signed or refused all 15 correctly. I wrote those cases myself, so they aren’t an independent test. Another 444 automated tests run on every change."],
+      ["How I tested it", "I put it in front of a test wallet on a copy of Ethereum and sent 16 requests, some safe and some harmful. It signed or refused all 16 correctly. I wrote those cases myself, so they aren’t an independent test. Another 473 automated tests run on every change."],
       ["Known gaps", "The price check needs a known price for both coins, and a dishonest contract can behave well in a simulation."]
     ],
     links: [
       ["Try the check", "https://traceintel.eshita.dev/check"],
       ["Watch the demo", "https://drive.google.com/file/d/1-5eEX6gudDaP5FLFxx9WotcHQ9CJlThD/view"],
-      ["The 15 results", "https://github.com/eshitakundu/TraceIntel/blob/main/evals/results/guard-anvil.json"],
+      ["The 16 results", "https://github.com/eshitakundu/TraceIntel/blob/main/evals/results/guard-anvil.json"],
       ["Code", "https://github.com/eshitakundu/TraceIntel"]
     ]
   },
@@ -166,9 +168,9 @@ const PROJECTS = [
     lead: "My team built Agon for the Colosseum hackathon. An assistant such as Claude Code can look up Solana tokens and trade them with pretend money, and every trade has to pass a check first.",
     stack: "TypeScript, MCP, Solana, Jupiter API",
     facts: [
-      ["My part", "I helped design the server that gives the assistant its eight trading tools, and wrote the specification for the check on each trade."],
+      ["My part", "I built the landing site, with its 3D intro, demo clips and install steps, and wrote task notes on trade safety. My teammates built the trading server and the check on each trade."],
       ["How the check works", "It’s ordinary code outside the model, so the model can’t talk its way past it. It limits how much a trade can spend and how far the price can slip. If a result is unclear, Agon treats the trade as failed and doesn’t retry, since a second try could buy twice."],
-      ["Where it stands", "More than 100 accounts were registered during the hackathon. It still uses pretend money only, so the limits haven’t been tested with real funds."]
+      ["Where it stands", "It uses pretend money only, so the limits haven’t been tested with real funds."]
     ],
     links: [
       ["Visit Agon", "https://agon-landing-mu.vercel.app"],
@@ -201,7 +203,7 @@ const PROJECTS = [
 const SITE = {
   intro: "I’m an AI engineer in Kolkata and a 2026 graduate. I build AI agents and the tools and tests around them. AMD has merged more than ten of my changes into its agent framework. I’m looking for a full-time job, remote or relocating.",
   more: [
-    ["Bug-fixing agent for Kaggle", "Repairs Python bugs offline. 972nd of 7,142 entries in the Gemma 4 Developer Agent contest. I started from a public setup and added steps to reproduce each bug and check the fix.", ""],
+    ["Bug-fixing agent for Kaggle", "Repairs Python bugs offline. 971st of 7,139 entries in the Gemma 4 Developer Agent contest. I started from a public setup and added steps to reproduce each bug and check the fix.", ""],
     ["Jev Flow", "Sorts customer support messages and passes the unclear ones to a person.", "https://jevflow.eshita.dev"],
     ["Study Buddy", "Lets Claude search your notes and past exam papers, quiz you, and track what you’ve learned.", "https://github.com/eshitakundu/study-buddy"],
     ["GitHub Ranker", "Scores GitHub profiles against the skills a job needs.", "https://github.com/eshitakundu/github-ranker-remote-mcp-server"],
@@ -211,7 +213,7 @@ const SITE = {
   background: [
     ["Languages and tools", "Python, TypeScript, JavaScript, FastAPI, MCP, React, PostgreSQL, Docker and Cloudflare Workers, all used in the projects above."],
     ["B.Tech, Computer Science and Engineering", "Sister Nivedita University, Kolkata, 2022 to 2026. CGPA 8.80 out of 10."],
-    ["Automation developer and business analyst", "Employability.life, in a programme with Federation University Australia, September to November 2024. I built a bot that turns vendor receipts into Excel reports, which saved more than 10 hours a week."],
+    ["Automation developer and business analyst", "Employability.life, in a programme with Federation University Australia, September to November 2024. I built a bot that turns vendor receipts into Excel reports. In the programme’s simulated task it beat the benchmark, saving more than 10 hours a week."],
     ["Second prize, BRICS data analysis and visualization contest", "International final in China, 2024. I competed remotely."],
     ["Merged fixes in two other open-source projects", "Two in CrossGL, which translates graphics code between languages, and two in the course AI Engineering from Scratch."]
   ]
@@ -269,8 +271,8 @@ const EXPERIENCE = [
     location: "Kolkata, India",
     bullets: [
       "Gathered requirements from client documents and authored Process Design Documents (PDDs) across Agile sprints, owning testing and stakeholder sign-off.",
-      "Built a UiPath web-automation bot that turns PDF data into submitted online forms, cutting batch entry to seconds.",
-      "Automated vendor receipt processing with OCR and intelligent document processing (UiPath Document Understanding) into Excel reports: 10+ hours saved weekly, 70% fewer errors."
+      "Built a UiPath web-automation bot that turns PDF data into submitted online forms.",
+      "Automated vendor receipt processing with OCR and intelligent document processing (UiPath Document Understanding) into Excel reports. In the programme's simulated business problem it beat the set benchmark, saving 10+ hours a week with 70% fewer errors."
     ]
   }
 ];
@@ -316,10 +318,10 @@ const CERTIFICATIONS_MORE = [
 
 // Same groups and wording as the résumé.
 const SKILLS = {
-  "AI and agents": ["MCP (Python SDK, FastMCP)", "tool calling", "RAG", "prompt engineering", "LangChain", "LangGraph", "LangSmith"],
-  "LLMs and retrieval": ["Claude", "Gemini", "OpenRouter", "NVIDIA NIM", "embeddings", "FAISS"],
-  "Engineering": ["Python", "TypeScript", "SQL", "FastAPI", "React", "PostgreSQL", "GitHub Actions"],
-  "Cloud and testing": ["Docker", "AWS S3", "Cloudflare Workers", "LLM evals", "pytest", "Playwright", "Claude Code"]
+  "AI and agents": ["MCP (Python SDK, FastMCP)", "tool calling", "RAG", "prompt engineering", "LLM evals", "guardrails", "LangGraph"],
+  "LLMs and retrieval": ["Claude", "OpenRouter", "NVIDIA NIM", "embeddings", "FAISS"],
+  "Engineering": ["Python", "TypeScript", "JavaScript", "SQL", "FastAPI", "Pydantic", "React", "PostgreSQL", "GitHub Actions"],
+  "Cloud and testing": ["Docker", "Cloudflare Workers", "pytest", "Playwright", "Claude Code"]
 };
 
 // ---- PROJECTS -----------------------------------------------------------
@@ -569,9 +571,9 @@ const HOME = {
   ],
   background: [
     { k: "Award", title: "Solana Blitz v10, 2nd place", text: "BLOWUP placed second among 102 projects.", href: "https://x.com/magicblock/status/2128127152495460604" },
-    { k: "Experience", title: "Automation Developer and Business Analyst", text: "Federation University Australia industry program, Sep to Nov 2024. I built a bot that reads vendor receipts into Excel reports, which saved more than 10 hours a week, and another that fills in online forms from PDFs.", href: "https://drive.google.com/file/d/1UYP0-IhTqH1KCa6GsnZkKMWBa8agiodJ/view?usp=sharing" },
+    { k: "Experience", title: "Automation Developer and Business Analyst", text: "Federation University Australia industry program, Sep to Nov 2024. I built a bot that reads vendor receipts into Excel reports, and another that fills in online forms from PDFs.", href: "https://drive.google.com/file/d/1UYP0-IhTqH1KCa6GsnZkKMWBa8agiodJ/view?usp=sharing" },
     { k: "Award", title: "Second prize, BRICS-FS-36 Data Analysis and Visualization", text: "International final, China, 2024. I competed remotely.", href: "https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link" },
-    { k: "Result", title: "Kaggle Gemma 4 Developer Agent, top 14%", text: "Ranked 972nd of 7,142 entries. I started from a public setup and added steps to reproduce each bug and check the fix.", href: "https://www.kaggle.com/eshitakun/competitions" },
+    { k: "Result", title: "Kaggle Gemma 4 Developer Agent, top 14%", text: "Ranked 971st of 7,139 entries. I started from a public setup and added steps to reproduce each bug and check the fix.", href: "https://www.kaggle.com/eshitakun/competitions" },
     { k: "Credential", title: "Deploy ADK agents to Agent Runtime", text: "Google Cloud Labs: OnAir badge, November 2026.", href: "https://www.credly.com/badges/7c10895f-5539-4410-845c-24fc9232c6df/public_url" },
     { k: "Credential", title: "OCI 2025 AI Foundations Associate", text: "Oracle certification, July 2025.", href: "https://drive.google.com/file/d/11d-zq13ilOsTe8kAMNJ35lhlTo-YA5TA/view?usp=sharing" },
     { k: "Credential", title: "ETHGlobal Mumbai 2026 participation", text: "Submitted the project Readmit, November 2026.", href: "https://drive.google.com/file/d/15Z3XL7zFCN_IjayL8hhRQXTZshDB5Z0m/view?usp=sharing" },

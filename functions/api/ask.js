@@ -81,7 +81,7 @@ const PRESETS = {
     step(trace, links, "search_projects", { query: "MCP" });
     step(trace, links, "get_open_source", {});
     const servers = KB.projects.filter((p) => p.kind === "mcp-server").map((p) => p.name.replace(/ MCP( Server)?$/, ""));
-    return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, she co-designed the one in Agon, and Errand can sit in front of an MCP server and check each call.`;
+    return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, and Errand can sit in front of an MCP server and check each call.`;
   },
   [norm("Is Eshita open to remote work?")]: (trace, links) => {
     const b = step(trace, links, "get_background", {});

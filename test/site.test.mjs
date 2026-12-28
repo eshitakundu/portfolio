@@ -22,9 +22,9 @@ test("every project reads in full without JavaScript, and has its footage", () =
 });
 test("the headline numbers keep their limits beside them", () => {
   const page = (id) => text(read("index.html").match(new RegExp(`<article class="p w" id="${id}".*?</article>`, "s"))[0]);
-  for (const f of [/all 48 times a model tried it/, /0 of 47\. The true rate could still be about 8%, or more/, /33 of 40 tasks without Errand and 21 with the first version/, /68 of them still work/]) assert.match(page("errand"), f);
+  for (const f of [/3 of 3 runs\. With Errand, in 0 of 3/, /small tests on pretend tools/, /Of 124 everyday office requests, 70 went through/, /after I had tuned it on them/, /69 known attacks still work/]) assert.match(page("errand"), f);
   for (const f of [/15 tools added 1,681 tokens/, /which is 229/, /doesn’t switch on by default/, /all 15 load and the total is 1,800/, /animation I made/]) assert.match(page("gaia"), f);
-  assert.match(page("traceintel"), /all 15 correctly\. I wrote those cases myself/);
+  assert.match(page("traceintel"), /all 16 correctly\. I wrote those cases myself/);
   assert.match(page("blowup"), /72% fell to 45%\. The bots can’t tell me/);
   assert.match(page("aris"), /server is offline.*four are samples/);
 });
@@ -39,14 +39,14 @@ test("the agent's four suggested questions all have a fixed answer", () => {
 });
 test("the MCP answer names her MCP servers and not the DevOps hub", () => {
   const { answer } = presetAnswer("Has Eshita worked with MCP?");
-  for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "API Key", "5 standalone", "Agon", "TraceIntel", "Errand"]) assert.ok(answer.includes(n), n);
+  for (const n of ["Study Buddy", "GitHub Ranker", "Flowchart", "Hacker News", "API Key", "5 standalone", "TraceIntel", "Errand"]) assert.ok(answer.includes(n), n);
   assert.ok(!/DevOps/i.test(answer));
 });
 
 test("the agent knows every project on the page, and what Errand can't do", () => {
   const { answer } = presetAnswer("What has Eshita built?");
   for (const n of ["Errand", "TraceIntel", "DevPulse", "ARIS", "BLOWUP", "Agon", "AMD GAIA"]) assert.ok(answer.includes(n), n);
-  const errand = KB.projects.find((p) => p.id === "errand"); assert.match(errand.details, /68 of them still work/);
+  const errand = KB.projects.find((p) => p.id === "errand"); assert.match(errand.details, /69 known attacks still work/);
   assert.ok(errand.links.length && KB.projects.filter((p) => p.flagship).length === 7);
 });
 
@@ -69,13 +69,13 @@ test("the agent may deny something it was asked about, but not confirm it", () =
 });
 test("page and résumé agree on the facts they share", () => {
   const [home, cv] = ["index.html", "resume.html"].map((f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " "));
-  for (const f of [/1,681/, /229/, /444/, /100\+|(over|more than) 100 accounts/i, /8\.80/, /Second prize, BRICS/, /972nd of 7,142/]) { assert.match(home, f); assert.match(cv, f); }
+  for (const f of [/1,681/, /229/, /473/, /8\.80/, /69 known (attacks|ways)/, /Second prize, BRICS/, /971st of 7,139/]) { assert.match(home, f); assert.match(cv, f); }
   for (const t of [home, cv]) assert.doesNotMatch(t, /2nd place, BRICS|2nd Place, BRICS/i);
 });
 test("the PDF résumé's source agrees with the web résumé", () => {
   const cv = text(fs.readFileSync(new URL("../resume.html", import.meta.url), "utf8"));
   const tex = fs.readFileSync(new URL("../resume/Eshita_Kundu_Resume.tex", import.meta.url), "utf8").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
-  for (const f of [/86%/, /76%/, /from 81 to 46/, /61 evals/, /444 tests/, /rules scored 8\/8 and Nemotron 3\.5 Super 7\/8 \(one supplied by the rules after a timeout\)/, /alert volume, not accuracy/, /10\+ merged PRs/, /19 reports/, /100\+ registered accounts/, /built their own version/, /Second prize/, /1\.7K\+/]) { assert.match(cv, f); assert.match(tex, f); }
+  for (const f of [/from 1,681 to 229 tokens/, /12 merged/, /1 got through when the attack came after the user's task and 5 when it came before\. A plain tool allowlist let 68 through/, /I tuned on those tasks, so 32 is likely optimistic/, /plain rules got 8 right and the best model setup 7/, /19 reports/]) { assert.match(cv, f); assert.match(tex, f); }
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {
   for (const page of ["index.html", "resume.html", "404.html"]) {
@@ -87,4 +87,8 @@ test("pages only reference files, and in-page links only ids, that exist", () =>
       assert.ok(fs.existsSync(new URL("../" + ref.replace(/^\//, ""), import.meta.url)), `${page}: ${ref}`);
     }
   }
+});
+test("claims that lost their source stay out", () => {
+  for (const f of ["index.html", "resume.html", "resume/Eshita_Kundu_Resume.tex", "lib/kb.js"]) assert.doesNotMatch(read(f), /100\+? (registered )?accounts|microseconds|co-designed/i, f);
+  for (const f of ["index.html", "resume.html", "resume/Eshita_Kundu_Resume.tex"]) assert.match(read(f), /simulat/i, f); // the UiPath savings were in a simulated task
 });
