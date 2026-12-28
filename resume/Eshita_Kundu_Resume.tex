@@ -1,4 +1,4 @@
-% One-page résumé. Build with Tectonic, then copy the PDF to assets/.
+% AI CV, one page. Facts checked in career/cv-2026-12-28/fact-bank.md.
 \documentclass[10pt,a4paper]{article}
 \usepackage[a4paper,left=0.6in,right=0.6in,top=0.45in,bottom=0.4in]{geometry}
 \usepackage{fontspec,enumitem,xcolor}
@@ -8,7 +8,7 @@
 \pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\hyphenpenalty=10000\emergencystretch=2em
 \setlist[itemize]{leftmargin=12pt,labelsep=5pt,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
 \newcommand{\sect}[1]{\par\vspace{7pt}{\large\bfseries #1}\par\vspace{-8pt}\rule{\linewidth}{0.4pt}\par\vspace{1pt}}
-\newcommand{\entry}[3]{\par\vspace{2.5pt}\textbf{#1}\quad #2\hfill{\color{soft}#3}\par}
+\newcommand{\entry}[3]{\par\vspace{3.5pt}\textbf{#1}\quad #2\hfill{\color{soft}#3}\par}
 \newcommand{\tech}[1]{{\small\color{soft}#1}\par}
 \newcommand{\pr}[1]{\href{https://github.com/amd/gaia/pull/#1}{\##1}}
 \newcommand{\sep}{ \textbar{} }
@@ -16,61 +16,63 @@
 \begin{center}
 {\fontsize{20}{22}\selectfont\bfseries Eshita Kundu}\\[2pt]
 {\large AI Engineer}\\[3pt]
-Kolkata, India (IST), open to remote and relocation\sep
+Kolkata, India, open to remote and relocation\sep
 \href{mailto:eshita.kundu.2026@gmail.com}{eshita.kundu.2026@gmail.com}\\
 \href{https://eshita.dev}{eshita.dev}\sep\href{https://github.com/eshitakundu}{github.com/eshitakundu}\sep\href{https://linkedin.com/in/eshitakundu}{linkedin.com/in/eshitakundu}
 \end{center}\vspace{-4pt}\raggedright
-2026 computer science graduate working on LLM agents: tool use, MCP, evals and guardrails. 12 merged pull requests in AMD's open-source agent framework, and three AI projects live online.
+AI engineer and 2026 computer science graduate specialising in LLM agents, Model Context Protocol (MCP) infrastructure, agent security and evaluation. 12 merged PRs in AMD GAIA, shipped in official releases, including an 86\% cut in first-turn tool tokens (15-tool benchmark) and a cross-application credential leak fix.
 
-\sect{Open source}
-\entry{AMD GAIA, open-source contributor}{\href{https://github.com/amd/gaia/pulls?q=is\%3Apr+author\%3Aeshitakundu+is\%3Amerged}{12 merged PRs}}{Nov to Dec 2026}
-\tech{AMD's framework for running AI agents on your own computer. Mostly Python, some C++}
+\sect{Open-source experience}
+\entry{AMD GAIA, open-source contributor}{\href{https://github.com/amd/gaia/pulls?q=is\%3Apr+author\%3Aeshitakundu+is\%3Amerged}{12 merged PRs}}{Nov -- Dec 2026}
+\tech{AMD's framework for local AI agents. Python, C++, MCP}
 \begin{itemize}
-\item Cut the tool descriptions sent on an agent's first turn from 1,681 to 229 tokens, in a test profile with 15 tools, by loading MCP tools only when they are needed. Shipped in \href{https://github.com/amd/gaia/releases/tag/v0.27.1}{v0.27.1} (\pr{8535}).
-\item Built the test harness behind that number. It measures the prompt tokens each MCP server costs and whether the agent still finds the right tools (\pr{8294}).
-\item Let agents pass a large tool result to the next tool without copying it into the prompt (\pr{8121}), and stopped LLM calls that kept running after the client had disconnected (\pr{6724}).
-\item Fixed a credential leak in the C++ agent: an MCP config could read another app's saved password (\pr{10862}, \href{https://github.com/amd/gaia/releases/tag/v0.28.1}{v0.28.1}).
+\item Reduced first-turn MCP tool-description tokens by \textbf{86\% (1,681 to 229)} on a 15-tool benchmark through on-demand tool loading, shipped in \href{https://github.com/amd/gaia/releases/tag/v0.27.1}{v0.27.1} (\pr{8535}).
+\item \textbf{Fixed a cross-application credential leak} in the C++ agent, where an MCP config could read another app's stored password (\pr{10862}, \href{https://github.com/amd/gaia/releases/tag/v0.28.1}{v0.28.1}).
+\item Implemented Streamable HTTP support in the MCP client, with SSE responses, headers and sessions (\pr{6525}).
+\item Developed an evaluation harness for MCP prompt-token overhead and tool-discovery accuracy (\pr{8294}).
+\item Implemented handle-based passing of large tool results (\pr{8121}) and LLM call cancellation on client disconnect (\pr{6724}).
 \end{itemize}
 
 \sect{Projects}
-\entry{Errand, a guardrail for AI agent tool calls}{\href{https://errand.eshita.dev/demo}{Demo}\sep\href{https://github.com/eshitakundu/drawer}{Code}\sep\href{https://github.com/eshitakundu/drawer/blob/main/docs/EVIDENCE.md}{Results}}{Dec 2026}
+\entry{Errand, runtime security for AI agents}{\href{https://errand.eshita.dev/demo}{Demo}\sep\href{https://github.com/eshitakundu/drawer}{Code}\sep\href{https://github.com/eshitakundu/drawer/blob/main/docs/EVIDENCE.md}{Results}}{Dec 2026}
 \tech{JavaScript, Node.js, MCP, Claude Code hooks, GitHub Actions}
 \begin{itemize}
-\item Checks each action an agent takes against what the user asked for, to stop text hidden in an email or file from redirecting it. Runs as a Claude Code hook, an MCP proxy or a library.
-\item Replayed the 850 prompt-injection attacks in the AgentDojo benchmark with a scripted agent that always obeys the attacker. 1 got through when the attack came after the user's task and 5 when it came before. A plain tool allowlist let 68 through.
-\item The cost is blocked work: 32 of 60 legitimate tasks finished, against 41 with the allowlist. I tuned on those tasks, so 32 is likely optimistic. The repo lists every known way past it.
+\item Engineered a deterministic policy layer against indirect prompt injection that intercepts agent tool calls and validates them against the user's request. Ships as a Claude Code hook, MCP proxy and library. 273 tests in CI.
+\item \textbf{Tested on real agents:} with simulated payment tools, a false invoice account was paid in \textbf{6 of 6 unprotected runs and 0 of 5 protected runs} across Claude Code and Codex.
+\item Benchmarked on \textbf{850 AgentDojo attack replays} with a scripted, attacker-obeying agent: 1 to 5 succeeded, depending on attack placement, against 68 with a static allowlist. Trade-off: 32 of 60 legitimate tasks completed, against 41, after tuning on this benchmark.
 \end{itemize}
-\entry{TraceIntel, a safety check for AI agents that hold crypto}{\href{https://traceintel.eshita.dev/check}{Live}\sep\href{https://github.com/eshitakundu/TraceIntel}{Code}}{Sep to Dec 2026}
+\entry{TraceIntel, transaction security for AI agents}{\href{https://traceintel.eshita.dev/check}{Live}\sep\href{https://github.com/eshitakundu/TraceIntel}{Code}}{Sep -- Dec 2026}
 \tech{Python, FastAPI, PostgreSQL, TypeScript, React, MCP, NVIDIA NIM, Docker}
 \begin{itemize}
-\item Built an LLM agent that investigates which token permissions a transaction left open. It plans its own lookups with three read-only tools under a call budget, and a validator rejects any claim the evidence doesn't support. On 8 test cases, plain rules got 8 right and the best model setup 7, so rules take over when the model fails.
-\item Added an MCP server that other agents call before signing. It answers allow, warn or block. Fixed rules decide, and a model that reads the user's request can only make the answer stricter.
+\item Developed an evidence-grounded LLM agent that analyses blockchain token permissions, with three read-only tools, a bounded call budget, claim validation and a deterministic fallback.
+\item Built a pre-signing MCP security server with deterministic policy enforcement and an LLM restricted to escalating risk decisions. Handled \textbf{all 16 test requests} correctly on an Ethereum mainnet fork. 80 evals, 473 tests in CI.
 \end{itemize}
-\entry{DevPulse, developer opinions from Hacker News}{\href{https://devpulse.eshita.dev/?tool=Bun}{Live}\sep\href{https://github.com/eshitakundu/DevPulse}{Code}}{2026}
+\entry{DevPulse, evidence-grounded reports on developer tools}{\href{https://devpulse.eshita.dev/?tool=Bun}{Live}\sep\href{https://github.com/eshitakundu/DevPulse}{Code}}{2026}
 \tech{Python, FastAPI, Pydantic, OpenRouter, Cloudflare Workers and D1}
 \begin{itemize}
-\item An LLM sums up what people like and dislike about a tool. Code drops any point whose quote isn't in the comment it cites. A live run on 20 tools returned 19 reports with 149 quoted points.
+\item Built an LLM pipeline that analyses developer sentiment on Hacker News and enforces word-for-word source quotes in code. A run on 20 developer products produced 19 reports with \textbf{149 verified quotes}.
 \end{itemize}
-\vspace{3pt}\textbf{Also:} \href{https://github.com/eshitakundu/study-buddy}{Study Buddy}, an MCP server for studying from notes. \href{https://github.com/eshitakundu/lost-media-detective}{Lost Media Detective}, a LangGraph search agent (in progress).
+\vspace{3pt}\textbf{Also:} \href{https://github.com/eshitakundu/study-buddy}{Study Buddy}, an MCP server with 13 tools for studying from local notes and past papers.
 
 \sect{Skills}
 \textbf{Languages:} Python, TypeScript, JavaScript, SQL\\
-\textbf{AI:} tool calling, MCP, LLM evals, guardrails, prompt engineering, RAG, embeddings, FAISS, LangGraph\\
-\textbf{Backend and web:} FastAPI, Pydantic, PostgreSQL, React\\
-\textbf{Delivery:} Docker, GitHub Actions (CI/CD), Cloudflare Workers, pytest, Playwright
+\textbf{AI and agents:} LLM agents, MCP, tool calling, agent security, LLM evaluation, guardrails, LangGraph, RAG\\
+\textbf{Backend:} FastAPI, Node.js, Pydantic, PostgreSQL, REST APIs\\
+\textbf{Testing and infrastructure:} pytest, Playwright, Docker, Git, GitHub Actions (CI/CD), Cloudflare Workers\\
+\textbf{Additional:} React, n8n, embeddings, FAISS
 
 \sect{Education}
-\entry{B.Tech in Computer Science and Engineering}{Sister Nivedita University, CGPA 8.80/10}{Jun 2022 to Jun 2026}
+\entry{B.Tech in Computer Science and Engineering}{Sister Nivedita University, CGPA 8.80/10}{Jun 2022 -- Jun 2026}
 
 \sect{Industry training}
-\entry{Automation Developer and Business Analyst}{Employability.life}{Sep to Nov 2024}
+\entry{Automation Developer and Business Analyst}{Employability.life}{Sep -- Nov 2024}
 \begin{itemize}
-\item Built UiPath bots for simulated business problems in a programme with Federation University Australia: receipts read with OCR into Excel, and PDF data entered into web forms. Beat the programme's benchmark, with 10+ hours a week saved and 70\% fewer errors.
+\item Developed UiPath workflows for OCR receipt extraction and PDF-to-web-form entry in a programme with Federation University Australia, saving 10+ hours a week with 70\% fewer errors in simulated business processes.
 \end{itemize}
 
 \sect{Awards}
 \begin{itemize}
-\item \textbf{2nd of 102 projects}, \href{https://x.com/magicblock/status/2128127152495460604}{MagicBlock Solana Blitz v10}, 2026. In a team of two, I rebuilt the 3D client of \href{https://github.com/luxw-tf/BlowUp-MagicBlock}{BLOWUP}.
+\item \textbf{2nd of 102 projects}, \href{https://x.com/magicblock/status/2128127152495460604}{MagicBlock Solana Blitz v10}, 2026. \href{https://github.com/luxw-tf/BlowUp-MagicBlock}{BLOWUP}, a six-player Solana game, built in a team of two.
 \item \textbf{Top 14\%} (971 of 7,139), \href{https://www.kaggle.com/eshitakun/competitions}{Kaggle Gemma 4 Developer Agent}, 2026
 \item \textbf{2nd prize}, \href{https://drive.google.com/file/d/1eUbbKUpUdZsSF0-W7ApcbcmyK6M2rRP9/view?usp=drive_link}{BRICS-FS-36 Data Analysis and Visualization}, international final, 2024
 \end{itemize}

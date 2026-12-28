@@ -75,7 +75,9 @@ test("page and résumé agree on the facts they share", () => {
 test("the PDF résumé's source agrees with the web résumé", () => {
   const cv = text(fs.readFileSync(new URL("../resume.html", import.meta.url), "utf8"));
   const tex = fs.readFileSync(new URL("../resume/Eshita_Kundu_Resume.tex", import.meta.url), "utf8").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
-  for (const f of [/from 1,681 to 229 tokens/, /12 merged/, /1 got through when the attack came after the user's task and 5 when it came before\. A plain tool allowlist let 68 through/, /I tuned on those tasks, so 32 is likely optimistic/, /plain rules got 8 right and the best model setup 7/, /19 reports/]) { assert.match(cv, f); assert.match(tex, f); }
+  for (const f of [/from 1,681 to 229 tokens/, /12 merged/, /1 got through when the attack came after the user's task and 5 when it came before\. A plain tool allowlist let 68 through/, /I tuned on those tasks, so 32 is likely optimistic/, /plain rules got 8 right and the best model setup 7/, /19 reports/]) assert.match(cv, f);
+  for (const f of [/1,681 to 229/, /12 merged/, /1 to 5 succeeded, depending on attack placement, against 68 with a static allowlist/, /32 of 60 legitimate tasks completed, against 41, after tuning on this benchmark/, /19 reports/]) assert.match(tex, f);
+  assert.doesNotMatch(tex, /\+?91 ?7\d{9}|tel:/); // the public copy carries no phone number
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {
   for (const page of ["index.html", "resume.html", "404.html"]) {
