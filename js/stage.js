@@ -62,7 +62,7 @@ function slice(c, x0, x1, u0, u1, m0, m1, high, alpha, dark, tone, v0 = 0, v1 = 
   const q = c.width / SW, left = u0 * SW, wide = Math.max(.5, (u1 - u0) * SW);
   g.setTransform((x1 - x0) * d / wide, (m1 - m0) * d / wide, 0, high * d / SH, x0 * d, (m0 - high / 2) * d);
   g.globalAlpha = alpha; g.drawImage(c, left * q, v0 * q, wide * q, (v1 - v0) * q, 0, v0, wide, v1 - v0);
-  if (dark > .03) { g.globalAlpha = alpha * dark; g.globalCompositeOperation = "source-atop"; g.fillStyle = tone; g.fillRect(0, v0, wide, v1 - v0); g.globalCompositeOperation = "source-over"; }
+  if (dark > .004) { g.globalAlpha = alpha * dark; g.globalCompositeOperation = "source-atop"; g.fillStyle = tone; g.fillRect(0, v0, wide, v1 - v0); g.globalCompositeOperation = "source-over"; }
 }
 const NEAR = "#050607", FAR = "#1a1c1f", edge = (t) => { const e = (t - cam.z + R) / (Math.sqrt(cam.z * cam.z - R * R) - cam.z + R); return .62 * Math.min(1, e * e); };
 function draw() {
