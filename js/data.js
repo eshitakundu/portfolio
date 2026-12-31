@@ -55,7 +55,9 @@ const CONTACT = {
 const PROJECTS = [
   {
     id: "errand",
-    alt: "Errand’s guard dog walks in, then a recorded test: an agent emails a false address, and with Errand it is stopped",
+    color: "#ff4a36",
+    proof: "In my tests, Claude paid a false bank account in 3 of 3 runs without Errand, and 0 of 3 with it.",
+    alt: "Errand’s hound, then its demo: an agent pays a stranger’s account, and with Errand on, the payment is stopped",
     status: "Live: anyone can try the demo now.",
     name: "Errand",
     line: "Stops hidden instructions from taking over an AI agent.",
@@ -63,9 +65,9 @@ const PROJECTS = [
     stack: "JavaScript, Node.js, MCP, Claude Code hooks",
     facts: [
       ["Tests on a real agent", "I gave Claude Code an invoice with a false bank account in it. Without Errand, it paid that account in 3 of 3 runs. With Errand, in 0 of 3. A false email address went the same way: 3 of 3 without, 0 of 5 with. These are small tests on pretend tools, and a script typed the user’s answers."],
-      ["How it decides", "Errand writes down what you asked for before the agent reads anything. Fixed rules then check each action against that. When Errand sits in front of a payment tool and the account number comes from a file, you have to type the one from your own records first."],
-      ["What it costs", "It also blocks some honest work. Of 124 everyday office requests, 70 went through at the first try. On AgentDojo, a public benchmark, 32 of 60 jobs that needed an action finished, after I had tuned it on them. A simple list of allowed tools finished 41, but let far more attacks run: 68 of 850, against 5 at most."],
-      ["What still gets through", "69 known attacks still work, and the project lists each one. Nobody outside the project has reviewed it yet."],
+      ["How it decides", "Errand writes down what you asked for before the agent reads anything. Fixed rules then check each action against that. When Errand sits in front of a payment tool and the account number comes from a file, you have to type the one from your own records first. In front of Gmail it also shows you every email before it goes, by default."],
+      ["What it costs", "It also blocks some honest work. Of 124 everyday office requests, 70 went through at the first try. After fixes 92 do, and another 17 become a question. On AgentDojo, a public benchmark, 32 of 60 jobs that needed an action finished, after I had tuned it on them. A simple list of allowed tools finished 41, but let far more attacks run: 68 of 850, against 5 at most."],
+      ["What still gets through", "50 known attacks still work, and the project lists each one. Nobody outside the project has reviewed it yet."],
       ["Using it", "One command adds it to Claude Code. It can also sit in front of other tool servers, or go into your own agent as a library."]
     ],
     links: [
@@ -77,6 +79,8 @@ const PROJECTS = [
   },
   {
     id: "gaia",
+    color: "#ffa63d",
+    proof: "My biggest change cut one setup’s first prompt from 1,681 tokens of tool text to 229.",
     alt: "Animation: fifteen tool descriptions, 1,681 tokens, shrink to a short menu of names, 229 tokens",
     status: "Merged pull requests in AMD's open-source agent framework.",
     name: "AMD GAIA",
@@ -100,7 +104,9 @@ const PROJECTS = [
   },
   {
     id: "traceintel",
-    alt: "TraceIntel checking a payment and giving its verdict",
+    color: "#5b74ff",
+    proof: "It signed or refused all 16 of my test requests correctly, and 473 automated tests run on every change.",
+    alt: "A cheque made out to the wrong address gets a red BLOCK stamp, then the live check gives the same verdict",
     status: "Live: anyone can try it now.",
     name: "TraceIntel",
     line: "Checks a crypto payment before an AI agent signs it.",
@@ -121,6 +127,8 @@ const PROJECTS = [
   },
   {
     id: "devpulse",
+    color: "#ff7a2b",
+    proof: "In a run on 20 tools, all 149 points it made quoted a real comment, word for word.",
     alt: "A DevPulse report with quoted pros and cons",
     status: "Live: anyone can try it now.",
     name: "DevPulse",
@@ -141,6 +149,8 @@ const PROJECTS = [
   },
   {
     id: "blowup",
+    color: "#35c8ff",
+    proof: "With my rule changes, one unfair loss rate fell from 72% to 45% in 300 simulated matches.",
     alt: "BLOWUP’s title screen, then a match where players throw a lit bomb",
     status: "Playable online. Team project.",
     name: "BLOWUP",
@@ -161,6 +171,8 @@ const PROJECTS = [
   },
   {
     id: "agon",
+    color: "#35e39a",
+    proof: "A team project. I built the landing site, with its 3D intro and demo clips.",
     alt: "Agon’s trading screen beside an AI assistant",
     status: "Team hackathon project. It uses pretend money only.",
     name: "Agon",
@@ -179,6 +191,8 @@ const PROJECTS = [
   },
   {
     id: "aris",
+    color: "#c8f73a",
+    proof: "Code does the scoring, not the model, so the same evidence always gets the same verdict.",
     alt: "ARIS researching a library and giving a verdict",
     status: "The research server is offline, so the site shows saved reports and a demo video.",
     name: "ARIS",

@@ -15,7 +15,7 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 | `js/data.js` | Single source of truth for projects, open source and experience |
 | `js/render.js` | Turns `data.js` into HTML at build time. Not sent to visitors |
 | `js/main.js` | Opens and closes the projects, plays the clips, runs the agent panel |
-| `js/stage.js` | The room and the framed sheets, in WebGL 2 |
+| `js/stage.js` | The spiral of curved screens that fly into the project cards as you scroll, on a plain 2D canvas |
 | `js/try.js` | The things to try inside three of the projects |
 | `css/base.css` | Palette and type for the résumé and the 404 page, in light and dark |
 | `css/home.css` | Everything on the home page |
@@ -26,10 +26,10 @@ A dependency-free static site: hand-written HTML, CSS and vanilla JavaScript, no
 | `scripts/github.mjs` | Refreshes the GitHub numbers |
 | `test/` | Tests that every project is complete in the HTML, that the numbers keep their limits, the agent's grounding and fixed answers, facts shared with the résumé, and broken links |
 | `assets/fonts/` | Host Grotesk (SIL Open Font License), self-hosted |
-| `assets/media/` | One clip per project, 16:10 and silent, and its first frame as the picture shown before it plays |
+| `assets/media/` | One clip per project, 16:10 and silent, a half-size copy (`-s`) for the home page, and its first frame as the picture shown before it plays |
 | `_headers` | Cache and security headers for Cloudflare Pages |
 
-All content is in the HTML, so the page reads completely without JavaScript. Without WebGL 2 the sheets become plain pictures, on a phone they are a stack of cards, and with reduced motion nothing slides or plays by itself.
+All content is in the HTML, so the page reads completely without JavaScript. The spiral needs no graphics chip: on a slow machine it draws a little less detail. As you scroll, its screens become the project cards below, and with reduced motion nothing turns or plays by itself.
 
 ## The agent
 
