@@ -43,6 +43,13 @@ function runTool(name, args = {}) {
   if (name === "get_background") return { result: KB.background, note: "education, experience, contact", links: KB.backgroundLinks };
   return { result: { error: "unknown tool" }, note: "unknown tool" };
 }
+// Runs one tool, and notes the call and its links for the page.
+function callTool(trace, links, name, args) {
+  const t0 = Date.now(), out = runTool(name, args);
+  trace.push({ tool: name, args, ms: Date.now() - t0, note: out.note });
+  (out.links || []).forEach((l) => links.set(l.href, l));
+  return out.result;
+}
 
 async function chatWorkersAI(env, messages, useTools = true) {
   const r = await env.AI.run(MODEL, { messages, ...(useTools ? { tools: TOOLS } : {}), max_tokens: 400, temperature: 0.2 });
@@ -64,31 +71,25 @@ async function chatNIM(env, messages, useTools = true) {
 // Instant, free, and they cannot drift. Typed questions still go to the model.
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
 const list = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
-function step(trace, links, name, args) {
-  const t0 = Date.now(), out = runTool(name, args);
-  trace.push({ tool: name, args, ms: Date.now() - t0, note: out.note });
-  (out.links || []).forEach((l) => links.set(l.href, l));
-  return out.result;
-}
 const PRESETS = {
   [norm("What has Eshita built?")]: (trace, links) => {
-    step(trace, links, "search_projects", { query: "" });
+    callTool(trace, links, "search_projects", { query: "" });
     const main = KB.projects.filter((p) => p.flagship), f = (id) => main.find((p) => p.id === id);
     const say = (id) => { const p = f(id); links.set(p.links[0].href, p.links[0]); return `${p.name} ${p.plain[0].toLowerCase()}${p.plain.slice(1)}`; };
     return `${say("errand")} ${say("traceintel")} ${say("devpulse")} She also built ARIS, worked on BLOWUP and Agon with teams, and has ${KB.oss.gaia.merged_prs.length} merged pull requests in AMD GAIA and ${KB.projects.length - main.length} smaller projects.`;
   },
   [norm("Has Eshita worked with MCP?")]: (trace, links) => {
-    step(trace, links, "search_projects", { query: "MCP" });
-    step(trace, links, "get_open_source", {});
+    callTool(trace, links, "search_projects", { query: "MCP" });
+    callTool(trace, links, "get_open_source", {});
     const servers = KB.projects.filter((p) => p.kind === "mcp-server").map((p) => p.name.replace(/ MCP( Server)?$/, ""));
     return `Yes. She works on the MCP layer of AMD's GAIA agent framework (${KB.oss.gaia.merged_prs.length} pull requests merged${KB.oss.gaia.open_prs.length ? `, ${KB.oss.gaia.open_prs.length} in review` : ""}). She has built ${servers.length} standalone MCP servers: ${list(servers)}. TraceIntel also has an MCP server that other agents call before signing, and Errand can sit in front of an MCP server and check each call.`;
   },
   [norm("Is Eshita open to remote work?")]: (trace, links) => {
-    const b = step(trace, links, "get_background", {});
+    const b = callTool(trace, links, "get_background", {});
     return `Yes. She is looking for full-time AI engineering roles, remote or on site. She is based in ${b.location} and is open to relocating, in India or abroad. Email: ${b.contact.email}.`;
   },
   [norm("What has Eshita done in open source?")]: (trace, links) => {
-    const o = step(trace, links, "get_open_source", {});
+    const o = callTool(trace, links, "get_open_source", {});
     const others = o.others.map((x) => x.split(":")[0] + " (" + x.split(":")[1].split(",")[0].trim() + ")");
     return `Her main open-source work is in AMD GAIA, AMD's framework for running AI agents locally: ${o.gaia.merged_prs.length} pull requests merged${o.gaia.open_prs.length ? ` and ${o.gaia.open_prs.length} in review` : ""}, mostly on its MCP layer. She has also contributed to ${list(others)}.`;
   }
@@ -105,11 +106,9 @@ export async function runAgent(env, q, chat = env.AI ? chatWorkersAI : chatNIM) 
   const messages = [{ role: "system", content: SYSTEM }, { role: "user", content: q }];
   const trace = [], links = new Map(), seen = new Set(), results = [];
   const use = (name, args) => {
-    const t0 = Date.now(), out = runTool(name, args);
-    trace.push({ tool: name, args, ms: Date.now() - t0, note: out.note });
-    results.push(out.result);
-    (out.links || []).forEach((l) => links.set(l.href, l));
-    return out.result;
+    const result = callTool(trace, links, name, args);
+    results.push(result);
+    return result;
   };
   // No answer leaves without passing the grounding check: one repair, then the site's own data.
   const settle = async (text) => {
@@ -180,7 +179,7 @@ export async function onRequestPost({ request, env }) {
   const ip = request.headers.get("cf-connecting-ip") || "anon";
   if (limited(ip)) return json({ error: "limit" }, 429);
   try { return json(await runAgent(env, q)); }
-  catch (e) {
+  catch {
     if (env.AI && env.NIM_API_KEY) { try { return json(await runAgent({ NIM_API_KEY: env.NIM_API_KEY }, q)); } catch {} }
     return json({ error: "down" }, 502);
   }

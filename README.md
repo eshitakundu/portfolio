@@ -45,4 +45,4 @@ npx serve dist                # preview locally
 
 Pushing to `main` deploys to Cloudflare Pages.
 
-To add a project, add it to `PROJECTS` in `js/data.js`, put its clip and first frame in `assets/media/`, and run the build. The room draws at most eight sheets.
+To add a project, add it to `PROJECTS` in `js/data.js`, put its clip, a half-size copy (`-s`) and its first frame in `assets/media/`, and run the build.

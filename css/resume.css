@@ -24,7 +24,7 @@ footer{padding-bottom:20px}
 .cv-content a{overflow-wrap:anywhere}@media(max-width:20em){.cv-skills{grid-template-columns:minmax(0,1fr)}}
 /* Print: black on white, real addresses instead of bare link names, and a tighter page */
 @media print{
-  :root{color-scheme:light;--bg:#fff;--ink:#000;--muted:#444;--rule:#999}html{font-size:12px}body{background:#fff;font-size:9.5pt;line-height:1.32}
+  :root{color-scheme:light;--bg:#fff;--ink:#000;--muted:#444}html{font-size:12px}body{background:#fff;font-size:9.5pt;line-height:1.32}
   .cv-bar,.cv-sidebar nav,footer{display:none}.cv-shell{display:block;margin:0;max-width:none}.cv-sidebar h1{font-size:22pt}.cv-role{margin-top:2px}
   .cv-contact{flex-direction:row;flex-wrap:wrap;gap:2px 16px;margin:6px 0 12px}.cv-contact a::after{content:": " attr(href)}.cv-contact a[href^=mailto]::after{content:": eshita.kundu.2026@gmail.com"}
   .cv-content h2{font-size:14pt}#cv-profile h2{display:none}.cv-content h3{font-size:11.5pt}.cv-content section{margin-bottom:14px}.cv-section-title{margin-bottom:8px}

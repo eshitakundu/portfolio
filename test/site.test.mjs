@@ -18,7 +18,7 @@ test("every project reads in full without JavaScript, and has its footage", () =
     assert.ok(rows.includes(`class="row" href="#${ids[i]}"`), ids[i]);
     assert.ok(p.includes(`class="next" href="#${ids[(i + 1) % ids.length]}"`), ids[i]);
     assert.match(p, /class="lead">[^<]{60,}/); assert.ok(p.split("<dt>").length > 3, ids[i]); assert.match(p, /class="btn main" href="https:/);
-    for (const f of ["mp4", "webp"]) assert.ok(fs.existsSync(new URL(`../assets/media/${ids[i]}.${f}`, import.meta.url)), ids[i]);
+    for (const f of [".mp4", "-s.mp4", ".webp"]) assert.ok(fs.existsSync(new URL(`../assets/media/${ids[i]}${f}`, import.meta.url)), ids[i]);
   });
 });
 test("the headline numbers keep their limits beside them", () => {
@@ -33,7 +33,7 @@ test("NeuraSeek never appears", () => {
   for (const f of ["index.html", "resume.html", "lib/kb.js"]) assert.doesNotMatch(read(f), /neuraseek/i);
 });
 test("the agent's four suggested questions all have a fixed answer", () => {
-  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const html = read("index.html");
   const qs = [...html.match(/class="qs">.*?<\/div>/s)[0].matchAll(/<button type="button">(.*?)<\/button>/g)].map((m) => m[1]);
   assert.equal(qs.length, 4);
   for (const q of qs) assert.ok(presetAnswer(q)?.answer, q);
@@ -69,20 +69,20 @@ test("the agent may deny something it was asked about, but not confirm it", () =
   for (const n of ["five", "ten", "10"]) assert.ok(!ground(`She has ${n} years of experience.`, "CGPA 8.80 out of 10, 5 servers").ok);
 });
 test("page and résumé agree on the facts they share", () => {
-  const [home, cv] = ["index.html", "resume.html"].map((f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " "));
+  const [home, cv] = ["index.html", "resume.html"].map((f) => text(read(f)));
   for (const f of [/1,681/, /229/, /473/, /8\.80/, /50 known (attacks|ways)/, /Second prize, BRICS/, /971st of 7,139/]) { assert.match(home, f); assert.match(cv, f); }
   for (const t of [home, cv]) assert.doesNotMatch(t, /2nd place, BRICS|2nd Place, BRICS/i);
 });
 test("the PDF résumé's source agrees with the web résumé", () => {
-  const cv = text(fs.readFileSync(new URL("../resume.html", import.meta.url), "utf8"));
-  const tex = fs.readFileSync(new URL("../resume/Eshita_Kundu_Resume.tex", import.meta.url), "utf8").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
+  const cv = text(read("resume.html"));
+  const tex = read("resume/Eshita_Kundu_Resume.tex").replace(/\\textbf\{([^{}]*)\}/g, "$1").replace(/\\/g, "");
   for (const f of [/from 1,681 to 229 tokens/, /12 merged/, /1 got through when the attack came after the user's task and 5 when it came before\. A plain tool allowlist let 68 through/, /I tuned on those tasks, so 32 is likely optimistic/, /plain rules got 8 right and the best model setup 7/, /19 reports/]) assert.match(cv, f);
   for (const f of [/1,681 to 229/, /12 merged/, /1 to 5 succeeded, depending on attack placement, against 68 with a static allowlist/, /32 of 60 legitimate tasks completed, against 41, after tuning on this benchmark/, /19 reports/]) assert.match(tex, f);
   assert.doesNotMatch(tex, /\+?91 ?7\d{9}|tel:/); // the public copy carries no phone number
 });
 test("pages only reference files, and in-page links only ids, that exist", () => {
   for (const page of ["index.html", "resume.html", "404.html"]) {
-    const html = fs.readFileSync(new URL("../" + page, import.meta.url), "utf8");
+    const html = read(page);
     for (const [, ref] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)) {
       if (ref === "#") continue; // back to the list of projects
       if (ref.startsWith("#")) { assert.ok(html.includes(`id="${ref.slice(1)}"`), `${page}: ${ref}`); continue; }

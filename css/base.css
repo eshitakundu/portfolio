@@ -1,21 +1,16 @@
 /* Shared by the résumé and the 404 page. The home page has its own sheet, css/home.css. */
 @font-face{font-family:"Host Grotesk";src:url(../assets/fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Host Stand-in";src:local("Arial"),local("Liberation Sans"),local("Roboto"),local("Helvetica Neue");size-adjust:101%}
-:root{color-scheme:light dark;--bg:#fff;--ink:#14171a;--muted:#5a6164;--rule:#d9dcdd;--mark:#14171a}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0c0d;--ink:#eef0ee;--muted:#a6adab;--rule:#2b2e30;--mark:#eef0ee}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#14171a;--muted:#5a6164;--mark:#14171a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0c0d;--ink:#eef0ee;--muted:#a6adab;--mark:#eef0ee}}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 "Host Grotesk","Host Stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
-h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
 h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
-p,li,dd{text-wrap:pretty}
-img,video,svg{display:block;max-width:100%;height:auto}
+p,li{text-wrap:pretty}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
 a:hover{text-decoration-thickness:3px}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mark);outline-offset:3px}
 ::selection{background:var(--ink);color:var(--bg)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip-link{position:absolute;left:16px;top:-80px;z-index:30;padding:12px 16px;background:var(--ink);color:var(--bg)}.skip-link:focus{top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}

@@ -140,7 +140,7 @@ function tick(t) {
 function wake() { if (!raf && on && !document.hidden) raf = requestAnimationFrame(tick); }
 
 const stage = {
-  onfront: null, front, size, wake,
+  onfront: null, front, size,
   scroll(at) { scroll(at); if (middle !== null) { goal = null; spin = 0; } wake(); },
   go(i) { if (middle !== null) return; const from = goal ?? Math.round((Math.PI + rot) / STEP) * STEP - Math.PI; let n = wrap(i - Math.round((from + Math.PI) / STEP)); if (n > N / 2) n -= N; goal = from + n * STEP; spin = 0; wake(); },
   tone(i) { tone = i; wake(); },
