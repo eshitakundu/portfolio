@@ -14,8 +14,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/img/*
-  Cache-Control: public, max-age=86400
 /assets/media/*
   Cache-Control: public, max-age=86400
 /assets/Eshita_Kundu_Resume.pdf

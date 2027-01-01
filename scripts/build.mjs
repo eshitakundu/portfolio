@@ -34,7 +34,7 @@ const dist = path.join(root, 'dist');
 fs.rmSync(dist, {recursive:true, force:true});
 fs.mkdirSync(dist);
 for (const file of ['index.html','resume.html','404.html','robots.txt','sitemap.xml','_headers','favicon.ico','apple-touch-icon.png']) fs.copyFileSync(path.join(root,file),path.join(dist,file));
-// Build-time scripts and full-size originals stay in the repo but are not published.
-const skip = new Set(['js/data.js','js/github-data.js','js/render.js','assets/img/portrait-editorial.png','assets/img/avatar-photo.webp','assets/experiences/BRICS_winning.png'].map(f => path.join(root, f)));
+// Build-time scripts stay in the repo but are not published.
+const skip = new Set(['js/data.js','js/github-data.js','js/render.js'].map(f => path.join(root, f)));
 for (const dir of ['css','js','assets']) fs.cpSync(path.join(root,dir),path.join(dist,dir),{recursive:true,filter:src=>!skip.has(src)});
 console.log('Pre-rendered the home page and refreshed dist from source.');
